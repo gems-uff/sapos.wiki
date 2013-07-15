@@ -5,6 +5,6 @@ Welcome to the SAPOS Wiki and Documentation.
     <th>Linux</th>
   </tr>
   <td>
-    <a href="Linux-One-Minute-Setup">One minute setup</a>
+    <a href="../wiki/Linux-One-Minute-Setup">One minute setup</a>
   </td>
 </table>
