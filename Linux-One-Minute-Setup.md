@@ -7,8 +7,15 @@ With no futher delay, let us proceed!
 
 <h2>Requirements</h2>
 To make this tutorial quick, we'll assume that you already have the following features installed on your machine:
-* MySQL (packages: libmysqlclient-dev, libmysqlclient18)
+* MySQL (which can be installed via apt)
+ * Packages required: libmysqlclient-dev and libmysqlclient18
 * RVM (which installation guide lies on its <a href="https://rvm.io/rvm/install">own website</a>)
  * **Note:** Ruby version **1.9.3** is **_required!_**.
 
-With that said, we can proceed smoothly... =)
+And, last but not least,
+* Git (which also can be installed via apt by the package name _git-core_)
+
+With that said, we can proceed smoothly. :)
+
+<h2>Configuring</h2>
+First of all, clone the project.
