@@ -1,6 +1,11 @@
 Welcome to the SAPOS Wiki and Documentation.
 
 # Content
-***
-## Linux
-* 1 minute setup
+<table>
+  <tr>
+    <th>Linux</th>
+  </tr>
+  <td>
+    1 minute setup
+  </td>
+</table>
