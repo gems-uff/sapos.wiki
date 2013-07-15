@@ -1,6 +1,5 @@
 Welcome to the SAPOS Wiki and Documentation.
-
-# Content
+<h2>Content</h2>
 <table>
   <tr>
     <th>Linux</th>
