@@ -6,6 +6,6 @@ Welcome to the SAPOS Wiki and Documentation.
     <th>Linux</th>
   </tr>
   <td>
-    1 minute setup
+    <a href="linux_one_minute">One minute setup</a>
   </td>
 </table>
