@@ -10,7 +10,8 @@ To make this tutorial quick, we'll assume that you already have the following fe
 * MySQL (which can be installed via apt)
  * Packages required: libmysqlclient-dev and libmysqlclient18
 * RVM (which installation guide lies on its <a href="https://rvm.io/rvm/install">own website</a>)
- * **Note:** Ruby version **1.9.3** is **_required!_**.
+ * We recommend that you **do not** install RVM as root!
+ * **Note:** The Ruby version used in this project is **1.9.3**. Therefore is **_mandatory_** to have it installed in your RVM.
 
 And, last but not least,
 * Git (which also can be installed via apt by the package name _git-core_)
