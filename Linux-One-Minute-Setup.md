@@ -33,4 +33,4 @@ This will assure that you'll be using the correct Ruby version and Gemset everyt
 
 Then, the next step is setting up the database. For this step of the configuration go to the `config` folder on the project root. 
 
-There you'll find a file named `database.yml.example`. Copy and paste it **in the same folder**, and renaming the new file to `database.yml`.
+There you'll find a file named `database.yml.example`. Copy and paste it **in the same folder**, renaming the new file to `database.yml`.
