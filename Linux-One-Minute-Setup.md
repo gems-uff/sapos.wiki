@@ -35,7 +35,7 @@ Then, the next step is setting up the database. For this step of the configurati
 
 There you'll find a file named `database.yml.example`. Copy and paste it **in the same folder**, renaming the new file to `database.yml`.
 Its content should be something like that:
-```
+```yml
 # SQLite version 3.x
 #   gem install sqlite3
 development:
@@ -68,7 +68,7 @@ Since this is a quick tutorial, we'll not enter further in detail about the opti
 
 Instead, we'll show you a commented template of a configuration file (using MySQL, with adapter `mysql2`):
 
-```
+```yml
 # gem install mysql2
 
 development:
@@ -95,6 +95,7 @@ production:
 As you can see, its a pretty much suggestive configuration file. Just fill it with the matching information about your database and it'll work nicelly.
 
 We are almost there! We need, now, to make Rails generate the database stuff and, then, we are ready to go.
+
 To do that, execute the following commands **in the same order that it is displayed**:
 
 ```bash
@@ -102,3 +103,12 @@ $ rake db:create
 $ rake db:schema:load
 $ rake db:seed
 ```
+
+With this, the database should be successfully generated, and you should be ready to go!
+
+Go ahead and execute:
+```bash
+rails -s
+```
+
+And then access `localhost:3000` and enjoy it! :)
