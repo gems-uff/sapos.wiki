@@ -18,13 +18,13 @@ And, last but not least,
 
 With that said, we can proceed smoothly. :)
 
-## Configuring
-First of all, clone the project by executing:
+## Configuration
+First of all, clone the project:
 
 ```bash
 $ git clone git@github.com:gems-uff/sapos.git
 ```
-Then, make a file named `.rvmrc`. Edit it and write the following line on it:
+Then, make a file named `.rvmrc` at the project's root folder. Edit it and write the following line on it:
 ```bash
 rvm use 1.9.3@sapos --create
 ```
