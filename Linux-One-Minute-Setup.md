@@ -34,3 +34,71 @@ This will assure that you'll be using the correct Ruby version and Gemset everyt
 Then, the next step is setting up the database. For this step of the configuration go to the `config` folder on the project root. 
 
 There you'll find a file named `database.yml.example`. Copy and paste it **in the same folder**, renaming the new file to `database.yml`.
+Its content should be something like that:
+```
+# SQLite version 3.x
+#   gem install sqlite3
+development:
+  adapter: sqlite3
+  database: db/development.sqlite3
+  pool: 5
+  timeout: 5000
+
+# Warning: The database defined as "test" will be erased and
+# re-generated from your development database when you run "rake".
+# Do not set this db to the same as development or production.
+test:
+  adapter: sqlite3
+  database: db/test.sqlite3
+  pool: 5
+  timeout: 5000
+
+production:
+  adapter: sqlite3
+  database: db/production.sqlite3
+  pool: 5
+  timeout: 5000
+
+```
+The `database.yml`, as you can suggestively tell, is the database setup file which will tell to Rails the username, the password and other informations concerning the database which will be used in your application.
+
+> **Note:** We recommend that you use MySQL, since the original project was design with it. Nevertheless, you can use whatever database you want, using the correct adapter that is.
+
+Since this is a quick tutorial, we'll not enter further in detail about the options available in this configuration file. 
+
+Instead, we'll show you a commented template of a configuration file (using MySQL, with adapter `mysql2`):
+
+```
+# gem install mysql2
+
+development:
+  adapter: mysql2                 # Database adapter
+  database: Intranet_development  # Database name
+  username: root                  # Database username
+  password:                       # Database password
+  host: localhost                 # Database host address
+  
+test:
+  adapter: mysql2
+  database: Intranet_test
+  username: root
+  password:
+  host: localhost
+  
+production:
+  adapter: mysql2
+  database: Intranet_production
+  username: root
+  password:
+  host: localhost
+```
+As you can see, its a pretty much suggestive configuration file. Just fill it with the matching information about your database and it'll work nicelly.
+
+We are almost there! We need, now, to make Rails generate the database stuff and, then, we are ready to go.
+To do that, execute the following commands **in the same order that it is displayed**:
+
+```bash
+$ rake db:create
+$ rake db:schema:load
+$ rake db:seed
+```
