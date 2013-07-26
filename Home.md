@@ -105,6 +105,8 @@ $ rake db:schema:load
 $ rake db:seed
 ```
 
+The `rake db:create` create the database environment. The `rake db:schema:load` loads the `schema.rb` into the database. And, last but not least, `rake db:seed` executes the file `seed.rb`.
+
 With this, the database should be successfully generated, and you should be ready to go!
 
 Execute the following line on your terminal:
