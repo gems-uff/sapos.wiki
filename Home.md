@@ -10,9 +10,14 @@ With no futher delay, let us proceed!
 ## Requirements
 To make this tutorial quick, we'll assume that you already have the following features installed on your machine:
 * MySQL
-* Any Ruby Environment Control Tool (such as RVM, which will be used in this guide and its installation guide lies on its [own website](https://rvm.io/rvm/install))
- * We recommend that you **do not** install RVM as root!
- * **Note:** The Ruby version used in this project is **1.9.3**. Therefore is **_mandatory_** to have it installed in your RVM, on in any other Ruby environment controller.
+* Any Ruby Environment Control Tool, such as:
+ * RVM (which will be used in this guide and its installation guide lies on its [own website](https://rvm.io/rvm/install))
+ * Rbenv
+ * Chruby
+
+ > * We recommend that you **do not** install RVM as root!
+
+ > * **Note:** The Ruby version used in this project is **1.9.3**. Therefore is **_mandatory_** to have it installed in your RVM, on in any other Ruby environment controller.
 
 And, last but not least,
 * Git
