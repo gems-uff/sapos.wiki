@@ -26,4 +26,6 @@ Uma matrícula, após certo tempo, terá um desligamento associado. Isso ocorre 
 
 **TIPOS DE MATRÍCULA**
 
-Uma matrícula também está associada a um tipo de matrícula. O SAPOS, por default, já cria os seguintes tipos de matrícula: 
+Uma matrícula também está associada a um tipo de matrícula. O SAPOS, por default, já cria os seguintes tipos de matrícula: ...
+
+## PROFESSORES ##
