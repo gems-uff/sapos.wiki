@@ -1,4 +1,4 @@
-If you want to contribute to our project, follow these guidelines:
+If you want to contribute to our project, please follow these guidelines:
 
 1. Fork the repo
 2. Choose the correct branch to base your contribution (see details bellow)
