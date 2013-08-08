@@ -109,11 +109,11 @@ Pode-se consultar as matrículas que estão com alguma etapa já cumprida na bus
 
 **PRORROGAÇÕES CONCEDIDAS**
 
-
+Aqui pode-se cadastrar as prorrogações concedidas. É preciso informar a matrícula, o tipo de prorrogação e a data de concessão da prorrogação. Pode-se também cadastrar essa informação diretamente na tela de matrículas. 
 
 **REALIZAÇÕES DE ETAPAS**
 
-
+Aqui pode-se cadastrar as etapas realizadas. É preciso informar a matrícula, o tipo de etapa e a data de realização da etapa. Pode-se também cadastrar essa informação diretamente na tela de matrículas. 
 
 ##DISCIPLINAS##
 
