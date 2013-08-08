@@ -1,8 +1,8 @@
 **(This page is in Portuguese because it is intended for SAPOS final users)**
 
-O SAPOS possui diversas funcionalidades, as quais listamos a seguir. Para cada tipo de informação mantida pelo SAPOS existe uma opção de busca simples. Em algumas telas mais importantes, existe a opção de busca avançada, a qual é capaz de cruzar diversas informações. Sempre que essa opção existir para alguma tela, ela estará explicitada abaixo. 
+O SAPOS possui diversas funcionalidades, as quais listamos a seguir. As funcionalidades estão agrupadas por afinidade em diversas abas. Abaixo, agrupamos as funcionalidades da mesma forma em que elas aparecem no SAPOS. Para cada tipo de informação mantida pelo SAPOS existe uma opção de busca simples. Em algumas telas mais importantes, existe a opção de busca avançada, a qual é capaz de cruzar diversas informações. Sempre que essa opção existir para alguma tela, ela estará explicitada abaixo. 
 
-# ABA ALUNOS #
+# ALUNOS #
 
 **ALUNOS**
 
@@ -20,3 +20,4 @@ O SAPOS possui diversas funcionalidades, as quais listamos a seguir. Para cada t
 
 **RAZÕES DE DESLIGAMENTO** 
 
+* Cadastro de Razões de Desligamento: uma matrícula, após certo tempo, terá um desligamento associado. Isso ocorre quando o aluno termina o curso ou quando desiste do curso, por exemplo. As razões de desligamento são configuráveis. Por default, o SAPOS já cria as seguintes razões de desligamento: 
