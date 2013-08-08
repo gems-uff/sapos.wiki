@@ -80,7 +80,7 @@ Caso alguém tente fazer alocações sobrepostas da mesma bolsa, o SAPOS emite m
 
 ![<alocação com erro>](http://www.ic.uff.br/~vanessa/images/sapos/alocacao-errada1.png)
 
-Outra fonte de erro acontece ao tentar alocar uma bolsa que ultrapassa a data de fim cadastrada para aquela bolsa. A Figura abaixo mostra um exemplo. 
+Outra fonte de erro acontece ao tentar alocar uma bolsa que ultrapassa a data de início ou de fim cadastrada para aquela bolsa. A Figura abaixo mostra dois exemplos de alocações inválidas. 
 
 ![<alocação com erro>](http://www.ic.uff.br/~vanessa/images/sapos/alocacao-errada2.png)
 
