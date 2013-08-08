@@ -14,7 +14,7 @@ Uma matrícula associa um aluno a uma matrícula no curso. As principais informa
 
 * Busca Avançada: a busca avançada de matrícula é apresentada abaixo. Cabe ressaltar a possibilidade de buscar por etapas atrasadas em uma determinada data. Por exemplo, eu poderia querer saber quais alunos precisam pedir banca até Julho de 2013. Para isso, basta eu consultar por etapa atrasada "pedido de banca" em Agosto de 2013 (note que os nomes das etapas são configuráveis).
 
-![<tela de busca avançada de matrícula>](http://ic.uff.br/~vanessa/images/sapos/busca-matricula.png)
+![<tela de busca avançada de matrícula>](http://www.ic.uff.br/~vanessa/images/sapos/busca-matricula.png)
 
 **NÍVEIS**
 
