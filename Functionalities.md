@@ -1,4 +1,4 @@
-**This page is in Portuguese because it is intended for users and not developers.**
+**(This page is in Portuguese because it is intended for SAPOS final users)**
 
 O SAPOS possui diversas funcionalidades, as quais listamos a seguir. Para cada tipo de informação mantida pelo SAPOS existe uma opção de busca simples. Em algumas telas mais importantes, existe a opção de busca avançada, a qual é capaz de cruzar diversas informações. Sempre que essa opção existir para alguma tela, ela estará explicitada abaixo. 
 
@@ -8,4 +8,13 @@ O SAPOS possui diversas funcionalidades, as quais listamos a seguir. Para cada t
 
 **MATRÍCULAS**
 
-* Cadastro de Matrículas: 
+* Cadastro de Matrículas: uma matrícula associa um aluno a uma matrícula no curso. As principais informações são a data de admissão, nível, tipo de matrícula. Diversas outras informações relacionam-se com a matrícula, como por exemplo: quais são as bolsas que esse aluno já teve, quem é o professor que o orienta, quais as disciplinas que ele já cursou, quais as etapas que ele já concluiu, quais prorrogações ele pediu e se ele já foi desligado do curso ou continua ativo. 
+
+* Busca de Matrículas: a busca avançada de matrícula é apresentada abaixo. Cabe ressaltar a possibilidade de buscar por etapas atrasadas em uma determinada data. Por exemplo, eu poderia querer saber quais alunos precisam pedir banca até Julho de 2013. Para isso, basta eu consultar por etapa atrasada "pedido de banca" em Agosto de 2013 (note que os nomes das etapas são configuráveis).
+
+**NÍVEIS**
+
+* Cadastro de Níveis: um nível é basicamente um tipo de curso. Por default, o SAPOS já cria os níveis graduação, especialização, mestrado e doutorado. No entanto, os nomes dos níveis são configuráveis (basta excluir estes e adicionar outros). Uma matrícula sempre está associada a um nível. 
+
+** 
+
