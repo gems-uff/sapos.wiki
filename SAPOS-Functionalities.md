@@ -12,7 +12,7 @@ Existe uma separação entre os conceitos de aluno e matrícula. O aluno contém
 
 Uma matrícula associa um aluno a uma matrícula no curso. As principais informações são a data de admissão, nível, tipo de matrícula. Diversas outras informações relacionam-se com a matrícula, como por exemplo: quais são as bolsas que esse aluno já teve, quem é o professor que o orienta, quais as disciplinas que ele já cursou, quais as etapas que ele já concluiu, quais prorrogações ele pediu e se ele já foi desligado do curso ou continua ativo. 
 
-* Busca Avançada: a busca avançada de matrícula é apresentada abaixo. Cabe ressaltar a possibilidade de buscar por etapas atrasadas em uma determinada data. Por exemplo, eu poderia querer saber quais alunos precisam pedir banca até Julho de 2013. Para isso, basta eu consultar por etapa atrasada "pedido de banca" em Agosto de 2013 (note que os nomes das etapas são configuráveis).
+**Busca Avançada:** a busca avançada de matrícula é apresentada abaixo. Cabe ressaltar a possibilidade de buscar por etapas atrasadas em uma determinada data. Por exemplo, eu poderia querer saber quais alunos precisam pedir banca até Julho de 2013. Para isso, basta eu consultar por etapa atrasada "pedido de banca" em Agosto de 2013 (note que os nomes das etapas são configuráveis).
 
 ![<tela de busca avançada de matrícula>](http://www.ic.uff.br/~vanessa/images/sapos/busca-matricula.png)
 
@@ -26,4 +26,4 @@ Uma matrícula, após certo tempo, terá um desligamento associado. Isso ocorre 
 
 **TIPOS DE MATRÍCULA**
 
-* Cadastro de Tipo de 
+Uma matrícula também está associada a um tipo de matrícula. O SAPOS, por default, já cria os seguintes tipos de matrícula: 
