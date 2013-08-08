@@ -119,36 +119,66 @@ Aqui pode-se cadastrar as etapas realizadas. É preciso informar a matrícula, o
 
 **ÁREAS DE PESQUISA**
 
-**DISCIPLINAS**
+Áreas de pesquisa do programa de pós-graduação. Usamos esse cadastro para vincular as disciplinas obrigatórias de área. No futuro, teremos também a ligação de professores com as áreas de pesquisa. 
 
 **TIPOS DE DISCIPLINAS**
 
+Pode-se criar diversos tipos de disciplinas. Basta dizer o nome do tipo e informar se esse tipo de disciplina tem nota ou não. Por exemplo, a disciplina de Seminários no PCG não tem nota, então criamos um tipo específico para ela. Para exemplificar, listamos outros tipos que podem ser usados: obrigatória de área, obrigatória de curso, optativa, dissertação e tese, entre outros. 
+
+**DISCIPLINAS**
+
+Uma disciplina tem um nome, um código, um número de créditos, uma ementa e um tipo. Ela também pode ou não pertencer a uma área de pesquisa. 
+
 **TURMAS**
 
-_Busca Avançada:_
+Para criar uma turma é preciso informar o nome da turma (opcional), o ano, semestre e o professor que ministrará a disciplina (por enquanto é possível associar apenas um professor a cada turma). Ao clicar em Editar uma turma existente, é possível adicionar inscrições para aquela turma, ou alterar inscrições existentes.  
 
-_Emissão de Pauta:_
+_Busca Avançada:_ pode-se buscar por nome, ano, semestre, professor, disciplina e matrículas. A busca por matrícula funciona da seguinte forma: retorna-se todas as turmas em que aquela matrícula está ou já esteve inscrita. 
+
+_Emissão de Pauta:_ pode-se emitir pautas em PDF de turmas. Cada pauta tem o nome da disciplina, os nomes dos inscritos e a situação da inscrição. Se já houver nota lançada, as notas aparecem na pauta. No final há um campo para a assinatura do professor responsável pela turma. 
+
+_Lançamento de Notas:_ pode-se lançar as notas de uma turma usando o link Editar. 
 
 **INSCRIÇÕES**
 
+Pode-se lançar inscrições informando a matrícula, turma, situação, nota e se foi reprovado por falta. Isso também pode ser feito na tela de turma ou na tela de matrícula. 
+
 **ALOCAÇÕES**
+
+As alocações informam o horário e sala onde uma determinada turma será ministrada. É possível cadastrar essa informação diretamente na tela de turma. 
 
 ##FORMAÇÃO##
 
 **CURSOS**
 
+Os cursos são usados para informações estatísticas, pois no cadastro do aluno pode-se informar de qual curso ele veio. No futuro planeja-se disponibilizar buscas complexas que consigam usar essa informação. Por exemplo, pode-se querer saber "Quem são os meus alunos de mestrado que cursaram graduação em Ciência da Computação na UFF"? 
+
 **INSTITUIÇÕES**
+
+Os cursos estão ligados a instituições. O SAPOS já cria diversas instituições por default. Antes de incluir uma, veja se ela já não está cadastrada.  
 
 ##LOCALIDADES##
 
+As informações de localidade são vinculadas ao cadastro do aluno. 
+
 **CIDADES**
+
+Todas as cidades do Brasil já vêm pré-cadastradas no SAPOS. 
 
 **ESTADOS**
 
-**PAíSES** 
+Todos os estados do Brasil já vêm pré-cadastrados no SAPOS. 
+
+**PAÍSES** 
+
+Todos os países do mundo já vêm pré-cadastrados no SAPOS. 
 
 ##CONFIGURAÇÕES##
 
+**PAPÉIS**
+
+O papel determina as permissões que aquele usuário terá no sistema. Por default são criados seis tipos de papéis no SAPOS: administrador, aluno, coordenação, desconhecido, secretaria, professor.  
+
 **USUÁRIOS**
 
-**PAPÉIS**
+Cada usuário tem um email, um nome e um papel. Usuários com papel de administrador ou coordenador têm permissão para usar todas as funções do sistema. Usuários com papel de secretaria têm permissão de fazer tudo, exceto cadastrar novos usuários. Usuários com papel de professor têm direito de visualizar tudo, mas não podem editar, incluir nem excluir nada. Eles podem usar as buscas avançadas e emitir relatórios, pautas, boletim e histórico. Professor também não tem permissão de ver a aba de configuração. O papel de aluno ainda não está em uso no SAPOS. 
