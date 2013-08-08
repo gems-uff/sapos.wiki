@@ -40,7 +40,9 @@ Uma matrícula está associada a um tipo de matrícula. O SAPOS, por default, j�
 
 **PROFESSORES**
 
-O SAPOS permite cadastrar professores que atuam como orientadores dos alunos, mesmo que eles não sejam credenciados no programa de pós-graduação. Para controlar os professores que estão credenciados, existe a funcionalidade de credenciamento. No link "Visualizar" dessa tela, é possível obter a lista das orientações ativas de cada professor. Ao lado de cada matrícula que está sendo orientada por aquele professor aparece um valor que pode ser 0,5 ou 1,0. Trata-se dos pontos de orientação. Sempre que houver um co-orientador credenciado para aquela matrícula, é atribuído 0,5 pontos de orientação para cada orientador. Sempre que não houver co-orientador, ou que o co-orientador não seja credenciado em nenhum nível, é atribuído 1,0 ponto de orientação para o orientador credenciado. A figura abaixo mostra um exemplo. 
+O SAPOS permite cadastrar professores que atuam como orientadores dos alunos, mesmo que eles não sejam credenciados no programa de pós-graduação. Para controlar os professores que estão credenciados, existe a funcionalidade de credenciamento. 
+
+_Cálculo de Pontos de Orientação:_ No link "Visualizar" dessa tela, é possível obter a lista das orientações ativas de cada professor. Ao lado de cada matrícula que está sendo orientada por aquele professor aparece um valor que pode ser 0,5 ou 1,0. Trata-se dos pontos de orientação. Sempre que houver um co-orientador credenciado para aquela matrícula, é atribuído 0,5 pontos de orientação para cada orientador. Sempre que não houver co-orientador, ou que o co-orientador não seja credenciado em nenhum nível, é atribuído 1,0 ponto de orientação para o orientador credenciado. A figura abaixo mostra um exemplo. 
 
 ![<tela de pontos de orientação>](http://www.ic.uff.br/~vanessa/images/sapos/pontos-orientacao.png)  
 
@@ -58,11 +60,31 @@ Para separar os professores que são credenciados dos que não são, deve-se cad
 
 **AGÊNCIAS DE FOMENTO**
 
-**ALOCAÇÃO DE BOLSAS**
+Agências de fomento que fornecem bolsas aos alunos do programa. O SAPOS já cria algumas por default. 
+
+**TIPOS DE BOLSA**
+
+Cada agência de fomento tem alguns tipos de bolsa com especificidades. Esse tipos podem ser cadastrados nessa tela. O SAPOS já cadastra alguns tipos por default, como por exemplo "DS" para bolsas da agência de fomento "CAPES". 
 
 **BOLSAS**
 
-**TIPOS DE BOLSA**
+Aqui devem ser incluídas todas as bolsas de que o Programa de Pós-Graduação dispõe para alocar para seus alunos. Cada bolsa deve receber um número (por exemplo "CAPESMDS01") que será usado para fazer referência a essa bolsa. Uma bolsa tem uma data de início (que é quando ela foi concedida pela agência de fomento ao programa) e uma data de fim. A data de fim deve ficar em branco se a bolsa foi concedida sem prazo específico para o programa, ou seja, se ela puder ser alocada a várias alunos ao longo de sua vida útil.  
+
+**ALOCAÇÃO DE BOLSAS**
+
+Normalmente, uma bolsa pode ser alocada a diversos alunos ao longo de sua vida útil. Ao criar uma alocação de bolsa, deve-se informar o número de matrícula, o número da bolsa, a data de início e a data limite de concessão da bolsa. Quando a bolsa terminar (ou se o aluno desistir da bolsa), deve-se editar essa alocação de bolsa e adicionar a data de fim da bolsa. O SAPOS faz algumas validações importantes. A Figura abaixo mostra duas alocações, em momentos diferentes, para uma mesma bolsa. O SAPOS permite isso.
+
+![<alocação ok>](http://www.ic.uff.br/~vanessa/images/sapos/alocacao-ok.png)
+
+Caso alguém tente fazer alocações sobrepostas da mesma bolsa, o SAPOS emite mensagem de erro e não permite o cadastro. A Figura abaixo mostra um exemplo. 
+
+![<alocação com erro>](http://www.ic.uff.br/~vanessa/images/sapos/alocacao-errada1.png)
+
+Outra fonte de erro acontece ao tentar alocar uma bolsa que ultrapassa a data de fim cadastrada para aquela bolsa. A Figura abaixo mostra um exemplo. 
+
+![<alocação com erro>](http://www.ic.uff.br/~vanessa/images/sapos/alocacao-errada2.png)
+
+É possível também fazer o cadastro de alocação de bolsa diretamente na tela de matrícula. Ali, as mesmas verificações são realizadas. 
 
 ##ETAPAS##
 
