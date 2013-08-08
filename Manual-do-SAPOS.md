@@ -1,8 +1,20 @@
 **(This page is in Portuguese because it is intended for SAPOS final users)**
 
-O SAPOS possui diversas funcionalidades, as quais listamos a seguir. As funcionalidades estão agrupadas por afinidade em diversas abas. Abaixo, agrupamos as funcionalidades da mesma forma em que elas aparecem no SAPOS. Para cada tipo de informação mantida pelo SAPOS existe uma opção de busca simples. Em algumas telas mais importantes, existe a opção de busca avançada que é capaz de cruzar diversas informações. Sempre que essa opção existir para alguma tela, ela estará explicitada abaixo. 
+O SAPOS possui diversas funcionalidades, as quais listamos a seguir. As funcionalidades estão agrupadas por afinidade em diversas abas. Abaixo, agrupamos as funcionalidades da mesma forma em que elas aparecem no SAPOS. 
+
+É importante notar que as datas no SAPOS são sempre informadas com mês e ano apenas. Assume-se o primeiro dia do mês para datar iniciais e o último dia do mês para datas finais.  
+
+Para cada tipo de informação mantida pelo SAPOS existe uma opção de busca simples. Em algumas telas mais importantes, existe a opção de busca avançada que é capaz de cruzar diversas informações. Sempre que essa opção existir para alguma tela, ela estará explicitada abaixo. 
 
 ## ALUNOS ##
+
+**NÍVEIS**
+
+Um nível é basicamente um tipo de curso. Por default, o SAPOS já cria os níveis graduação, especialização, mestrado e doutorado. No entanto, os nomes dos níveis são configuráveis (basta excluir estes e adicionar outros). Uma matrícula sempre está associada a um nível. 
+
+**TIPOS DE MATRÍCULA**
+
+Uma matrícula está associada a um tipo de matrícula. O SAPOS, por default, já cria os seguintes tipos de matrícula: Avulso, Especial, Regular.
 
 **ALUNOS**
 
@@ -24,17 +36,10 @@ _Inscrição em Disciplinas:_ a secretaria pode usar a tela de matrículas para 
 
 _Emissão de Relatório:_ qualquer busca que seja feita na tela de matrículas pode ser materializada em um relatório em PDF que contém o número da matrícula, nome do aluno, data de admissão e data de desligamento. Basta usar o botão "Gerar Relatório" após efetuar uma busca. 
 
-**NÍVEIS**
-
-Um nível é basicamente um tipo de curso. Por default, o SAPOS já cria os níveis graduação, especialização, mestrado e doutorado. No entanto, os nomes dos níveis são configuráveis (basta excluir estes e adicionar outros). Uma matrícula sempre está associada a um nível. 
-
 **RAZÕES DE DESLIGAMENTO** 
 
 Uma matrícula, após certo tempo, terá um desligamento associado. Isso ocorre quando o aluno termina o curso ou quando desiste do curso, por exemplo. As razões de desligamento são configuráveis. Por default, o SAPOS já cria as seguintes razões de desligamento: Defesa, Rendimento, Desistência, Prazo, Especial => Regular. Outras podem ser adicionadas, conforme a necessidade do programa de pós-graduação. 
 
-**TIPOS DE MATRÍCULA**
-
-Uma matrícula está associada a um tipo de matrícula. O SAPOS, por default, já cria os seguintes tipos de matrícula: Avulso, Especial, Regular.
 
 ## PROFESSORES ##
 
@@ -88,13 +93,27 @@ Outra fonte de erro acontece ao tentar alocar uma bolsa que ultrapassa a data de
 
 ##ETAPAS##
 
+**TIPOS DE ETAPAS**
+
+Cada programa de pós-graduação tem suas especificidades. Normalmente, para que o aluno complete o curso, ele precisa cumprir algumas etapas. Cada etapa tem um prazo para ser cumprida. Por exemplo, todo aluno de doutorado precisa defender o Exame de Qualificação em um certo prazo. Pode-se então cadastrar Exame de Qualificação como uma etapa para o nível Doutorado, e especificar o prazo que o aluno tem para cumprir essa etapa (por exemplo, 5 períodos). O prazo pode ser especificado em dias, meses e semestres. O prazo total será a soma dos valores especificados em cada um desses campos. Por exemplo, se para defender o Exame de Qualificação o aluno tiver 5 períodos 2 meses e 1 dia, basta informar 5, 2 e 1 respectivamente nos campos de prazo em períodos, meses e dias dessa etapa. 
+
+Quando o prazo é em períodos, assume-se que o primeiro período começa em março e o segundo período começa em agosto de cada ano. Se a matrícula de um aluno tem data de admissão em Março de 2013 e o sistema diz que ele tem 1 período para realizar a etapa Prova de Inglês, isso significa que ele tem que cumprir essa etapa no máximo até Julho de 2013.  
+
+Por default, o SAPOS já vem com as etapas de Exame de Qualificação, Pedido de Banca e Prova de Inglês cadastradas. É preciso editar essas etapas para cadastrar o prazo que se aplica a cada uma delas no seu programa de pós-graduação. Pode-se excluir algumas dessas etapas, ou cadastrar outras. 
+
+**TIPOS DE PRORROGAÇÃO**
+
+Em alguns programas de pós-graduação, uma etapa pode ser prorrogada por um determinado período de tempo. Por exemplo, pode ser que o aluno possa pedir prorrogação para cumprir a etapa de Exame de Qualificação. Ao criar um tipo de prorrogação deve-se informar o nome do tipo de prorrogação, a etapa que ela prorroga e por quanto tempo aquela prorrogação adia o prazo que o aluno tem para cumprir aquela etapa. Por exemplo, pode-se criar uma prorrogação chamada "Prorrogação Regular" que prorroga a etapa "Pedido de Banca" por 1 semestre. Aqui, da mesma forma que na tela de etapas, pode-se usar períodos, meses e dias para especificar o prazo que será concedido na prorrogação. 
+
+Pode-se consultar as matrículas que estão com alguma etapa já cumprida na busca avançada de matrículas. Lá também é possível buscar por matrículas que estarão com uma determinada etapa atrasada em uma data específica.   
+
 **PRORROGAÇÕES CONCEDIDAS**
+
+
 
 **REALIZAÇÕES DE ETAPAS**
 
-**TIPOS DE ETAPAS**
 
-**TIPOS DE PRORROGAÇÃO**
 
 ##DISCIPLINAS##
 
