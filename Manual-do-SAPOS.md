@@ -57,6 +57,8 @@ _Cálculo de Pontos de Orientação:_ No link "Visualizar" dessa tela, é possí
 
 _Busca Avançada:_ a busca avançada de orientações permite cruzar informações como o nome do orientador, se a orientação está ativa ou não (entende-se por orientação ativa toda aquela em que não existe um desligamento associado à matrícula do orientando), nome do aluno, entre outros. 
 
+_Emissão de Relatório:_ qualquer busca que seja feita na tela de orientações pode ser materializada em um relatório em PDF que contém o nome do professor, número da matrícula que ele orienta, nome do aluno e nível. Basta usar o botão "Gerar Relatório" após efetuar uma busca.
+
 **CREDENCIAMENTOS**
 
 Para separar os professores que são credenciados dos que não são, deve-se cadastrar a informação de credenciamento. Para adicionar um credenciamento informa-se o nome do professor, o nível em que ele está credenciado. Como exemplo, um professor pode estar credenciado para orientar apenas mestrado, e outro pode estar credenciado para orientar mestrado e doutorado. Nesse último caso, adiciona-se a informação de credenciamento duas vezes: uma para mestrado, e outra para doutorado. Quando um professor é descredenciado, basta excluir a informação de credenciamento dele. As orientações antigas dele continuam preservadas, uma vez que ele continua existindo como professor -- apenas o credenciamento é apagado. 
@@ -75,6 +77,11 @@ Cada agência de fomento tem alguns tipos de bolsa com especificidades. Esse tip
 
 Aqui devem ser incluídas todas as bolsas de que o Programa de Pós-Graduação dispõe para alocar para seus alunos. Cada bolsa deve receber um número (por exemplo "CAPESMDS01") que será usado para fazer referência a essa bolsa. Uma bolsa tem uma data de início (que é quando ela foi concedida pela agência de fomento ao programa) e uma data de fim. A data de fim deve ficar em branco se a bolsa foi concedida sem prazo específico para o programa, ou seja, se ela puder ser alocada a várias alunos ao longo de sua vida útil.  
 
+_Busca Avançada:_ pode-se buscar por número de bolsa, data de início, data de fim, agência de fomento, tipo de bolsa e nível. 
+
+_Emissão de Relatório:_ qualquer busca que seja feita na tela de bolsas pode ser materializada em um relatório em PDF que contém o número da bolsa, nível, agência, tipo, data de início e data de fim. Basta usar o botão "Gerar Relatório" após efetuar uma busca.
+
+
 **ALOCAÇÃO DE BOLSAS**
 
 Normalmente, uma bolsa pode ser alocada a diversos alunos ao longo de sua vida útil. Ao criar uma alocação de bolsa, deve-se informar o número de matrícula, o número da bolsa, a data de início e a data limite de concessão da bolsa. Quando a bolsa terminar (ou se o aluno desistir da bolsa), deve-se editar essa alocação de bolsa e adicionar a data de fim da bolsa. O SAPOS faz algumas validações importantes. A Figura abaixo mostra duas alocações, em momentos diferentes, para uma mesma bolsa. O SAPOS permite isso.
@@ -90,6 +97,10 @@ Outra fonte de erro acontece ao tentar alocar uma bolsa que ultrapassa a data de
 ![<alocação com erro>](http://www.ic.uff.br/~vanessa/images/sapos/alocacao-errada2.png)
 
 É possível também fazer o cadastro de alocação de bolsa diretamente na tela de matrícula. Ali, as mesmas verificações são realizadas. 
+
+_Busca Avançada:_ pode-se buscar por número de bolsa, data de início, data limite de concessão, data de encerramento, matrícula, orientador, agência de fomento, tipo de bolsa, nível e por bolsas ativas ou inativas (bolsas inativas são bolsas que cuja alocação já se encerrou -- ou seja, que possuem data de fim preenchida). 
+
+_Emissão de Relatório:_ qualquer busca que seja feita na tela de alocação de bolsas pode ser materializada em um relatório em PDF que contém o número da bolsa, data de início, data limite de concessão, data de encerramento e número da matrícula. Basta usar o botão "Gerar Relatório" após efetuar uma busca.
 
 ##ETAPAS##
 
