@@ -2,7 +2,7 @@
 
 O SAPOS possui diversas funcionalidades, as quais listamos a seguir. As funcionalidades estão agrupadas por afinidade em diversas abas. Abaixo, agrupamos as funcionalidades da mesma forma em que elas aparecem no SAPOS. 
 
-É importante notar que as datas no SAPOS são sempre informadas com mês e ano apenas. Assume-se o primeiro dia do mês para datar iniciais e o último dia do mês para datas finais.  
+É importante notar que as datas no SAPOS são sempre informadas com mês e ano apenas. Assume-se o primeiro dia do mês para datas iniciais e o último dia do mês para datas finais.  
 
 Para cada tipo de informação mantida pelo SAPOS existe uma opção de busca simples. Em algumas telas mais importantes, existe a opção de busca avançada que é capaz de cruzar diversas informações. Sempre que essa opção existir para alguma tela, ela estará explicitada abaixo. 
 
