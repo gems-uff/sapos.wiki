@@ -1,5 +1,8 @@
 The versioning policy of SAPOS consists in using _M.m.b_ schema, where _M_ refers to a major functional improvement, _m_ refers to a minor functional improvement, and _b_ refers to bug fixes. Please, check http://semver.org/ for a complete explanation. 
 
+Version 2.4.4:
+* Bug fix: https://github.com/gems-uff/sapos/issues/38
+
 Version 2.4.3:
 * Bug fix: https://github.com/gems-uff/sapos/issues/45
 
