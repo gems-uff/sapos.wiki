@@ -13,6 +13,7 @@ With no futher delay, let us proceed!
 To make this tutorial quick, we'll assume that you already have the following features installed on your machine:
 * MySQL
 * Ruby **1.9.3**. 
+
 > Make sure you're using Ruby's correct version.
 
 And, last but not least,
