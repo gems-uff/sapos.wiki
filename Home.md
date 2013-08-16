@@ -3,7 +3,7 @@ Welcome to the SAPOS Wiki and Documentation.
 ## Setup
 This is a simple and fast guide to correctly set the environment to get you going with our plataform, so you can develop and contribute.
 
-Remmember that this guide will help you to set a **development** environment. The production environment setup requires a little more care. Its guide will come soon.
+Remember that this guide will help you to set a **development** environment. The production environment setup requires a little more care. Its guide will come soon.
 
 You shall move on to others guides and/or tutorials, if you want to know the features of our plataform, as soon as you finish this guide.
 
@@ -81,4 +81,6 @@ rails -s
 
 This will start a server at a default port (which is, generally, 3000), allowing you to access your web aplication.
 
-Then, all you have to do now is access `localhost:3000`, sign in using `admin@change.me` user and `admin` password, and enjoy! :)
+Then, all you have to do now is access `localhost:3000`, sign in using `admin@change.me` user and `admin` password, and enjoy the application.
+
+> **Reminder**: Go to Configurations and change the email and password of the user `admin@change.me` after signing in.
