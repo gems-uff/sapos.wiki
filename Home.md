@@ -58,7 +58,7 @@ production:
 ```
 The `database.yml`, as you can suggestively tell, is the database setup file which will tell to Rails the username, the password and other informations concerning the database which will be used in your application.
 
-Since this is a quick tutorial, we'll not enter further in detail about the options available in this configuration file.
+Since this is a quick tutorial, we'll not explain any further detail about the options available in this configuration file.
 
 So we recommend that you do not change `database.yml` content. This way, the development database engine will be, by default, SQLite. This will make things quick...
 
@@ -70,7 +70,15 @@ To do that, execute the following command on terminal:
 $ rake db:setup
 ```
 
-The `rake db:create` create the database environment. The `rake db:schema:load` loads the `schema.rb` into the database. And, last but not least, `rake db:seed` executes the file `seed.rb`.
+This command, `rake db:setup`, is a fast way to do the following:
+
+```bash
+$ rake db:create
+$ rake db:schema:load
+$ rake db:seed
+```
+
+The `rake db:create` create the database environment. The `rake db:schema:load` loads the `schema.rb` into the database. And, last but not least, `rake db:seed` executes the file `seed.rb`. 
 
 With this, the database should be successfully generated, and you should be ready to go!
 
