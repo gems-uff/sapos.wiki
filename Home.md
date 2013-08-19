@@ -22,7 +22,7 @@ And, last but not least,
 With that said, we can proceed smoothly. :)
 
 ## Configuration
-First of all, clone the project by opening the terminal (on Windows, Git Bash):
+First of all, clone the project by opening the terminal:
 
 ```bash
 $ git clone git@github.com:gems-uff/sapos.git
