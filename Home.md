@@ -28,6 +28,14 @@ First of all, clone the project by opening the terminal:
 $ git clone git@github.com:gems-uff/sapos.git
 ```
 
+Then, as the most of Ruby projects, right after creating a new Rails project, we'll execute:
+
+```bash
+$ bundle install --without staging production
+```
+
+This will install the dependencies of the all groups except production.
+
 Then, the next step is setting up the database info. For this step of the configuration go to the `config` folder on the project root. 
 
 There you'll find a file named `database.yml`.
