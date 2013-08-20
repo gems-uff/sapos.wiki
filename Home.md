@@ -34,7 +34,7 @@ Then, as the most of Ruby projects, right after creating a new Rails project, we
 $ bundle install --without staging production
 ```
 
-This will install the dependencies of the all groups except production.
+This command will analise the file `Gemfile.lock` and install the dependencies of the project. The flag `--without` just tell what environment(s) shall not have its dependencies installed.
 
 Then, the next step is setting up the database info. For this step of the configuration go to the `config` folder on the project root. 
 
