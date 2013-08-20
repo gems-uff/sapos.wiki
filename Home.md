@@ -92,7 +92,7 @@ With this, the database should be successfully generated, and you should be read
 
 Execute the following line on your terminal:
 ```bash
-rails -s
+rails server
 ```
 
 This will start a server at a default port (which is, generally, 3000), allowing you to access your web aplication.
