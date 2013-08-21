@@ -1,6 +1,6 @@
 Welcome to the SAPOS Wiki and Documentation.
 
-## Setup
+## Development Environment Quick Setup
 This is a simple and fast guide to correctly set the environment to get you going with our plataform, so you can develop and contribute.
 
 Remember that this guide will help you to set a **development** environment. The production environment setup requires a little more care. Its guide will come soon.
