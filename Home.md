@@ -1,10 +1,10 @@
 Welcome to the SAPOS Wiki and Documentation.
 
 # Index
-* [Quick install for development](Quick-install-for-development)
+* [Quick install for development](wiki/Quick-install-for-development)
 
-* [Contributing](Contributing)
+* [Contributing](wiki/Contributing)
 
-* [Manual do SAPOS](Manual-do-SAPOS)
+* [Manual do SAPOS](wiki/Manual-do-SAPOS)
 
-* [Version History](Version-History)
+* [Version History](wiki/Version-History)
