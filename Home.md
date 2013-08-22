@@ -4,6 +4,7 @@ Welcome to the SAPOS Wiki and Documentation.
 * [Manual do SAPOS](wiki/Manual-do-SAPOS) (in Portuguese)
 
 # Development Guides
-* [Quick install for development](wiki/Quick-install-for-development)
+* [Quick install]()
+* [Explained Quick install for development](wiki/Quick-install-for-development)
 * [Contributing](wiki/Contributing)
 * [Version History](wiki/Version-History)
