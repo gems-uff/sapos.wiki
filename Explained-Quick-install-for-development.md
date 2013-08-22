@@ -1,7 +1,7 @@
 ## Development Environment Quick Setup
 This is a simple and fast guide to correctly set the environment to get you going with our plataform, so you can develop and contribute.
 
-Remember that this guide will help you to set a **development** environment. The production environment setup requires a little more care. Its guide will come soon.
+Remember that this guide will help you to set a **development** environment. The production environment setup requires a little more care. Its guide can be found [here](Explained-Quick-install-for-production).
 
 You shall move on to other guides and/or tutorials, if you want to know the features of our plataform, as soon as you finish this guide.
 
