@@ -1,7 +1,7 @@
 Welcome to the SAPOS Wiki and Documentation.
 
 # Final Users' Guides
-* [Manual do SAPOS](wiki/Manual-do-SAPOS) (in portuguese)
+* [Manual do SAPOS](wiki/Manual-do-SAPOS) (in Portuguese)
 
 # Development Guides
 * [Quick install for development](wiki/Quick-install-for-development)
