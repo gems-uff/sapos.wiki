@@ -5,6 +5,6 @@ Welcome to the SAPOS Wiki and Documentation.
 
 # Development Guides
 * [Quick install](wiki/Quick-install)
-* [Explained Quick install for development](wiki/Quick-install-for-development)
+* [Explained Quick install for development](wiki/Explained-Quick-install-for-development)
 * [Contributing](wiki/Contributing)
 * [Version History](wiki/Version-History)
