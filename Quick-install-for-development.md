@@ -51,4 +51,4 @@ This will start a server at a default port (which is, generally, 3000), allowing
 
 Then, all you have to do is access `localhost:3000`, sign in using `admin@change.me` user and `admin` password, and enjoy the application.
 
-> **Reminder**: Go to Configurations and change the email and password of the user `admin@change.me` after signing in. See SAPOS Manual for more details on how to do this. 
+> **Reminder**: Go to Configurations and change the email and password of the user `admin@change.me` after signing in. See [SAPOS User Guide](https://github.com/gems-uff/sapos/wiki/Manual-do-SAPOS) for more details on how to do this. 
