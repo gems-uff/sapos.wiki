@@ -16,4 +16,4 @@ $ rails server
 ```
 Postcondition: Access http://0.0.0.0:3000 using `admin@change.me` user and `admin` password
 
-If you want a more detailed information about these steps go to [Explained Quick install for development](wiki/Explained-Quick-install-for-development).
+If you want a more detailed information about these steps go to [Explained Quick install for development](Explained-Quick-install-for-development).
