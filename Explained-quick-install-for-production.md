@@ -40,7 +40,56 @@ Now, you shall copy the new key, edit the file `config/initializers/secret_token
 
 We are almost there! Now we need to make Rails generate the database stuff and, then, we are ready to go.
 
-To do that, execute the following command on terminal:
+We suggest that you use MySQL engine for the production environment. So, we need to setup some of the database stuff. These stuff are located in `config/database.yml`. This file should look like this:
+
+```yml
+# SQLite version 3.x
+#   gem install sqlite3
+development:
+  adapter: sqlite3
+  database: db/development.sqlite3
+  pool: 5
+  timeout: 5000
+
+# Warning: The database defined as "test" will be erased and
+# re-generated from your development database when you run "rake".
+# Do not set this db to the same as development or production.
+test:
+  adapter: sqlite3
+  database: db/test.sqlite3
+  pool: 5
+  timeout: 5000
+
+production:
+  adapter: sqlite3
+  database: db/production.sqlite3
+  pool: 5
+  timeout: 5000
+```
+
+The `database.yml`, as you can suggestively tell, is the database setup file which will tell to Rails the username, the password and other informations concerning the database which will be used in your application.
+
+Since this is a quick tutorial, we'll not explain any further detail about the options available in this configuration file. So we suggest that you just change the production environment setup, like that:
+
+```yml
+# gem install mysql2
+
+(...)
+
+production:
+  adapter: mysql2
+  encoding: utf8 
+  reconnect: false
+  database: sapos_production
+  pool: 5
+  username: sapos
+  password: **********
+  socket: /var/run/mysqld/mysqld.sock
+```
+
+As you can see, its a pretty suggestive configuration file. Just fill it with the matching information about your database and it'll work nicelly.
+
+Now, we need to use this info and make Rails generate the database structure for us. To do that, execute:
 
 ```bash
 $ rake db:setup
