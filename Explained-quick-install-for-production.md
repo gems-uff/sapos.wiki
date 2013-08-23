@@ -99,6 +99,14 @@ The `rake db:setup` will create the database of the current environment, creatin
 
 With this, the database should be successfully generated, and you should be ready to go!
 
+But first, in such important environment as production is, you must ensure that your important information, such as database user and password in `database.yml` and the key from the `secret_token.rb`, will be inaccessible. To do this, just remove the _read_ permission, by doing:
+
+```bash
+$ chmod o-r  config/database.yml config/initializers/secret_token.rb
+```
+
+Now, you should be ready to start to access the project...
+
 Execute the following line on your terminal:
 ```bash
 rails server
