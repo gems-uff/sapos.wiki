@@ -8,29 +8,26 @@ You shall move on to other guides and/or tutorials, if you want to know the feat
 With no futher delay, let us proceed!
 
 ## Requirements
-To make this tutorial quick, we'll assume that you already have **Ruby _1.9.3_** installed on your machine.
+To make this tutorial quick, we'll assume that you already have the following instaled in your computer:
 
+* **Ruby _1.9.3_** 
 > Make sure you're using Ruby's correct version.
+
+* Apache
+* Passenger
 
 
 With that said, we can proceed smoothly. :)
 
 ## Configuration
-First of all, clone the project by opening the terminal:
+First of all, clone the project at the `usr/local` folder:
 
 ```bash
+$ cd /usr/local
 $ git clone git@github.com:gems-uff/sapos.git
 ```
 
-Then, as the majority of Ruby projects, right after creating a new Rails project, we'll execute:
-
-```bash
-$ bundle install
-```
-
-This command will analise the file `Gemfile.lock` and install the dependencies of the project. In development guide we used the flag `--without` which tells what environment(s) shall not have its dependencies installed. Notice that, now, we do not exclude any environment.
-
-Now, another thing that we have not done in the development guide is generate a key (a secret token) which allows sessions for the application to be verified against a known secure key to prevent tampering. To do that you should execute:
+Now, here's something that we have not done in the development guide: generate a key (a secret token) which allows sessions for the application to be verified against a known secure key to prevent tampering. To do that you should execute:
 
 ```bash
 $ bundle exec rake secret
@@ -38,9 +35,9 @@ $ bundle exec rake secret
 
 Now, you shall copy the new key, edit the file `config/initializers/secret_token.rb` and add the key to the file, or replace the existing token.
 
-We are almost there! Now we need to make Rails generate the database stuff and, then, we are ready to go.
+We need, now, to make Rails generate the database stuff.
 
-We suggest that you use MySQL engine for the production environment. So, we need to setup some of the database stuff. These stuff are located in `config/database.yml`. This file should look like this:
+We suggest that you use **MySQL** engine for the production environment. So, we need to setup some of the database stuff. These stuff are located in `config/database.yml`. This file should look like this:
 
 ```yml
 # SQLite version 3.x
@@ -69,7 +66,7 @@ production:
 
 The `database.yml`, as you can suggestively tell, is the database setup file which will tell to Rails the username, the password and other informations concerning the database which will be used in your application.
 
-Since this is a quick tutorial, we'll not explain any further detail about the options available in this configuration file. So we suggest that you just change the production environment setup, like that:
+Since this is a quick tutorial, we'll not explain any further detail about the options available in this configuration file. So we suggest that you just change the production environment setup, like thit:
 
 ```yml
 # gem install mysql2
@@ -89,15 +86,27 @@ production:
 
 As you can see, its a pretty suggestive configuration file. Just fill it with the matching information about your database and it'll work nicelly.
 
-Now, we need to use this info and make Rails generate the database structure for us. To do that, execute:
+Then, we'll install the dependencies of the project. To do that, execute this:
 
 ```bash
-$ rake db:setup
+$ bundle install
 ```
+
+Now, we need to use these info and make Rails generate the entire structure for us. To do that, execute:
+
+```bash
+$ bundle install --deployment --without development test
+$ bundle exec rake db:setup
+$ bundle exec rake assets:clean assets:precompile
+```
+
+The `bundle install` will analise the file `Gemfile.lock` and install the dependencies of the project. Notice that we used the flag `--without`, which tells what environment(s) shall not have its dependencies installed, to exclude the (re)installation of the development and test environment.
 
 The `rake db:setup` will create the database of the current environment, creating all the required tables, and then run the `db/seed.rb` file to insert default data on the database.
 
-With this, the database should be successfully generated, and you should be ready to go!
+The `rake assets:clean` clean all compiled assets and the `assets:precompile` compile all the assets named in the `config.assets.precompile`.
+
+With this the database should be successfully generated!
 
 But first, in such important environment as production is, you must ensure that your important information, such as database user and password in `database.yml` and the key from the `secret_token.rb`, will be inaccessible. To do this, just remove the _read_ permission, by doing:
 
@@ -105,14 +114,30 @@ But first, in such important environment as production is, you must ensure that 
 $ chmod o-r  config/database.yml config/initializers/secret_token.rb
 ```
 
-Now, you should be ready to start to access the project...
+Now, create a link of this project `public` folder to the Apache root folder:
 
-Execute the following line on your terminal:
 ```bash
-rails server
+$ ln -s /usr/local/sapos/public /var/www/sapos
 ```
 
-This will start a server at a default port (which is, generally, 3000), allowing you to access your web application.
+And enable the Passenger on this folder by associating the domain `/sapos` to the directory `/var/www/sapos`. To do that, edit the `/etc/apache2/conf.d` configuration file and insert this:
+
+```
+<Directory /var/www/sapos/>
+    Options -MultiViews
+    PassengerEnabled on
+    RackBaseURI /sapos
+</Directory>
+```
+
+Now that you changed the configurations of your server you shall restart it to make all modifications work. Just run:
+
+```
+$ /etc/init.d/apache restart
+```
+
+Now you should be ready to start to access the project.
+To do so, just access http://www.foo.com/sapos , where www.foo.com shall be replaced by the server domain.
 
 Then, all you have to do is access `localhost:3000`, sign in using `admin@change.me` user and `admin` password, and enjoy the application.
 
