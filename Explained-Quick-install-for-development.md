@@ -7,7 +7,11 @@ You shall move on to other guides and/or tutorials, if you want to know the feat
 
 With no futher delay, let us proceed!
 
-## Requirements
+## Sumary
+* [Requirements](#wiki-requirements)
+* [Configuration](#wiki-configuration)
+
+## <a name="requirements"/> Requirements
 To make this tutorial quick, we'll assume that you already have **Ruby _1.9.3_** installed on your machine.
 
 > Make sure you're using Ruby's correct version.
@@ -15,7 +19,7 @@ To make this tutorial quick, we'll assume that you already have **Ruby _1.9.3_**
 
 With that said, we can proceed smoothly. :)
 
-## Configuration
+## <a name="configuration"/> Configuration
 First of all, clone the project by opening the terminal:
 
 ```bash
