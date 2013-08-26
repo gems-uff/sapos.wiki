@@ -56,4 +56,4 @@ Some examples of adapters:
 
 ### Can I have more than you instance of the project in the same machine.
 Certainly!
-But you should edit the file `config/initializers/session_store.rb` and give new names to the cookies in a way that will not conflict with the other instance of the project.
+But you should edit the file `config/initializers/session_store.rb` and give new names to the cookies in a way that they will not conflict with the other instance of the project.
