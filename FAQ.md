@@ -1,10 +1,12 @@
 ## Questions Sumary
 
-* [How can I use any other database engine than SQLite?](#wiki-db-engine)
+* [Can I use any other database engine than SQLite?](#wiki-db-engine)
 
 ## Questions
 
-### <a name="db-engine"/>How can I use any other database engine than SQLite?
+### <a name="db-engine"/>Can I use any other database engine than SQLite?
+_"Yes, you can!"_ - Obama, Barack
+
 You can change any configuration concerning the database in the file `config/database.yml`.
 The file should be something like this:
 ```yml
