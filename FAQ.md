@@ -1,0 +1,53 @@
+## Questions Sumary
+
+* [How can I use any other database engine than SQLite?](#wiki-db-engine)
+
+## Questions
+
+### <a name="db-engine"/>How can I use any other database engine than SQLite?
+You can change any configuration concerning the database in the file `config/database.yml`.
+The file should be something like this:
+```yml
+# SQLite version 3.x
+#   gem install sqlite3
+development:
+  adapter: sqlite3
+  database: db/development.sqlite3
+  pool: 5
+  timeout: 5000
+
+# Warning: The database defined as "test" will be erased and
+# re-generated from your development database when you run "rake".
+# Do not set this db to the same as development or production.
+test:
+  adapter: sqlite3
+  database: db/test.sqlite3
+  pool: 5
+  timeout: 5000
+
+production:
+  adapter: sqlite3
+  database: db/production.sqlite3
+  pool: 5
+  timeout: 5000
+```
+
+The file itself is really suggestive. You have three differents environment: `development`, `test` and `production`. Each environment have these set of options:
+
+* adapter
+* encoding
+* database
+* pool
+* username
+* password
+* socket
+* host
+* port
+* timeout
+
+Once again, each option name is suggestive. But the most important part is the **adapter**, which tells Rails which database engine you are using so it can use the matching engine sintax.
+
+Some examples of adapters:
+* mysql2 (MySQL)
+* postgresql (PostgreSQL)
+* sqlite3 (SQLite)
