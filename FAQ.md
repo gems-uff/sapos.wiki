@@ -1,7 +1,7 @@
 ## Questions Sumary
 
 * [Can I use any other database engine than SQLite?](#wiki-db-engine)
-
+* [Can I have more than you instance of the project in the same machine?](#wiki-more-instance)
 ## Questions
 
 ### <a name="db-engine"/>Can I use any other database engine than SQLite?
@@ -52,5 +52,5 @@ Some examples of adapters:
 * postgresql (PostgreSQL)
 * sqlite3 (SQLite)
 
-### Can I have more than you instance of the project in the same machine.
+### <a name="more-instance"/>Can I have more than you instance of the project in the same machine?
 Yes, but you should edit the file `config/initializers/session_store.rb` and give new names to the cookies in a way that they will not conflict with the other instance of the project.
