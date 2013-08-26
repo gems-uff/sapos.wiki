@@ -115,6 +115,7 @@ Now, create a link of this project `public` folder to the Apache root folder:
 ```bash
 # ln -s /usr/local/sapos/public /var/www/sapos
 ```
+> Run the command above as Super User.
 
 And enable the Passenger on this folder by associating the domain `/sapos` to the directory `/var/www/sapos`. To do that, edit the `/etc/apache2/conf.d` configuration file and insert this:
 
@@ -131,6 +132,7 @@ Now that you changed the configurations of your server you shall restart it to m
 ```
 # /etc/init.d/apache restart
 ```
+> Run the command above as Super User.
 
 Now you should be ready to start to access the project.
 To do so, just access http://www.foo.com/sapos , where www.foo.com shall be replaced by the server domain.
