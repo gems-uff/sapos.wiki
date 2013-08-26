@@ -5,8 +5,6 @@
 ## Questions
 
 ### <a name="db-engine"/>Can I use any other database engine than SQLite?
-_"Yes, you can!"_ - Obama, Barack
-
 You can change any configuration concerning the database in the file `config/database.yml`.
 The file should be something like this:
 ```yml
@@ -55,5 +53,4 @@ Some examples of adapters:
 * sqlite3 (SQLite)
 
 ### Can I have more than you instance of the project in the same machine.
-Certainly!
-But you should edit the file `config/initializers/session_store.rb` and give new names to the cookies in a way that they will not conflict with the other instance of the project.
+Yes, but you should edit the file `config/initializers/session_store.rb` and give new names to the cookies in a way that they will not conflict with the other instance of the project.
