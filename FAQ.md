@@ -53,5 +53,7 @@ Some examples of adapters:
 * postgresql (PostgreSQL)
 * sqlite3 (SQLite)
 
+If you change your database adapter you should, probably, also change the adapter in the `Gemfile` file. If not, when running `rake db:setup`, the `rake` will complain about it.
+
 ### <a name="more-instance"/>Can I have more than you instance of the project in the same machine?
 Yes, but you should edit the file `config/initializers/session_store.rb` and give new names to the cookies in a way that they will not conflict with the other instance of the project.
