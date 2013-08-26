@@ -24,11 +24,13 @@ To make this tutorial quick, we'll assume that you already have the following in
 With that said, we can proceed smoothly. :)
 
 ## <a name="configuration"/> Configuration
-First of all, clone the project at the `usr/local` folder:
+First of all, clone the project at the `usr/local` folder and update the current branch with the wanted version, replacing the `<version>` with the wanted version:
 
 ```bash
 $ cd /usr/local
 $ git clone git@github.com:gems-uff/sapos.git
+$ cd sapos
+$ git checkout <version>
 ```
 
 Now, here's something that we have not done in the development guide: generate a key (a secret token) which allows sessions for the application to be verified against a known secure key to prevent tampering. To do that you should execute:
@@ -73,10 +75,6 @@ The `database.yml`, as you can suggestively tell, is the database setup file whi
 Since this is a quick tutorial, we'll not explain any further detail about the options available in this configuration file. So we suggest that you just change the production environment setup, like thit:
 
 ```yml
-# gem install mysql2
-
-(...)
-
 production:
   adapter: mysql2
   encoding: utf8 
@@ -89,12 +87,6 @@ production:
 ```
 
 As you can see, its a pretty suggestive configuration file. Just fill it with the matching information about your database and it'll work nicelly.
-
-Then, we'll install the dependencies of the project. To do that, execute this:
-
-```bash
-$ bundle install
-```
 
 Now, we need to use these info and make Rails generate the entire structure for us. To do that, execute:
 
@@ -121,7 +113,7 @@ $ chmod o-r  config/database.yml config/initializers/secret_token.rb
 Now, create a link of this project `public` folder to the Apache root folder:
 
 ```bash
-$ ln -s /usr/local/sapos/public /var/www/sapos
+# ln -s /usr/local/sapos/public /var/www/sapos
 ```
 
 And enable the Passenger on this folder by associating the domain `/sapos` to the directory `/var/www/sapos`. To do that, edit the `/etc/apache2/conf.d` configuration file and insert this:
@@ -137,12 +129,11 @@ And enable the Passenger on this folder by associating the domain `/sapos` to th
 Now that you changed the configurations of your server you shall restart it to make all modifications work. Just run:
 
 ```
-$ /etc/init.d/apache restart
+# /etc/init.d/apache restart
 ```
 
 Now you should be ready to start to access the project.
 To do so, just access http://www.foo.com/sapos , where www.foo.com shall be replaced by the server domain.
-
-Then, all you have to do is access `localhost:3000`, sign in using `admin@change.me` user and `admin` password, and enjoy the application.
+Sign in using `admin@change.me` user and `admin` password, and enjoy the application.
 
 > **Reminder**: Go to Configurations and change the email and password of the user `admin@change.me` after signing in. See [SAPOS User Guide](https://github.com/gems-uff/sapos/wiki/Manual-do-SAPOS) for more details on how to do this. 
