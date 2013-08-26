@@ -2,6 +2,7 @@
 
 * [Can I use any other database engine than SQLite?](#wiki-db-engine)
 * [Can I have more than you instance of the project in the same machine?](#wiki-more-instance)
+
 ## Questions
 
 ### <a name="db-engine"/>Can I use any other database engine than SQLite?
