@@ -36,7 +36,9 @@ This command will analise the file `Gemfile.lock` and install the dependencies o
 
 We are almost there! Now we need to make Rails generate the database stuff and, then, we are ready to go.
 
-To do that, execute the following command on terminal:
+Notice that the database setup is already preset to use SQLite. If you ant to use any other database engine you may want to check out the [FAQ](FAQ#wiki-db-engine).
+
+Now, to generate the database structure, execute the following command on terminal:
 
 ```bash
 $ rake db:setup
