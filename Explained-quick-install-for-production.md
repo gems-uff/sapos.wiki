@@ -7,7 +7,11 @@ You shall move on to other guides and/or tutorials, if you want to know the feat
 
 With no futher delay, let us proceed!
 
-## Requirements
+## Sumary
+* [Requirements](#wiki-requirements)
+* [Configuration](#wiki-configuration)
+
+## <a name="requirements"/> Requirements 
 To make this tutorial quick, we'll assume that you already have the following instaled in your computer:
 
 * **Ruby _1.9.3_** 
@@ -19,7 +23,7 @@ To make this tutorial quick, we'll assume that you already have the following in
 
 With that said, we can proceed smoothly. :)
 
-## Configuration
+## <a name="configuration"/> Configuration
 First of all, clone the project at the `usr/local` folder:
 
 ```bash
