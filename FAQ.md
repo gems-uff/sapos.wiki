@@ -33,7 +33,7 @@ production:
   timeout: 5000
 ```
 
-The file itself is really suggestive. You have three differents environment: `development`, `test` and `production`. Each environment have these set of options:
+The file itself is really suggestive. It has three different environments: `development`, `test` and `production`. Each environment have this set of options:
 
 * adapter
 * encoding
@@ -46,14 +46,14 @@ The file itself is really suggestive. You have three differents environment: `de
 * port
 * timeout
 
-Once again, each option name is suggestive. But the most important part is the **adapter**, which tells Rails which database engine you are using so it can use the matching engine sintax.
+Once again, each option name is suggestive. The most important part is the **adapter**, which tells Rails which database engine you are using so it can use the matching engine syntax.
 
 Some examples of adapters:
 * mysql2 (MySQL)
 * postgresql (PostgreSQL)
 * sqlite3 (SQLite)
 
-If you change your database adapter you should, probably, also change the adapter in the `Gemfile` file. If not, when running `rake db:setup`, the `rake` will complain about it.
+If you change your database adapter you should probably also change the adapter in the `Gemfile` file. If not, when running `rake db:setup`, the `rake` will complain about it.
 
 ### <a name="more-instance"/>Can I have more than you instance of the project in the same machine?
 Yes, but you should edit the file `config/initializers/session_store.rb` and give new names to the cookies in a way that they will not conflict with the other instance of the project.
