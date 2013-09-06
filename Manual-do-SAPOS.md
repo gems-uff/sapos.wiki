@@ -1,6 +1,8 @@
 **(This page is in Portuguese because it is intended for SAPOS final users)**
 
-O SAPOS possui diversas funcionalidades, as quais listamos a seguir. As funcionalidades estão agrupadas por afinidade em diversas abas. Abaixo, agrupamos as funcionalidades da mesma forma em que elas aparecem no SAPOS. 
+O SAPOS é o Sistema de Apoio à Pós-Graduação, desenvolvido pela Universidade Federal Fluminense. Seu objetivo é facilitar a gerência de dados acadêmicos de cursos de pós-graduação, tais como matrículas, orientações, bolsas, disciplinas, credenciamentos, entre outros.  
+
+As funcionalidades do SAPOS estão agrupadas por afinidade em diversas abas. Abaixo, agrupamos as funcionalidades da mesma forma em que elas aparecem na interface do SAPOS. 
 
 É importante notar que as datas no SAPOS são sempre informadas com mês e ano apenas. Assume-se o primeiro dia do mês para datas iniciais e o último dia do mês para datas finais.  
 
