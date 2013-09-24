@@ -1,22 +1,7 @@
-The versioning policy of SAPOS consists in using _M.m.b_ schema, where _M_ refers to a major functional improvement, _m_ refers to a minor functional improvement, and _b_ refers to bug fixes. Please, check http://semver.org/ for a complete explanation. 
+The versioning policy of SAPOS consists in using _M.m.b_ schema, where _M_ refers to a major functional improvement, _m_ refers to a minor functional improvement, and _b_ refers to bug fixes. Please, check http://semver.org/ for a complete explanation.
 
-Version 2.4.6:
-* Bug fixes: https://github.com/gems-uff/sapos/issues/40, https://github.com/gems-uff/sapos/issues/43
+SAPOS releases are organized in milestones and tagged in our issue tracking system. The best way to check which issues were included in a specific release is to [query our issue tracking system](https://github.com/gems-uff/sapos/issues/milestones). This page links to some common queries. 
 
-Version 2.4.5:
-* Bug fixes: https://github.com/gems-uff/sapos/issues/7, https://github.com/gems-uff/sapos/issues/8, https://github.com/gems-uff/sapos/issues/53
-
-Version 2.4.4:
-* Bug fix: https://github.com/gems-uff/sapos/issues/38
-
-Version 2.4.3:
-* Bug fix: https://github.com/gems-uff/sapos/issues/45
-
-Version 2.4.2
-* Bug fix: https://github.com/gems-uff/sapos/issues/44
-
-Version 2.4.1
-* Bug fixes: https://github.com/gems-uff/sapos/issues/24, https://github.com/gems-uff/sapos/issues/36, https://github.com/gems-uff/sapos/issues/39, and https://github.com/gems-uff/sapos/issues/42
-
-Version 2.4.0
-* Advanced Search for course classes
+Version 2.4
+* [New Features](https://github.com/gems-uff/sapos/issues?direction=asc&labels=2.4.0&sort=created&state=closed)
+* [Bug fixes](https://github.com/gems-uff/sapos/issues?direction=asc&labels=&milestone=5&page=1&sort=created&state=closed)
