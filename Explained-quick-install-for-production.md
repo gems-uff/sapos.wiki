@@ -92,8 +92,8 @@ Now, we need to use these info and make Rails generate the entire structure for 
 
 ```bash
 $ bundle install --deployment --without development test
-$ bundle exec rake db:setup
-$ bundle exec rake assets:clean assets:precompile
+$ bundle exec rake db:setup RAILS_ENV="production"
+$ bundle exec rake assets:clean assets:precompile RAILS_ENV="production"
 ```
 
 The `bundle install` will analise the file `Gemfile.lock` and install the dependencies of the project. Notice that we used the flag `--without`, which tells what environment(s) shall not have its dependencies installed, to exclude the (re)installation of the development and test environment.
