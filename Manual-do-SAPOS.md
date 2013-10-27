@@ -24,7 +24,7 @@ Existe uma separação entre os conceitos de aluno e matrícula. O aluno contém
 
 **MATRÍCULAS**
 
-Uma matrícula associa um aluno a uma matrícula no curso. As principais informações são a data de admissão, nível, tipo de matrícula. Diversas outras informações relacionam-se com a matrícula, como por exemplo: quais são as bolsas que esse aluno já teve, quem é o professor que o orienta, quais as disciplinas que ele já cursou, quais as etapas que ele já concluiu, quais prorrogações ele pediu e se ele já foi desligado do curso ou continua ativo. 
+Uma matrícula associa um aluno a uma matrícula no curso. As principais informações são a data de admissão, nível, tipo de matrícula e título da dissertação/tese. Diversas outras informações relacionam-se com a matrícula, como por exemplo: quais são as bolsas que esse aluno já teve, quem é o professor que o orienta, quais as disciplinas que ele já cursou, quais as etapas que ele já concluiu, quais prorrogações ele pediu e se ele já foi desligado do curso ou continua ativo. 
 
 _Busca Avançada:_ a busca avançada de matrícula é apresentada abaixo. Cabe ressaltar a possibilidade de buscar por etapas atrasadas em uma determinada data. Por exemplo, eu poderia querer saber quais alunos precisam pedir banca até Julho de 2013. Para isso, basta eu consultar por etapa atrasada "pedido de banca" em Agosto de 2013 (note que os nomes das etapas são configuráveis).
 
@@ -40,7 +40,7 @@ _Emissão de Relatório:_ qualquer busca que seja feita na tela de matrículas p
 
 **RAZÕES DE DESLIGAMENTO** 
 
-Uma matrícula, após certo tempo, terá um desligamento associado. Isso ocorre quando o aluno termina o curso ou quando desiste do curso, por exemplo. As razões de desligamento são configuráveis. Por default, o SAPOS já cria as seguintes razões de desligamento: Defesa, Rendimento, Desistência, Prazo, Especial => Regular. Outras podem ser adicionadas, conforme a necessidade do programa de pós-graduação. 
+Uma matrícula, após certo tempo, terá um desligamento associado. Isso ocorre quando o aluno termina o curso ou quando desiste do curso, por exemplo. As razões de desligamento são configuráveis. Por default, o SAPOS já cria as seguintes razões de desligamento: Defesa, Rendimento, Desistência, Prazo, Especial => Regular. Outras podem ser adicionadas, conforme a necessidade do programa de pós-graduação. Em cada razão de desligamento, é possível escolher se, caso um aluno tenha sido desligado por aquele motivo, o nome do orientador deve ou não aparecer no histórico escolar. Por exemplo, pode ser desejável que o nome do orientador só apareça se o aluno tiver sido desligado por titulação. 
 
 
 ## PROFESSORES ##
@@ -52,6 +52,8 @@ O SAPOS permite cadastrar professores que atuam como orientadores dos alunos, me
 _Cálculo de Pontos de Orientação:_ No link "Visualizar" dessa tela, é possível obter a lista das orientações ativas de cada professor. Ao lado de cada matrícula que está sendo orientada por aquele professor aparece um valor que pode ser 0,5 ou 1,0. Trata-se dos pontos de orientação. Sempre que houver um co-orientador credenciado para aquela matrícula, é atribuído 0,5 pontos de orientação para cada orientador. Sempre que não houver co-orientador, ou que o co-orientador não seja credenciado em nenhum nível, é atribuído 1,0 ponto de orientação para o orientador credenciado. A figura abaixo mostra um exemplo. 
 
 ![<tela de pontos de orientação>](http://www.ic.uff.br/~vanessa/images/sapos/pontos-orientacao.png)  
+
+A partir da versão 3.0.0, é possível trocar esses valores na tela de Configurações/Configurações (veja os nomes das variáveis nesse manual, na parte específica que fala sobre a tela de configurações). Portanto, se no seu programa de pós se deseja contar sempre 1, independente de haver ou não co-orientador, basta trocar o valor da variável correspondente na tela de configurações.  
 
 **ORIENTAÇÕES**
 
@@ -79,7 +81,7 @@ Cada agência de fomento tem alguns tipos de bolsa com especificidades. Esse tip
 
 Aqui devem ser incluídas todas as bolsas de que o Programa de Pós-Graduação dispõe para alocar para seus alunos. Cada bolsa deve receber um número (por exemplo "CAPESMDS01") que será usado para fazer referência a essa bolsa. Uma bolsa tem uma data de início (que é quando ela foi concedida pela agência de fomento ao programa) e uma data de fim. A data de fim deve ficar em branco se a bolsa foi concedida sem prazo específico para o programa, ou seja, se ela puder ser alocada a várias alunos ao longo de sua vida útil.  
 
-_Busca Avançada:_ pode-se buscar por número de bolsa, data de início, data de fim, agência de fomento, tipo de bolsa e nível. 
+_Busca Avançada:_ pode-se buscar por número de bolsa, data de início, data de fim, agência de fomento, tipo de bolsa e nível. Na versão 3.0.0, foi adicionada a busca por bolsa disponível em uma determinada data. Isso é útil, por exemplo, para saber quais bolsas estarão disponíveis a partir de Março de 2014.  
 
 _Emissão de Relatório:_ qualquer busca que seja feita na tela de bolsas pode ser materializada em um relatório em PDF que contém o número da bolsa, nível, agência, tipo, data de início e data de fim. Basta usar o botão "Gerar Relatório" após efetuar uma busca.
 
@@ -195,3 +197,21 @@ O papel determina as permissões que aquele usuário terá no sistema. Por defau
 **USUÁRIOS**
 
 Cada usuário tem um email, um nome e um papel. Usuários com papel de administrador ou coordenador têm permissão para usar todas as funções do sistema. Usuários com papel de secretaria têm permissão de fazer tudo, exceto cadastrar novos usuários. Usuários com papel de professor têm direito de visualizar tudo, mas não podem editar, incluir nem excluir nada. Eles podem usar as buscas avançadas e emitir relatórios, pautas, boletim e histórico. Professor também não tem permissão de ver a aba de configuração. O papel de aluno ainda não está em uso no SAPOS. 
+
+**LOG**
+
+A tela de log registra ações realizadas por usuários nos dados do sistema. Cada inclusão, alteração e exclusão é registrada, caso haja necessidade de auditoria ou de desfazer uma operação indesejada. O sistema de log guarda o valor antigo do dado, caso necessário.
+
+**CONFIGURAÇÕES**
+
+A tela de configurações pode ser usada para determinar comportamento específico para algumas funções do SAPOS. Atualmente, são três as variáveis que podem ser configuradas nessa tela: 
+
+* program_level: nível do programa de pós na CAPES, para ser impresso no histórico dos alunos
+* multiple_advisor_points: indica quantos pontos um orientador deve somar para cada orientação que faz em conjunto com outro professor credenciado
+* single_advisor_points: indica quantos pontos um orientador deve somar para cada orientação que faz sozinho ou em conjunto com outro professor não credenciado 
+
+As duas últimas variáveis influenciam no cálculo da coluna Pontos de Orientação na tela de Professor.   
+
+##BUGS CONHECIDOS##
+
+Existe um bug conhecido, relacionado ao subform do active_scaffold. Ele se manifesta escondendo campos relacionados a outras tabelas. Por exemplo, na tela de matrícula, o campo nome da turma que relaciona aquela matrícula com as disciplinas que já cursou às vezes desaparece da tela. Para contornar esse tipo de problema, normalmente basta entrar na tela de disciplinas/inscrições, e voltar à tela de matrícula. Os campos aparecem novamente, e pode-se continuar usando o sistema sem problemas. Esse bug está em nossa lista de prioridades a serem resolvidas.
