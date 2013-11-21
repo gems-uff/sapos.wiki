@@ -4,9 +4,14 @@ O SAPOS está virando príncipe, e para que a transformação seja completa, pre
 
 O objetivo do concurso é escolher um logotipo para o SAPOS. O logotipo deve ter 600 dpi de resolução, e não pode usar material pronto, imagens da web, nem nada que seja de propriedade de terceiros. Tem que ser uma criação original.  
 
-# Prêmio #
+## Prêmio
 
 O vencedor do concurso ganhará os seguintes prêmios: 
 
 * um [Chromecast](http://www.google.com/intl/pt/chrome/devices/chromecast/). 
-* seu nome será listado na [página do SAPOS]() como um dos contribuidores do projeto 
+* seu nome será listado na [nossa página](wiki/About-SAPOS) como um dos contribuintes do projeto 
+* o **committer** através do qual a submissão do logo for feita, também ganhará um Chromecast. 
+
+## Regras
+
+* o 
