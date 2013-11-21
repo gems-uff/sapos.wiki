@@ -29,7 +29,7 @@ Todas as submissões serão julgadas por uma equipe de seis pessoas (Vanessa, Le
 
 Cada avaliador julgará os logotipos e escolherá os três melhores, em ordem de preferência. O primeiro colocado equivale a uma medalha de ouro, o segundo a uma medalha de prata, e o terceiro a uma medalha de bronze. Após esse passo, soma-se o número de medalhas de ouro, prata e bronze obtidos por cada concorrente. Será vencedor o logotipo que ganhar mais medalhas de ouro. Havendo empate, ganha o que tiver mais medalhas de prata. Permanecendo o empate, ganha o que tiver mais medalhas de bronze. Permanecendo o empate, o voto de minerva será dado por Vanessa Braganholo. 
 
-O autor do logotipo vencedor ganha o prêmio, e o committer que o autor tiver escolhido no momento da inscrição, também ganha. Na hipótese do committer escolhido serem Leonardo Murta ou Vanessa Braganholo, o prêmio será redirecionado ao committer que mais tiver contribuído com o SAPOS desde a criação do projeto. 
+O autor do logotipo vencedor ganha o prêmio, e o committer que o autor tiver escolhido no momento da inscrição, também ganha. Na hipótese do committer escolhido pelo vencedor ser Leonardo Murta ou Vanessa Braganholo, o prêmio será redirecionado ao committer que mais tiver contribuído com o SAPOS desde a criação do projeto. 
 
 **A comissão avaliadora reserva-se o direito de não escolher nenhum dos logotipos inscritos. Nesse caso, a decisão será tomada em conjunto pela comissão, e as inscrições serão prorrogadas por mais um mês, até que haja um vencedor**.   
 
