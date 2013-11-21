@@ -1,7 +1,5 @@
 Welcome to the SAPOS Wiki and Documentation.
 
-Read our [about page](wiki/About-SAPOS) to know a little bit about us. 
-
 ## Documentation for Final Users
 * [Manual do SAPOS](wiki/Manual-do-SAPOS) (in Portuguese)
 
