@@ -22,6 +22,13 @@ This project was initiated by professors **Leonardo Murta** and **Vanessa Bragan
 * Carol Cruz (text revision)
 * Juliana Serra Affonso (design)
 
+## Technologies
+* [Ruby](https://github.com/ruby/ruby)
+* [Ruby on Rails](https://github.com/rails/rails)
+* [ActiveScaffold](https://github.com/activescaffold/active_scaffold)
+* [Prawn](https://github.com/prawnpdf/prawn)
+* [MySQL](http://www.mysql.com/)
+
 ## License 
 
 Copyright (c) 2013 Universidade Federal Fluminense (UFF)
