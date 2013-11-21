@@ -17,8 +17,9 @@ O vencedor do concurso ganhará os seguintes prêmios:
 Os interessados em participar do concurso devem submeter as seguintes informações para vanessa[dot]braganholo[at]gmail[dot]com:
 
 * nome completo
-* logo do SAPOS em formato PNG, com resolução de 600 dpi 
-* nome do committer do SAPOS (se você for o vencedor, ele também ganhará um Chromecast igualzinho ao que você vai ganhar)
+* logo do SAPOS em formato PNG, com resolução de 600 dpi (não pode usar material pronto, imagens da web, nem nada que seja de propriedade de terceiros), e no formato original, se disponível (exemplo: arquivo do GIMP ou de outro software usado para construir o logo).
+* nome do software usado para construir o logo (se houver)
+* nome do committer do SAPOS (se você for o vencedor, ele também ganhará um Chromecast igualzinho ao que você vai ganhar) (veja os nomes dos committers [aqui](wiki/About-SAPOS), no tópico Team)
 
 As submissões devem ser feitas no **máximo até dia 15 de Dezembro de 2013**.
 
@@ -31,3 +32,7 @@ Cada avaliador julgará os logotipos e escolherá os três melhores, em ordem de
 O autor do logotipo vencedor ganha o prêmio, e o committer que o autor tiver escolhido no momento da inscrição, também ganha. Na hipótese do committer escolhido serem Leonardo Murta ou Vanessa Braganholo, o prêmio será redirecionado ao committer que mais tiver contribuído com o SAPOS desde a criação do projeto. 
 
 **A comissão avaliadora reserva-se o direito de não escolher nenhum dos logotipos inscritos. Nesse caso, a decisão será tomada em conjunto pela comissão, e as inscrições serão prorrogadas por mais um mês, até que haja um vencedor**.   
+
+## Licença
+
+O autor do logotipo vencedor concorda desde já a disponibilizar sua criação para a equipe do SAPOS sob a licença MIT ([veja um exemplo](wiki/About-SAPOS), no item LICENÇA).
