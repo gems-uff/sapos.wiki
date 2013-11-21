@@ -35,4 +35,4 @@ O autor do logotipo vencedor ganha o prêmio, e o committer que o autor tiver es
 
 ## Licença
 
-O autor do logotipo vencedor concorda desde já a disponibilizar sua criação para a equipe do SAPOS sob a licença MIT ([veja um exemplo](https://github.com/gems-uff/sapos/wiki/About-SAPOS), no item LICENÇA).
+O autor do logotipo vencedor concorda desde já a disponibilizar sua criação para a equipe do SAPOS sob a licença MIT ([veja um exemplo](https://github.com/gems-uff/sapos/wiki/About-SAPOS), no item License).
