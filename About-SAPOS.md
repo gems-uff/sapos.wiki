@@ -2,7 +2,7 @@ SAPOS main goal is to ease the management of information related to graduate pro
 
 This project was initiated by professors **Leonardo Murta** and **Vanessa Braganholo** and followed by three term projects from the Computer Science undergraduate course at Universidade Federal Fluminense.
 
-# Team # 
+## Team 
 * Leonardo Gresta Paulino Murta (joined in July 2011)
 * Vanessa Braganholo (joined in July 2011)
 * Rodrigo Dias Ferreira (joined in September 2011)
@@ -13,7 +13,7 @@ This project was initiated by professors **Leonardo Murta** and **Vanessa Bragan
 * João Felipe Nicolaci Pimentel (joined in August 2013)
 * Luis Antônio Vieira Junior (joined in August 2013)
 
-# Additional contributors # 
+## Additional contributors
 * Celso da Cruz Carneiro Ribeiro (usage feedback)
 * Simone de Lima Martins (usage feedback)
 * Helio Augusto Garcia de Andrade (usage feedback)
@@ -22,7 +22,7 @@ This project was initiated by professors **Leonardo Murta** and **Vanessa Bragan
 * Carol Cruz (text revision)
 * Juliana Serra Affonso (design)
 
-# License # 
+## License 
 
 Copyright (c) 2013 Universidade Federal Fluminense (UFF)
 
