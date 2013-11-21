@@ -9,7 +9,7 @@ O objetivo do concurso é escolher um logotipo para o SAPOS. O logotipo deve ter
 O vencedor do concurso ganhará os seguintes prêmios: 
 
 * um [Chromecast](http://www.google.com/intl/pt/chrome/devices/chromecast/). 
-* seu nome será listado na [nossa página](wiki/About-SAPOS) como um dos contribuintes do projeto 
+* seu nome será listado na [nossa página](wiki\About-SAPOS) como um dos contribuintes do projeto 
 * o **committer** através do qual a submissão do logo for feita, também ganhará um Chromecast. 
 
 ## Inscrições
