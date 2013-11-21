@@ -8,18 +8,18 @@ O objetivo do concurso é escolher um logotipo para o SAPOS. O logotipo deve ter
 
 O vencedor do concurso ganhará os seguintes prêmios: 
 
-* um [Chromecast](http://www.google.com/intl/pt/chrome/devices/chromecast/). 
-* seu nome será listado na [nossa página](https://github.com/gems-uff/sapos/wiki/About-SAPOS) como um dos contribuintes do projeto 
+* um [Chromecast](http://www.google.com/intl/pt/chrome/devices/chromecast/); 
+* seu nome será listado na [nossa página](https://github.com/gems-uff/sapos/wiki/About-SAPOS) como um dos contribuintes do projeto; 
 * o **committer** através do qual a submissão do logo for feita, também ganhará um Chromecast. 
 
 ## Inscrições
 
 Os interessados em participar do concurso devem submeter as seguintes informações para vanessa[dot]braganholo[at]gmail[dot]com:
 
-* nome completo
-* logo do SAPOS em formato PNG, com resolução de 600 dpi (não pode usar material pronto, imagens da web, nem nada que seja de propriedade de terceiros), e no formato original, se disponível (exemplo: arquivo do GIMP ou de outro software usado para construir o logo).
-* nome do software usado para construir o logo (se houver)
-* nome do committer do SAPOS (se você for o vencedor, ele também ganhará um Chromecast igualzinho ao que você vai ganhar) (veja os nomes dos committers [aqui](https://github.com/gems-uff/sapos/wiki/About-SAPOS), no tópico Team)
+* nome completo;
+* logo do SAPOS em formato PNG, com resolução de 600 dpi (não pode usar material pronto, imagens da web, nem nada que seja de propriedade de terceiros), e no formato original, se disponível (exemplo: arquivo do GIMP ou de outro software usado para construir o logo);
+* nome do software usado para construir o logo (se houver);
+* nome do committer do SAPOS (se você for o vencedor, ele também ganhará um Chromecast igualzinho ao que você vai ganhar) (veja os nomes dos committers [aqui](https://github.com/gems-uff/sapos/wiki/About-SAPOS), no tópico Team).
 
 As submissões devem ser feitas no **máximo até dia 15 de Dezembro de 2013**.
 
