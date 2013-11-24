@@ -25,7 +25,7 @@ As submissões devem ser feitas no **máximo até dia 15 de Dezembro de 2013**.
 
 ## Julgamento
 
-Todas as submissões serão julgadas por uma equipe de seis pessoas (Vanessa, Leonardo, Celso, Teresa, Viviane e Helio), todas com alguma relação com o SAPOS. O sistema de escolha será o sistema clássico de número de medalhas, que funciona da seguinte forma. 
+Todas as submissões serão julgadas por uma equipe de seis pessoas, todas com alguma relação com o SAPOS. O sistema de escolha será o sistema clássico de número de medalhas, que funciona da seguinte forma. 
 
 Cada avaliador julgará os logotipos e escolherá os três melhores, em ordem de preferência. O primeiro colocado equivale a uma medalha de ouro, o segundo a uma medalha de prata, e o terceiro a uma medalha de bronze. Após esse passo, soma-se o número de medalhas de ouro, prata e bronze obtidos por cada concorrente. Será vencedor o logotipo que ganhar mais medalhas de ouro. Havendo empate, ganha o que tiver mais medalhas de prata. Permanecendo o empate, ganha o que tiver mais medalhas de bronze. Permanecendo o empate, o voto de minerva será dado por Vanessa Braganholo. 
 
