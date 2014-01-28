@@ -4,7 +4,7 @@ O SAPOS é o Sistema de Apoio à Pós-Graduação, desenvolvido pela Universidad
 
 As funcionalidades do SAPOS estão agrupadas por afinidade em diversas abas. Abaixo, agrupamos as funcionalidades da mesma forma em que elas aparecem na interface do SAPOS. 
 
-É importante notar que as datas no SAPOS são sempre informadas com mês e ano apenas. Assume-se o primeiro dia do mês para datas iniciais e o último dia do mês para datas finais.  
+É importante notar que as datas no SAPOS são sempre informadas com mês e ano apenas. Assume-se o primeiro dia do mês para datas iniciais e o último dia do mês para datas finais, exceto para bolsas. Em bolsas, as datas iniciais assumem o primeiro dia do mês, e as datas limite de alocação, data de fim da bolsa, e data de fim de alocação da bolsa assumem o último dia do mês.    
 
 Para cada tipo de informação mantida pelo SAPOS existe uma opção de busca simples. Em algumas telas mais importantes, existe a opção de busca avançada que é capaz de cruzar diversas informações. Sempre que essa opção existir para alguma tela, ela estará explicitada abaixo. 
 
@@ -30,7 +30,7 @@ _Busca Avançada:_ a busca avançada de matrícula é apresentada abaixo. Cabe r
 
 ![<tela de busca avançada de matrícula>](http://www.ic.uff.br/~vanessa/images/sapos/busca-matricula.png)
 
-_Emissão de Histórico:_ o histórico escolar do aluno contém as disciplinas cursadas com aproveitamento pelo aluno. É o documento que normalmente é entregue ao aluno quando ele conclui o curso. 
+_Emissão de Histórico:_ o histórico escolar do aluno contém as disciplinas cursadas com aproveitamento pelo aluno. É o documento que normalmente é entregue ao aluno quando ele conclui o curso. Além disso, ele contém dados sobre a defesa da dissertação/tese, como título, data e composição da banca.  
 
 _Emissão de Boletim:_ o boletim contém as disciplinas cursadas pelo aluno, com informações adicionais como total de créditos por período e CR por período. Ele contém as reprovações e disciplinas incompletas (ou seja, que estão sendo cursadas atualmente). 
 
@@ -47,13 +47,13 @@ Uma matrícula, após certo tempo, terá um desligamento associado. Isso ocorre 
 
 **PROFESSORES**
 
-O SAPOS permite cadastrar professores que atuam como orientadores dos alunos, mesmo que eles não sejam credenciados no programa de pós-graduação. Para controlar os professores que estão credenciados, existe a funcionalidade de credenciamento. 
+O SAPOS permite cadastrar professores que atuam como orientadores dos alunos, mesmo que eles não sejam credenciados no programa de pós-graduação. Para controlar os professores que estão credenciados, existe a funcionalidade de credenciamento. O cadastro de professor também é utilizado para cadastrar pessoas que participaram de bancas de mestrado ou doutorado. 
 
 _Cálculo de Pontos de Orientação:_ No link "Visualizar" dessa tela, é possível obter a lista das orientações ativas de cada professor. Ao lado de cada matrícula que está sendo orientada por aquele professor aparece um valor que pode ser 0,5 ou 1,0. Trata-se dos pontos de orientação. Sempre que houver um co-orientador credenciado para aquela matrícula, é atribuído 0,5 pontos de orientação para cada orientador. Sempre que não houver co-orientador, ou que o co-orientador não seja credenciado em nenhum nível, é atribuído 1,0 ponto de orientação para o orientador credenciado. A figura abaixo mostra um exemplo. 
 
 ![<tela de pontos de orientação>](http://www.ic.uff.br/~vanessa/images/sapos/pontos-orientacao.png)  
 
-A partir da versão 3.0.0, é possível trocar esses valores na tela de Configurações/Configurações (veja os nomes das variáveis nesse manual, na parte específica que fala sobre a tela de configurações). Portanto, se no seu programa de pós se deseja contar sempre 1, independente de haver ou não co-orientador, basta trocar o valor da variável correspondente na tela de configurações.  
+A partir da versão 3.0.0, é possível trocar esses valores na tela de Configurações/Configurações (veja os nomes das variáveis nesse manual, na parte específica que fala sobre a tela de configurações). Portanto, se no seu programa de pós se deseja contar sempre 1, independente de haver ou não co-orientador, basta trocar o valor da variável correspondente na tela de configurações. Essa tela é acessível apenas a usuários com perfil de ADMINISTRADOR.  
 
 **ORIENTAÇÕES**
 
@@ -116,6 +116,8 @@ Quando o prazo é em períodos, assume-se que o primeiro período começa em mar
 
 Por default, o SAPOS já vem com as etapas de Exame de Qualificação, Pedido de Banca e Prova de Inglês cadastradas. É preciso editar essas etapas para cadastrar o prazo que se aplica a cada uma delas no seu programa de pós-graduação. Pode-se excluir algumas dessas etapas, ou cadastrar outras. 
 
+Como o histórico escolar contém um item referente à aprovação no exame de línguas, o cadastro de etapas permite que se indique se uma etapa corresponde a um exame de língua. Basta marcar essa opção para a etapa Prova de Inglês, e no histórico escolar do aluno que já cumpriu essa etapa aparecerá "Exame de Línguas: Aprovado em Prova de Inglês". 
+
 **TIPOS DE PRORROGAÇÃO**
 
 Em alguns programas de pós-graduação, uma etapa pode ser prorrogada por um determinado período de tempo. Por exemplo, pode ser que o aluno possa pedir prorrogação para cumprir a etapa de Exame de Qualificação. Ao criar um tipo de prorrogação deve-se informar o nome do tipo de prorrogação, a etapa que ela prorroga e por quanto tempo aquela prorrogação adia o prazo que o aluno tem para cumprir aquela etapa. Por exemplo, pode-se criar uma prorrogação chamada "Prorrogação Regular" que prorroga a etapa "Pedido de Banca" por 1 semestre. Aqui, da mesma forma que na tela de etapas, pode-se usar períodos, meses e dias para especificar o prazo que será concedido na prorrogação. 
@@ -140,15 +142,19 @@ Aqui pode-se cadastrar as etapas realizadas. É preciso informar a matrícula, o
 
 Pode-se criar diversos tipos de disciplinas. Basta dizer o nome do tipo e informar se esse tipo de disciplina tem nota ou não. Por exemplo, a disciplina de Seminários no PCG não tem nota, então criamos um tipo específico para ela. Para exemplificar, listamos outros tipos que podem ser usados: obrigatória de área, obrigatória de curso, optativa, dissertação e tese, entre outros. 
 
+Para os tipos de disciplina, é necessário informar se eles devem aparecer no quadro de horários, e se o nome da turma deve aparecer no quadro de horários. 
+
 **DISCIPLINAS**
 
-Uma disciplina tem um nome, um código, um número de créditos, uma ementa e um tipo. Ela também pode ou não pertencer a uma área de pesquisa. 
+Uma disciplina tem um nome, um código, um número de créditos, carga horária, uma ementa e um tipo. Ela também pode ou não pertencer a uma área de pesquisa. 
 
 **TURMAS**
 
 Para criar uma turma é preciso informar o nome da turma (opcional), o ano, semestre e o professor que ministrará a disciplina (por enquanto é possível associar apenas um professor a cada turma). Ao clicar em Editar uma turma existente, é possível adicionar inscrições para aquela turma, ou alterar inscrições existentes.  
 
 _Busca Avançada:_ pode-se buscar por nome, ano, semestre, professor, disciplina e matrículas. A busca por matrícula funciona da seguinte forma: retorna-se todas as turmas em que aquela matrícula está ou já esteve inscrita. 
+
+_Quadro de horários:_ para gerar o quadro de horários de um determinado ano/semestre, basta usar a busca avançada para filtrar pelo ano/semestre desejado, e clicar em "Quadro de Horários". O quadro é gerado em PDF e contém horários e salas de cada disciplina. Para configurar quais disciplinas devem aparecer no quadro de horários, deve-se usar a tela "Tipo de Disciplina".
 
 _Emissão de Pauta:_ pode-se emitir pautas em PDF de turmas. Cada pauta tem o nome da disciplina, os nomes dos inscritos e a situação da inscrição. Se já houver nota lançada, as notas aparecem na pauta. No final há um campo para a assinatura do professor responsável pela turma. 
 
@@ -209,8 +215,10 @@ A tela de configurações pode ser usada para determinar comportamento específi
 * program_level: nível do programa de pós na CAPES, para ser impresso no histórico dos alunos
 * multiple_advisor_points: indica quantos pontos um orientador deve somar para cada orientação que faz em conjunto com outro professor credenciado
 * single_advisor_points: indica quantos pontos um orientador deve somar para cada orientação que faz sozinho ou em conjunto com outro professor não credenciado 
-
-As duas últimas variáveis influenciam no cálculo da coluna Pontos de Orientação na tela de Professor.   
+* identity_issuing_country: indica o país default de emissão da carteira de identidade dos alunos. Sempre que esse campo do cadastro de alunos for nulo, esse valor será usado
+* class_schedule_text: é um texto que aparece no final do quadro de horários. Como um exemplo, no PGC/UFF usamos "Alunos interessados em cursar disciplinas de Tópicos Avançados devem consultar os respectivos professores antes da matrícula."
+ 
+As variáveis multiple_advisor_points e single_advisor_points influenciam no cálculo da coluna Pontos de Orientação na tela de Professor.   
 
 ##BUGS CONHECIDOS##
 
