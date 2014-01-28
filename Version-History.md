@@ -2,6 +2,10 @@ The versioning policy of SAPOS consists in using _M.m.b_ schema, where _M_ refer
 
 SAPOS releases are organized in milestones and tagged in our issue tracking system. The best way to check which issues were included in a specific release is to [query our issue tracking system](https://github.com/gems-uff/sapos/issues/milestones). This page links to some common queries. 
 
+Version 3.2
+* [New Features](https://github.com/gems-uff/sapos/issues?labels=3.2.0&milestone=6&page=1&state=closed)
+* [Bug fixes](https://github.com/gems-uff/sapos/issues?milestone=9&state=closed)
+
 Version 3.1
 * [New Features](https://github.com/gems-uff/sapos/issues?labels=3.1.0&milestone=6&page=1&state=closed)
 * [Bug fixes](https://github.com/gems-uff/sapos/issues?milestone=8&state=closed)
