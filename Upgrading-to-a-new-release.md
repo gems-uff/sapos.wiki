@@ -20,9 +20,15 @@ Save other local changes in the stash:
 $ git stash
 ```
 
-Check-out the desired version (3.0.0 in this example):
+If you are using a version < 4.0.0 and are willing to upgrade to a newer version, you will have to migrate the database at the version 4.0.0-migration before checking-out the desired version
 ```bash
-$ git checkout 3.0.0
+$ git checkout 4.0.0-migration
+$ bundle exec rake db:migrate RAILS_ENV="production"
+```
+
+Check-out the desired version (4.0.0 in this example):
+```bash
+$ git checkout 4.0.0
 ```
 
 Restore local changes from stash:
