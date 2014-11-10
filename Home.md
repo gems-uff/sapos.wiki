@@ -2,6 +2,8 @@ Welcome to the SAPOS Wiki and Documentation.
 
 ## Documentation for Final Users
 * [Manual do SAPOS](wiki/Manual-do-SAPOS) (in Portuguese)
+* [Projeto Final sobre a Primeira Versão do SAPOS](https://github.com/gems-uff/sapos/raw/master/doc/TCC%20Rodrigo%20e%20Tiago.pdf)
+* [Projeto Final sobre a Segunda Versão do SAPOS](https://github.com/gems-uff/sapos/raw/master/doc/TCC%20Bruno%20Schettino.pdf)
 
 ## Documentation for Installers
 * [Quick install](wiki/Quick-install)
