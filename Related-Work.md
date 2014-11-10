@@ -4,7 +4,4 @@ This page contains links and projects with some kind of relation with the conten
 
 * Cobalto (Cobalt): Named after the element 'Co' from the periodic table, it was developed by the technicians of CGIC-UFPel (standing for Information and Exams Management Center of UFPel) with the objective of integrate the management of academic and administrative data of UFPel.
 
-* [Term paper about the first version](https://github.com/gems-uff/sapos/raw/master/doc/TCC%20Rodrigo%20e%20Tiago.pdf)
-* [Term paper about the second version](https://github.com/gems-uff/sapos/raw/master/doc/TCC%20Bruno%20Schettino.pdf)
-
 * [SAPOS](http://web.inf.ufpr.br/didonet/sapos-sistema-de-apoio-a-pos-graduacao) (from [UFPR](http://www.ufpr.br/portalufpr/))
