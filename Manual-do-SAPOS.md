@@ -208,15 +208,33 @@ Cada usuário tem um email, um nome e um papel. Usuários com papel de administr
 
 A tela de log registra ações realizadas por usuários nos dados do sistema. Cada inclusão, alteração e exclusão é registrada, caso haja necessidade de auditoria ou de desfazer uma operação indesejada. O sistema de log guarda o valor antigo do dado, caso necessário.
 
-**CONFIGURAÇÕES**
+**CONSULTAS** 
 
-A tela de configurações pode ser usada para determinar comportamento específico para algumas funções do SAPOS. Atualmente, são três as variáveis que podem ser configuradas nessa tela: 
+Apenas o administrador do sistema tem acesso a essa tela. Ela permite criar consultas complexas em SQL, que depois podem ser usadas para envio de notificações. 
+
+**NOTIFICAÇÕES**
+
+Notificações são mensagens de email automáticas enviadas pelo SAPOS. Algumas são automáticas: 
+
+* Envio de email a cada vez que uma nota é alterada ou lançada no sistema. São notificados o aluno, o orientador do aluno e o professor da disciplina. 
+* Envio de email a cada vez que uma etapa é concluída. São notificados o aluno e o orientador. 
+* Envio de email a cada vez que uma prorrogação é aprovada. São notificados o aluno e o orientador. 
+
+É possível também criar notificações específicas usando as consultas SQL criadas na tela anterior. Essas notificações podem ser enviadas em situações onde deseja-se avisar o aluno de algum prazo ou exigência. As notificações têm uma periodicidade. Elas podem ser enviadas diariamente, semanalmente, mensalmente ou semestralmente. É possível também definir o offset do envio (por exemplo, uma notificação mensal com offset de 5
+será enviada no dia 5 de cada mês). Pode-se também definir o deslocamento da data da consulta. Esse deslocamento atua em cima da variável data_consulta que tem que ser adicionada em consultas que serão usadas em notificações. Abaixo colocamos um exemplo para facilitar o entendimento. 
+
+ 
+
+**VARIÁVEIS**
+
+A tela de variáveis pode ser usada para determinar comportamento específico para algumas funções do SAPOS. Atualmente, as variáveis que podem ser configuradas nessa tela são as seguintes: 
 
 * program_level: nível do programa de pós na CAPES, para ser impresso no histórico dos alunos
 * multiple_advisor_points: indica quantos pontos um orientador deve somar para cada orientação que faz em conjunto com outro professor credenciado
 * single_advisor_points: indica quantos pontos um orientador deve somar para cada orientação que faz sozinho ou em conjunto com outro professor não credenciado 
 * identity_issuing_country: indica o país default de emissão da carteira de identidade dos alunos. Sempre que esse campo do cadastro de alunos for nulo, esse valor será usado
 * class_schedule_text: é um texto que aparece no final do quadro de horários. Como um exemplo, no PGC/UFF usamos "Alunos interessados em cursar disciplinas de Tópicos Avançados devem consultar os respectivos professores antes da matrícula."
+* notification_footer: texto que aparece no rodapé dos emails de notificação enviados pelo SAPOS. 
  
 As variáveis multiple_advisor_points e single_advisor_points influenciam no cálculo da coluna Pontos de Orientação na tela de Professor.   
 
