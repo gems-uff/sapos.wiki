@@ -266,6 +266,8 @@ Nesse caso, escolhemos a opção de enviar um email único contendo a lista com 
 
 A monografia de projeto final de João Felipe e Luis Vieira detalha melhor o uso de notificações. Vale ressaltar que, quando foi produzido, ainda não havia a separação de consultas e notificações (tudo era cadastrado na mesma tela, a de notificações).  
 
+Para impedir o envio de notificações, basta criar a variável redirect_email na tela de variáveis, e deixá-la sem valor nenhum. Pode-se também colocar um endereço de email como valor dessa variável. Nesse caso, as notificações são todas enviadas para esse email de redirecionamento, independente de quem seria o destinatário original. Para que as notificações sejam enviadas para o destinatário original, a variável redirect_email não deve existir.
+
 **VARIÁVEIS**
 
 A tela de variáveis pode ser usada para determinar comportamento específico para algumas funções do SAPOS. Atualmente, as variáveis que podem ser configuradas nessa tela são as seguintes: 
@@ -276,7 +278,8 @@ A tela de variáveis pode ser usada para determinar comportamento específico pa
 * identity_issuing_country: indica o país default de emissão da carteira de identidade dos alunos. Sempre que esse campo do cadastro de alunos for nulo, esse valor será usado
 * class_schedule_text: é um texto que aparece no final do quadro de horários. Como um exemplo, no PGC/UFF usamos "Alunos interessados em cursar disciplinas de Tópicos Avançados devem consultar os respectivos professores antes da matrícula."
 * notification_footer: texto que aparece no rodapé dos emails de notificação enviados pelo SAPOS. 
- 
+* redirect_email: endereço de email para onde as notificações devem ser enviadas, caso não se deseje que elas sejam enviadas para os destinatários originais. Se o valor dessa variável estiver em branco, nenhuma notificação será enviada. Veja explicação específica sobre isso na seção de notificações deste manual. 
+
 As variáveis multiple_advisor_points e single_advisor_points influenciam no cálculo da coluna Pontos de Orientação na tela de Professor.   
 
 ##BUGS CONHECIDOS##
