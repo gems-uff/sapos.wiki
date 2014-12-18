@@ -43,7 +43,7 @@ $ bundle exec rake db:migrate RAILS_ENV="production"
 
 Compile the assets:
 ```bash
-$ bundle exec rake assets:clean assets:precompile RAILS_ENV="production"
+$ bundle exec rake assets:clean assets:precompile RAILS_RELATIVE_URL_ROOT=/sapos RAILS_ENV="production"
 ```
 
 Restart SAPOS:
