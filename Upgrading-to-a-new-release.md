@@ -20,16 +20,11 @@ Save other local changes in the stash:
 $ git stash
 ```
 
-If you are using a version < 4.0.0 and are willing to upgrade to a newer version, you will have to migrate the database at the version 4.0.0-migration before checking-out the desired version
-```bash
-$ git checkout 4.0.0-migration
-$ bundle exec rake db:migrate RAILS_ENV="production"
-```
-
-Check-out the desired version (4.0.0 in this example):
+Check-out the desired version (4.0.0 in this example)*:
 ```bash
 $ git checkout 4.0.0
 ```
+*obs.: If you are using a version < 4.0.0 and are willing to upgrade to a newer version, you will have to migrate first to version 4.0.0-migration before migrating to the desired version.
 
 Restore local changes from stash:
 ```bash
@@ -48,7 +43,7 @@ $ bundle exec rake db:migrate RAILS_ENV="production"
 
 Compile the assets:
 ```bash
-$ bundle exec rake assets:clean assets:precompile RAILS_ENV="$2"
+$ bundle exec rake assets:clean assets:precompile RAILS_ENV="production"
 ```
 
 Restart SAPOS:
