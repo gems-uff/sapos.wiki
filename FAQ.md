@@ -2,6 +2,7 @@
 
 * [Can I use any other database engine than SQLite?](#wiki-db-engine)
 * [Can I have more than you instance of the project in the same machine?](#wiki-more-instance)
+* [Can I use an external smtp server to send e-mails?](#wiki-external-smtp)
 
 ## Questions
 
@@ -57,3 +58,23 @@ If you change your database adapter you should probably also change the adapter 
 
 ### <a name="more-instance"/>Can I have more than you instance of the project in the same machine?
 Yes, but you should edit the file `config/initializers/session_store.rb` and give new names to the cookies in a way that they will not conflict with the other instance of the project.
+
+### <a name="external-smtp"/>Can I use an external smtp server to send e-mails?
+
+Yes! In this case, please, edit the file config/environments/production.rb commenting config.action_mailer.sendmail_settings and adding config.action_mailer.smtp_settings with the following configuration:
+
+```
+config.action_mailer.delivery_method = :sendmail
+config.action_mailer.default_url_options = { :host => 'www.foo.com/sapos' }
+#config.action_mailer.sendmail_settings = { :arguments => '-i -f "SAPOS <sapos@www.foo.com>"', :location => '/usr/sbin/sendmail' }
+
+config.action_mailer.smtp_settings = {
+        address: "smtp.bar.com",
+        port: 587,
+        domain: "www.foo.com",
+        authentication: "plain",
+        enable_starttls_auto: true,
+        user_name: ENV["email"],
+        password: ENV["password"]
+```
+Obs.: remember to replace www.foo.com by the SAPOS server domain, smtp.bar.com by the SMTP server, and email/password by your SMTP authentication data.
