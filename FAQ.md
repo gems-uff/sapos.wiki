@@ -61,7 +61,7 @@ Yes, but you should edit the file `config/initializers/session_store.rb` and giv
 
 ### <a name="external-smtp"/>Can I use an external smtp server to send e-mails?
 
-Yes! In this case, please, edit the file config/environments/production.rb commenting config.action_mailer.sendmail_settings and adding config.action_mailer.smtp_settings with the following configuration:
+Yes (thanks to Guilherme Nasseh)! In this case, please, edit the file config/environments/production.rb commenting config.action_mailer.sendmail_settings and adding config.action_mailer.smtp_settings with the following configuration:
 
 ```
 config.action_mailer.delivery_method = :sendmail
