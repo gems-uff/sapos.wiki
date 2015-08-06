@@ -12,10 +12,14 @@ With no futher delay, let us proceed!
 * [Configuration](#wiki-configuration)
 
 ## <a name="requirements"/> Requirements 
-To make this tutorial quick, we'll assume that you already have the following instaled in your computer:
+To make this tutorial quick, we'll assume that you already have the following installed in your computer:
 
-* **Ruby _1.9.3_** 
-> Make sure you're using Ruby's correct version.
+* Ruby 2.2.0 - Make sure you're using Ruby's correct version. Check the expected Ruby version for each SAPOS version:
+
+|SAPOS|RUBY|
+|---|---|
+|>= 4.3.x|2.2.0|
+|<= 4.2.x|1.9.3|
 
 * Apache
 * Passenger
