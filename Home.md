@@ -5,6 +5,7 @@ Welcome to the SAPOS Wiki and Documentation.
 * [Projeto Final sobre a Primeira Versão do SAPOS](https://github.com/gems-uff/sapos/raw/master/doc/TCC%20Rodrigo%20e%20Tiago.pdf)
 * [Projeto Final sobre a Segunda Versão do SAPOS](https://github.com/gems-uff/sapos/raw/master/doc/TCC%20Bruno%20Schettino.pdf)
 * [Projeto Final sobre a Terceira Versão do SAPOS](https://github.com/gems-uff/sapos/raw/master/doc/TCC%20Joao%20e%20Luis.pdf)
+* [Lista de discussão para usuários do SAPOS](sapos-usuarios@googlegroups.com)
 
 ## Documentation for Installers
 * [Quick install](wiki/Quick-install)
