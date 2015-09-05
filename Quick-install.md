@@ -3,6 +3,9 @@ Precondition: Git and Ruby 2.2.0
 $ git clone git@github.com:gems-uff/sapos.git
 ```
 ```bash
+$ git checkout bugfixes
+```
+```bash
 $ cd sapos
 ```
 ```bash
