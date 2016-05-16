@@ -147,7 +147,7 @@ Sign in using `admin@change.me` user and `admin` password, and enjoy the applica
 
 If you want to use the Notifications feature of SAPOS, you will also need to create a cron file that will check whether there are pending notifications to be sent. 
 
-Create the file /etc/cron.daily/sapos with the following content: 
+Create the file `/etc/cron.daily/sapos` with the following content: 
 
 ```
 #!/bin/sh
