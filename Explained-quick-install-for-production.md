@@ -23,6 +23,7 @@ To make this tutorial quick, we'll assume that you already have the following in
 
 * Apache
 * Passenger
+* wget 
 
 
 With that said, we can proceed smoothly. :)
@@ -143,3 +144,14 @@ To do so, just access http://www.foo.com/sapos , where www.foo.com shall be repl
 Sign in using `admin@change.me` user and `admin` password, and enjoy the application.
 
 > **Reminder**: Go to Configurations and change the email and password of the user `admin@change.me` after signing in. See [SAPOS User Guide](https://github.com/gems-uff/sapos/wiki/Manual-do-SAPOS) for more details on how to do this. 
+
+If you want to use the Notifications feature of SAPOS, you will also need to create a cron file that will check whether there are pending notifications to be sent. 
+
+Create the file /etc/cron.daily/sapos with the following content: 
+
+```
+#!/bin/sh
+wget --spider --no-check-certificate --quiet https://www.foo.com/sapos/notifications/notify
+```
+
+Remember to replace www.foo.com by your server domain. 
