@@ -63,11 +63,12 @@ If you want to test the Notifications feature of SAPOS, you will also need to fo
 
 1) Log into SAPOS, go to `Configurações`, and then `Variáveis`. Add a variable named `redirect_email`. As the value of this variable, insert an email address that will receive the notifications (if you do not do this, notifications will be sent to their real destinations, which is probably not desirable during development).
 
-2) Create a cron file that will check whether there are pending notifications to be sent.
+2) Create a cron file that will check whether there are pending notifications to be sent. The file should be named  `/etc/cron.daily/sapos` and have the following content:
 
-Create the file /etc/cron.daily/sapos with the following content:
-
+```
 #!/bin/sh
 wget --spider --no-check-certificate --quiet https://www.foo.com/sapos/notifications/notify
+```
+
 Remember to replace www.foo.com by your server domain.
 
