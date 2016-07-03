@@ -118,7 +118,7 @@ $ chmod o-r  config/database.yml config/initializers/secret_token.rb
 Now, create a link of this project `public` folder to the Apache root folder:
 
 ```bash
-# ln -s /usr/local/sapos/public /var/www/sapos
+$ ln -s /usr/local/sapos/public /var/www/sapos
 ```
 > Run the command above as Super User.
 
@@ -135,7 +135,7 @@ And enable the Passenger on this folder by associating the domain `/sapos` to th
 Now that you changed the configurations of your server you shall restart it to make all modifications work. Just run:
 
 ```
-# /etc/init.d/apache restart
+$ /etc/init.d/apache restart
 ```
 > Run the command above as Super User.
 
@@ -158,10 +158,10 @@ Remember to replace www.foo.com by your server domain.
 
 Then, add execute permission to the file and make sure it is owned by the root user: 
 
-```
-cd /etc/cron.daily
-chmod 700 sapos
-chown root:root sapos
+```bash
+$ cd /etc/cron.daily
+$ chmod 700 sapos
+$ chown root:root sapos
 ```
 
 Now you are ready to go! Enjoy SAPOS!
