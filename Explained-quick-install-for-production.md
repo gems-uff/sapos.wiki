@@ -155,3 +155,13 @@ wget --spider --no-check-certificate --quiet https://www.foo.com/sapos/notificat
 ```
 
 Remember to replace www.foo.com by your server domain. 
+
+Then, add execute permission to the file and make sure it is owned by the root user: 
+
+```
+cd /etc/cron.daily
+chmod 700 sapos
+chown root:root sapos
+```
+
+Now you are ready to go! Enjoy SAPOS!
