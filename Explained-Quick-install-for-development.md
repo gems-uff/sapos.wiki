@@ -50,7 +50,7 @@ With this, the database should be successfully generated, and you should be read
 
 Execute the following line on your terminal:
 ```bash
-rails server
+$ rails server
 ```
 
 This will start a server at a default port (which is, generally, 3000), allowing you to access your web application.
@@ -72,3 +72,10 @@ wget --spider --no-check-certificate --quiet https://www.foo.com/sapos/notificat
 
 Remember to replace www.foo.com by your server domain.
 
+Then, add execute permission to the file and make sure it is owned by the root user: 
+
+```bash
+$ cd /etc/cron.daily
+$ chmod 700 sapos
+$ chown root:root sapos
+```
