@@ -1,12 +1,12 @@
 Precondition: Git and Ruby 2.2.0
 ```bash
-$ git clone git@github.com:gems-uff/sapos.git
-```
-```bash
-$ git checkout bugfixes
+$ git clone https://github.com/gems-uff/sapos.git
 ```
 ```bash
 $ cd sapos
+```
+```bash
+$ git checkout bugfixes
 ```
 ```bash
 $ bundle install --without staging production
