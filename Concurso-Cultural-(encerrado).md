@@ -41,5 +41,5 @@ O autor do logotipo vencedor concorda desde já a disponibilizar sua criação p
 
 Saiu o resultado do concurso cultural para a escolha do logotipo do SAPOS! Parabéns Pedro Henrique Pegado Ribeiro pela elaboração do logo, e Tiago Amaro, o desenvolvedor indicado pelo Pedro. 
 
-[![<logo novo do SAPOS>](wiki/sapos-novo.png)](wiki/sapos-novo.png)
+![<logo novo do SAPOS>](wiki/sapos-novo.png)
 
