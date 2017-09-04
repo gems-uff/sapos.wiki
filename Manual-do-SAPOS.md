@@ -28,7 +28,7 @@ Uma matrícula associa um aluno a uma matrícula no curso. As principais informa
 
 _Busca Avançada:_ a busca avançada de matrícula é apresentada abaixo. Cabe ressaltar a possibilidade de buscar por etapas atrasadas em uma determinada data. Por exemplo, eu poderia querer saber quais alunos precisam pedir banca até Julho de 2013. Para isso, basta eu consultar por etapa atrasada "pedido de banca" em Agosto de 2013 (note que os nomes das etapas são configuráveis).
 
-![<tela de busca avançada de matrícula>](http://www.ic.uff.br/~vanessa/images/sapos/busca-matricula.png)
+![<tela de busca avançada de matrícula>](https://github.com/gems-uff/sapos/blob/master/wiki/busca-matricula.png)
 
 _Emissão de Histórico:_ o histórico escolar do aluno contém as disciplinas cursadas com aproveitamento pelo aluno. É o documento que normalmente é entregue ao aluno quando ele conclui o curso. Além disso, ele contém dados sobre a defesa da dissertação/tese, como título, data e composição da banca.  
 
@@ -51,7 +51,7 @@ O SAPOS permite cadastrar professores que atuam como orientadores dos alunos, me
 
 _Cálculo de Pontos de Orientação:_ No link "Visualizar" dessa tela, é possível obter a lista das orientações ativas de cada professor. Ao lado de cada matrícula que está sendo orientada por aquele professor aparece um valor que pode ser 0,5 ou 1,0. Trata-se dos pontos de orientação. Sempre que houver um co-orientador credenciado para aquela matrícula, é atribuído 0,5 pontos de orientação para cada orientador. Sempre que não houver co-orientador, ou que o co-orientador não seja credenciado em nenhum nível, é atribuído 1,0 ponto de orientação para o orientador credenciado. A figura abaixo mostra um exemplo. 
 
-![<tela de pontos de orientação>](http://www.ic.uff.br/~vanessa/images/sapos/pontos-orientacao.png)  
+![<tela de pontos de orientação>](https://github.com/gems-uff/sapos/blob/master/wiki/pontos-orientacao.png)  
 
 A partir da versão 3.0.0, é possível trocar esses valores na tela de Configurações/Configurações (veja os nomes das variáveis nesse manual, na parte específica que fala sobre a tela de configurações). Portanto, se no seu programa de pós se deseja contar sempre 1, independente de haver ou não co-orientador, basta trocar o valor da variável correspondente na tela de configurações. Essa tela é acessível apenas a usuários com perfil de ADMINISTRADOR.  
 
@@ -90,15 +90,15 @@ _Emissão de Relatório:_ qualquer busca que seja feita na tela de bolsas pode s
 
 Normalmente, uma bolsa pode ser alocada a diversos alunos ao longo de sua vida útil. Ao criar uma alocação de bolsa, deve-se informar o número de matrícula, o número da bolsa, a data de início e a data limite de concessão da bolsa. Quando a bolsa terminar (ou se o aluno desistir da bolsa), deve-se editar essa alocação de bolsa e adicionar a data de fim da bolsa. O SAPOS faz algumas validações importantes. A Figura abaixo mostra duas alocações, em momentos diferentes, para uma mesma bolsa. O SAPOS permite isso.
 
-![<alocação ok>](http://www.ic.uff.br/~vanessa/images/sapos/alocacao-ok.png)
+![<alocação ok>](https://github.com/gems-uff/sapos/blob/master/wiki/alocacao-ok.png)
 
 Caso alguém tente fazer alocações sobrepostas da mesma bolsa, o SAPOS emite mensagem de erro e não permite o cadastro. A Figura abaixo mostra um exemplo. 
 
-![<alocação com erro>](http://www.ic.uff.br/~vanessa/images/sapos/alocacao-errada1.png)
+![<alocação com erro>](https://github.com/gems-uff/sapos/blob/master/wiki/alocacao-errada1.png)
 
 Outra fonte de erro acontece ao tentar alocar uma bolsa que ultrapassa a data de início ou de fim cadastrada para aquela bolsa. A Figura abaixo mostra dois exemplos de alocações inválidas. 
 
-![<alocação com erro>](http://www.ic.uff.br/~vanessa/images/sapos/alocacao-errada2.png)
+![<alocação com erro>](https://github.com/gems-uff/sapos/blob/master/wiki/alocacao-errada2.png)
 
 É possível também fazer o cadastro de alocação de bolsa diretamente na tela de matrícula. Ali, as mesmas verificações são realizadas. 
 
