@@ -67,7 +67,7 @@ _Emissão de Relatório:_ qualquer busca que seja feita na tela de orientações
 
 Para separar os professores que são credenciados dos que não são, deve-se cadastrar a informação de credenciamento. Para adicionar um credenciamento informa-se o nome do professor, o nível em que ele está credenciado. Como exemplo, um professor pode estar credenciado para orientar apenas mestrado, e outro pode estar credenciado para orientar mestrado e doutorado. Nesse último caso, adiciona-se a informação de credenciamento duas vezes: uma para mestrado, e outra para doutorado. Quando um professor é descredenciado, basta excluir a informação de credenciamento dele. As orientações antigas dele continuam preservadas, uma vez que ele continua existindo como professor -- apenas o credenciamento é apagado. 
 
-##BOLSAS##
+## BOLSAS ##
 
 **AGÊNCIAS DE FOMENTO**
 
@@ -106,7 +106,7 @@ _Busca Avançada:_ pode-se buscar por número de bolsa, data de início, data li
 
 _Emissão de Relatório:_ qualquer busca que seja feita na tela de alocação de bolsas pode ser materializada em um relatório em PDF que contém o número da bolsa, data de início, data limite de concessão, data de encerramento e número da matrícula. Basta usar o botão "Gerar Relatório" após efetuar uma busca.
 
-##ETAPAS##
+## ETAPAS ##
 
 **TIPOS DE ETAPAS**
 
@@ -132,7 +132,7 @@ Aqui pode-se cadastrar as prorrogações concedidas. É preciso informar a matr�
 
 Aqui pode-se cadastrar as etapas realizadas. É preciso informar a matrícula, o tipo de etapa e a data de realização da etapa. Pode-se também cadastrar essa informação diretamente na tela de matrículas. 
 
-##DISCIPLINAS##
+## DISCIPLINAS ##
 
 **ÁREAS DE PESQUISA**
 
@@ -168,7 +168,7 @@ Pode-se lançar inscrições informando a matrícula, turma, situação, nota e 
 
 As alocações informam o horário e sala onde uma determinada turma será ministrada. É possível cadastrar essa informação diretamente na tela de turma. 
 
-##FORMAÇÃO##
+## FORMAÇÃO ##
 
 **CURSOS**
 
@@ -178,7 +178,7 @@ Os cursos são usados para informações estatísticas, pois no cadastro do alun
 
 Os cursos estão ligados a instituições. O SAPOS já cria diversas instituições por default. Antes de incluir uma, veja se ela já não está cadastrada.  
 
-##LOCALIDADES##
+## LOCALIDADES ##
 
 As informações de localidade são vinculadas ao cadastro do aluno. 
 
@@ -194,7 +194,7 @@ Todos os estados do Brasil já vêm pré-cadastrados no SAPOS.
 
 Todos os países do mundo já vêm pré-cadastrados no SAPOS. 
 
-##CONFIGURAÇÕES##
+## CONFIGURAÇÕES ##
 
 **PAPÉIS**
 
@@ -282,6 +282,6 @@ A tela de variáveis pode ser usada para determinar comportamento específico pa
 
 As variáveis multiple_advisor_points e single_advisor_points influenciam no cálculo da coluna Pontos de Orientação na tela de Professor.   
 
-##BUGS CONHECIDOS##
+## BUGS CONHECIDOS ##
 
 Existe um bug conhecido, relacionado ao subform do active_scaffold. Ele se manifesta escondendo campos relacionados a outras tabelas. Por exemplo, na tela de matrícula, o campo nome da turma que relaciona aquela matrícula com as disciplinas que já cursou às vezes desaparece da tela. Para contornar esse tipo de problema, normalmente basta entrar na tela de disciplinas/inscrições, e voltar à tela de matrícula. Os campos aparecem novamente, e pode-se continuar usando o sistema sem problemas. Esse bug está em nossa lista de prioridades a serem resolvidas.
