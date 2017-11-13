@@ -25,7 +25,8 @@ Check-out the desired version (4.4.0 in this example)*:
 $ git checkout 4.4.0
 ```
 *Obs 1.: If you are using a version < 4.0.0 and are willing to upgrade to a newer version, you will have to migrate first to version 4.0.0-migration before migrating to the desired version.
-*Obs 2.: Make sure to check the requirements of the version you intent to install.
+
+*Obs 2.: Make sure to check the [requirements](wiki/Explained-Quick-install-for-production#wiki-requirements) of the version you intent to install.
 
 
 Restore local changes from stash:
