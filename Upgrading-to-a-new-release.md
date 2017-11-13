@@ -20,9 +20,9 @@ Save other local changes in the stash:
 $ git stash
 ```
 
-Check-out the desired version (4.3.7 in this example)*:
+Check-out the desired version (4.4.0 in this example)*:
 ```bash
-$ git checkout 4.3.7
+$ git checkout 4.4.0
 ```
 *obs.: If you are using a version < 4.0.0 and are willing to upgrade to a newer version, you will have to migrate first to version 4.0.0-migration before migrating to the desired version.
 
