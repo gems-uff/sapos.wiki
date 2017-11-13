@@ -14,11 +14,12 @@ With no futher delay, let us proceed!
 ## <a name="requirements"/> Requirements 
 To make this tutorial quick, we'll assume that you already have the following installed in your computer:
 
-* Ruby 2.2.0 - Make sure you're using Ruby's correct version. Check the expected Ruby version for each SAPOS version:
+* Ruby 2.4.x - Make sure you're using Ruby's correct version. Check the expected Ruby version for each SAPOS version:
 
 |SAPOS|RUBY|
 |---|---|
-|>= 4.3.x|2.2.0|
+|>= 4.4.x|2.4.x|
+|= 4.3.x|2.2.0|
 |<= 4.2.x|1.9.3|
 
 * Apache
