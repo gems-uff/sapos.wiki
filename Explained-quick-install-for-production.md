@@ -45,7 +45,11 @@ Now, here's something that we have not done in the development guide: generate a
 $ bundle exec rake secret
 ```
 
-Now, you shall copy the new key, edit the file `config/initializers/secret_token.rb` and add the key to the file, or replace the existing token.
+Then, you shall create an environment variable with this value in the operating system user account that runs Rails. This environment variable should be named SECRET_KEY_BASE. This is usually done in Unix environments by adding the following line to the .profile file in the home of the Rails user:
+
+```bash
+export SECRET_KEY_BASE=<the key generated with _bundle exec rake secret_>
+```
 
 We need, now, to make Rails generate the database stuff.
 
@@ -110,10 +114,10 @@ The `rake assets:clean` clean all compiled assets and the `assets:precompile` co
 
 With this the database should be successfully generated!
 
-But first, in such important environment as production is, you must ensure that your important information, such as database user and password in `database.yml` and the key from the `secret_token.rb`, will be inaccessible. To do this, just remove the _read_ permission, by doing:
+But first, in such important environment as production is, you must ensure that your important information, such as database user and password in `database.yml` will be inaccessible. To do this, just remove the _read_ permission, by doing:
 
 ```bash
-$ chmod o-r  config/database.yml config/initializers/secret_token.rb
+$ chmod o-r  config/database.yml
 ```
 
 Now, create a link of this project `public` folder to the Apache root folder:
