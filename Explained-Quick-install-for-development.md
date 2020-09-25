@@ -12,7 +12,7 @@ With no further delay, let us proceed!
 * [Configuration](#wiki-configuration)
 
 ## <a name="requirements"/> Requirements
-To make this tutorial quick, we'll assume that you already have **Ruby _2.4.x_** installed on your machine. We also assume you have wget. 
+To make this tutorial quick, we'll assume that you already have **Ruby _2.7.x_** installed on your machine. We also assume you have wget. 
 
 > Make sure you're using Ruby's correct version.
 
