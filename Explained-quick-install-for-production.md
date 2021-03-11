@@ -34,7 +34,7 @@ First of all, clone the project at the `usr/local` folder and update the current
 
 ```bash
 $ cd /usr/local
-$ git clone git@github.com:gems-uff/sapos.git
+$ git clone https://github.com/gems-uff/sapos.git
 $ cd sapos
 $ git checkout <version>
 ```
