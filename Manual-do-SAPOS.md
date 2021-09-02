@@ -297,8 +297,7 @@ Atualmente existem 15 templates que são usados nas seguintes situações:
 - Criar usuário: devise:confirmation_instructions
 - Criar matrícula para estudante: devise:invitation_instructions
 - Pedir para resetar senha: devise:reset_password_instructions
-- Pedir para desbloquear conta: devise:unlock_instructions (apesar de ter a opção na tela inicial, não tenho certeza se dá para usar sem bloquear conta. E não dá para bloquear conta atualmente)
-
+- Pedir para desbloquear conta: devise:unlock_instructions
 
 
 **VARIÁVEIS**
