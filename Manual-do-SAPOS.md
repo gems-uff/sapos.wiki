@@ -16,7 +16,9 @@ Um nível é basicamente um tipo de curso. Por default, o SAPOS já cria os nív
 
 **TIPOS DE MATRÍCULA**
 
-Uma matrícula está associada a um tipo de matrícula. O SAPOS, por default, já cria os seguintes tipos de matrícula: Avulso, Especial, Regular.
+Uma matrícula está associada a um tipo de matrícula. O SAPOS, por default, já cria os seguintes tipos de matrícula: Avulso, Especial, Regular. Por default, nenhum tipo de matrícula dá acesso à alunos ao sistema, mas é possível configurar o campo **Com usuário** para indicar que alunos com matrículas de algum dos tipos especificados poderão ter um usuário para acessar o sistema.
+
+![<tela de edição de tipo de matrícula configurando a matrícula regular para ter usuários>](https://github.com/gems-uff/sapos/blob/master/wiki/matricula-com-usuario.png)
 
 **ALUNOS**
 
@@ -24,7 +26,17 @@ Existe uma separação entre os conceitos de aluno e matrícula. O aluno contém
 
 **MATRÍCULAS**
 
-Uma matrícula associa um aluno a uma matrícula no curso. As principais informações são a data de admissão, nível, tipo de matrícula e título da dissertação/tese. Diversas outras informações relacionam-se com a matrícula, como por exemplo: quais são as bolsas que esse aluno já teve, quem é o professor que o orienta, quais as disciplinas que ele já cursou, quais as etapas que ele já concluiu, quais prorrogações ele pediu e se ele já foi desligado do curso ou continua ativo. 
+Uma matrícula associa um aluno a uma matrícula no curso. As principais informações são a data de admissão, nível, tipo de matrícula e título da dissertação/tese. Diversas outras informações relacionam-se com a matrícula, como por exemplo: quais são as bolsas que esse aluno já teve, quem é o professor que o orienta, quais as disciplinas que ele já cursou, quais as etapas que ele já concluiu, quais prorrogações ele pediu e se ele já foi desligado do curso ou continua ativo.
+
+_Usuários de Alunos:_ ao criar uma matrícula, se o tipo da matrícula permitir que aluno tenha usuário e se o aluno tiver um email cadastrado,  o sistema também criará um usuário para o aluno e enviará um email de boas vindas com um link para a definição de senha.
+
+![<email de convite para aluno>](https://github.com/gems-uff/sapos/blob/master/wiki/email-convite.png)
+
+Em algumas situações pode ser que uma matrícula fique sem usuário. Isso pode ocorrer pela configuração do tipo de matrícula ter sido feita após a criação da matrícula ou pelo aluno não ter email cadastrado no momento de criação da matrícula. Para criar usuários para essas matrículas de uma vez, existe uma ação no topo da tela de matrícula:
+
+![<tela de criação de usuários para matrículas>](https://github.com/gems-uff/sapos/blob/master/wiki/criar-usuarios-matriculas.png)
+
+As condições de busca indicadas a seguir podem ser usadas para limitar a criação de usuários.
 
 _Busca Avançada:_ a busca avançada de matrícula é apresentada abaixo. Cabe ressaltar a possibilidade de buscar por etapas atrasadas em uma determinada data. Por exemplo, eu poderia querer saber quais alunos precisam pedir banca até Julho de 2013. Para isso, basta eu consultar por etapa atrasada "pedido de banca" em Agosto de 2013 (note que os nomes das etapas são configuráveis).
 
@@ -267,6 +279,27 @@ Nesse caso, escolhemos a opção de enviar um email único contendo a lista com 
 A monografia de projeto final de João Felipe e Luis Vieira detalha melhor o uso de notificações. Vale ressaltar que, quando foi produzido, ainda não havia a separação de consultas e notificações (tudo era cadastrado na mesma tela, a de notificações).  
 
 Para impedir o envio de notificações, basta criar a variável redirect_email na tela de variáveis, e deixá-la sem valor nenhum. Pode-se também colocar um endereço de email como valor dessa variável. Nesse caso, as notificações são todas enviadas para esse email de redirecionamento, independente de quem seria o destinatário original. Para que as notificações sejam enviadas para o destinatário original, a variável redirect_email não deve existir.
+
+**TEMPLATES DE EMAIL**
+
+A tela de templates de email pode ser usada para configurar emails enviados pelo SAPOS. Se nenhuma configuração for adicionada, o SAPOS usará emails padrões pré-configurados. Entretanto, é possível adicionar templates próprios clicando em "Adicionar" e selecionando uma das opções de template. Ao selecionar uma opção, o sistema preenche os campos com os emails pré-configurados e permite a alteração.
+
+![<tela de adição de templates>](https://github.com/gems-uff/sapos/blob/master/wiki/matricula-com-usuario.png)
+
+Atualmente existem 15 templates que são usados nas seguintes situações:
+
+- Criar etapa: accomplishments:email_to_student, accomplishments:email_to_advisor
+- Criar orientação: advisements:email_to_advisor
+- Editar inscrição: class_enrollments:email_to_professor, class_enrollments:email_to_student, class_enrollments:email_to_advisor
+- Editar matrícula: class_enrollments:email_to_professor
+- Editar turma: course_classes:email_to_professor
+- Criar prorrogação: deferrals:email_to_student, deferrals:email_to_advisor
+- Criar usuário: devise:confirmation_instructions
+- Criar matrícula para estudante: devise:invitation_instructions
+- Pedir para resetar senha: devise:reset_password_instructions
+- Pedir para desbloquear conta: devise:unlock_instructions (apesar de ter a opção na tela inicial, não tenho certeza se dá para usar sem bloquear conta. E não dá para bloquear conta atualmente)
+
+
 
 **VARIÁVEIS**
 
