@@ -284,7 +284,7 @@ Para impedir o envio de notificações, basta criar a variável redirect_email n
 
 A tela de templates de email pode ser usada para configurar emails enviados pelo SAPOS. Se nenhuma configuração for adicionada, o SAPOS usará emails padrões pré-configurados. Entretanto, é possível adicionar templates próprios clicando em "Adicionar" e selecionando uma das opções de template. Ao selecionar uma opção, o sistema preenche os campos com os emails pré-configurados e permite a alteração.
 
-![<tela de adição de templates>](https://github.com/gems-uff/sapos/blob/master/wiki/matricula-com-usuario.png)
+![<tela de adição de templates>](https://github.com/gems-uff/sapos/blob/master/wiki/email-template.png)
 
 Atualmente existem 15 templates que são usados nas seguintes situações:
 
