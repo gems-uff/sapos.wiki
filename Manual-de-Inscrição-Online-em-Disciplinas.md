@@ -29,7 +29,7 @@ Após a efetivação da inscrição em uma disciplina, alunos ainda podem solici
 Para realizar a inscrição online em disciplinas, existem três configurações básicas iniciais que precisam ser feitas antes do processo de inscrição:
 
 - [Configuração do acesso de alunos](#configuração-do-acesso-de-alunos)
-- [Configuração do período de inscrição e ajustes](#configuração-de-período-de-inscrição-e-ajustes)
+- [Configuração do período de inscrição e ajustes](#configuração-do-período-de-inscrição-e-ajustes)
 - [Configuração de Turmas, Disciplinas, e Tipos de Disciplinas](#configuração-de-turmas-disciplinas-e-tipos-de-disciplinas)
 
 Esta seção detalha como realizar essas configurações
