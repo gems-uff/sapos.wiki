@@ -172,6 +172,16 @@ _Emissão de Pauta:_ pode-se emitir pautas em PDF de turmas. Cada pauta tem o no
 
 _Lançamento de Notas:_ pode-se lançar as notas de uma turma usando o link Editar. 
 
+**QUADROS DE HORÁRIOS**
+
+Pode-se criar quadros de horários para determinar os períodos de inscrição e ajustes em disciplinas de cada semestre:
+
+![<tela de criação de quadro de horários>](https://github.com/gems-uff/sapos/blob/master/wiki/criar-quadro-horarios.png)
+
+_Quadro de Horários:_ A tela de quadros de horários possui atalhos para a geraçao do PDF com horários e salas de disciplinas de cada ano/semestre sem o uso da busca descrito em **Turmas**.
+
+A criação de quadros de horários **não** é necessária para o cadastro de outras informações que usam ano/semestre.
+
 **INSCRIÇÕES**
 
 Pode-se lançar inscrições informando a matrícula, turma, situação, nota e se foi reprovado por falta. Isso também pode ser feito na tela de turma ou na tela de matrícula. 
@@ -215,6 +225,8 @@ O papel determina as permissões que aquele usuário terá no sistema. Por defau
 **USUÁRIOS**
 
 Cada usuário tem um email, um nome e um papel. Usuários com papel de administrador ou coordenador têm permissão para usar todas as funções do sistema. Usuários com papel de secretaria têm permissão de fazer tudo, exceto cadastrar novos usuários. Usuários com papel de professor têm direito de visualizar tudo, mas não podem editar, incluir nem excluir nada. Eles podem usar as buscas avançadas e emitir relatórios, pautas, boletim e histórico. Professor também não tem permissão de ver a aba de configuração. O papel de aluno ainda não está em uso no SAPOS. 
+
+Usuários podem alterar Email e Senha na página "Editar perfil", localizada no menu "Principal".
 
 **LOG**
 
