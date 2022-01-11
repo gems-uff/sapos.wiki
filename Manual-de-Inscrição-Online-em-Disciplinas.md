@@ -59,10 +59,10 @@ Alunos só podem realizar pedidos de inscrição e ajuste em disciplinas de um s
 ![<tela de criação de quadro de horários>](https://github.com/gems-uff/sapos/blob/master/wiki/criar-quadro-horarios.png)
 
 A escolha dessas datas pode ser feita da maneira que melhor atender ao programa:
-- O uso padrão é ter um intervalo de inscrição em que alunos podem realizar pedidos de inscriçao e remoção de disciplinas livremente, seguido de uma pausa nas inscrições para a realização das efetivações pela scretaria, seguido de um período de ajustes onde alunos podem fazer novos pedidos.
+- O uso padrão é ter um intervalo de inscrição em que alunos podem realizar pedidos de inscriçao e remoção de disciplinas livremente, seguido de uma pausa nas inscrições para a realização das efetivações pela secretaria, seguido de um período de ajustes onde alunos podem fazer novos pedidos.
 - Caso o programa não queira ter período de ajustes pelo SAPOS, é possível repetir as datas de início e fim das inscrições.
 - Caso o programa não queira ter um intervalo entre o período de inscrições e o período de ajustes, é possível usar a data de início das inscrições como data de início do período de ajustes.
-- Caso o programa não queira permitir pedidos de remoção de disciplina durante a inscrição, é possível condigurar o quadro de horários para ter apenas perio de ajuste com adição de disciplinas, definindo a data de início de inscrição como sendo igual à data de fim de inscriçao, de início do período de ajustes, e de limite para remover disciplinas.
+- Caso o programa não queira permitir pedidos de remoção de disciplina durante a inscrição, é possível condigurar o quadro de horários para ter apenas período de ajuste com adição de disciplinas, definindo a data de início de inscrição como sendo igual à data de fim de inscriçao, de início do período de ajustes, e de limite para remover disciplinas.
 
 Se houver a necessidade, é possível editar essas datas após o período de inscrição para reabrir o período de inscrições do semestre.
 
