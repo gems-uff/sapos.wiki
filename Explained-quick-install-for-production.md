@@ -51,6 +51,12 @@ Then, you shall create an environment variable with this value in the operating 
 export SECRET_KEY_BASE=<the key generated with _bundle exec rake secret_>
 ```
 
+This is a good moment to also add to .profile the environment variable that informs that we intend to run Sapos in production:
+
+```bash
+export RAILS_ENV="production"
+```
+
 We need, now, to make Rails generate the database stuff.
 
 We suggest that you use **MySQL** engine for the production environment. So, we need to setup some of the database stuff. These stuff are located in `config/database.yml`. This file should look like this:
@@ -102,8 +108,8 @@ Now, we need to use these info and make Rails generate the entire structure for 
 
 ```bash
 $ bundle install --deployment --without development test
-$ bundle exec rake db:setup RAILS_ENV="production"
-$ bundle exec rake assets:clean assets:precompile RAILS_RELATIVE_URL_ROOT=/sapos RAILS_ENV="production"
+$ bundle exec rake db:setup
+$ bundle exec rake assets:clean assets:precompile RAILS_RELATIVE_URL_ROOT=/sapos
 ```
 
 The `bundle install` will analise the file `Gemfile.lock` and install the dependencies of the project. Notice that we used the flag `--without`, which tells what environment(s) shall not have its dependencies installed, to exclude the (re)installation of the development and test environment.
