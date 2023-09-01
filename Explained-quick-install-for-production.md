@@ -18,7 +18,7 @@ To make this tutorial quick, we'll assume that you already have the following in
 
 |SAPOS|RUBY|
 |---|---|
-|>= 5.1.x|2.7.x|
+|>= 5.1.x|3.2.x|
 |>= 4.5.x, <= 5.0.x|2.7.x|
 |= 4.4.x|2.4.x|
 |= 4.3.x|2.2.0|
