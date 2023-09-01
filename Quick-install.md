@@ -1,4 +1,4 @@
-Precondition: Git and Ruby 2.7.x
+Precondition: Git and Ruby 3.2.x
 ```bash
 $ git clone https://github.com/gems-uff/sapos.git
 ```
@@ -9,7 +9,7 @@ $ cd sapos
 $ git checkout bugfixes
 ```
 ```bash
-$ bundle install --without staging production
+$ bundle install
 ```
 ```bash
 $ rake db:setup
