@@ -1,11 +1,11 @@
 ## Production Environment Quick Setup
-This is a guide with the same pattern of the [Explained Quick install for development](Explained-Quick-install-for-development), except the fact that it covers the setup of the Production Environment, which includes additional steps that should be done.
+This is a guide with the same pattern as the [Explained Quick install for development](Explained-Quick-install-for-development), except that it covers the setup of the Production Environment, which includes additional steps that should be done.
 
 Remember that this guide will help you to set a **production** environment. The development environment setup guide can be found [here](Explained-Quick-install-for-development).
 
-You shall move on to other guides and/or tutorials, if you want to know the features of our plataform, as soon as you finish this guide.
+You shall move on to other guides and/or tutorials if you want to know the features of our platform as soon as you finish this guide.
 
-With no futher delay, let us proceed!
+With no further delay, let us proceed!
 
 ## Sumary
 * [Requirements](#wiki-requirements)
@@ -14,11 +14,12 @@ With no futher delay, let us proceed!
 ## <a name="requirements"/> Requirements 
 To make this tutorial quick, we'll assume that you already have the following installed in your computer:
 
-* Ruby 2.7.x - Make sure you're using Ruby's correct version. Check the expected Ruby version for each SAPOS version:
+* Ruby 3.2.x - Make sure you're using Ruby's correct version. Check the expected Ruby version for each SAPOS version:
 
 |SAPOS|RUBY|
 |---|---|
-|>= 4.5.x|2.7.x|
+|>= 5.1.x|2.7.x|
+|>= 4.5.x, <= 5.0.x|2.7.x|
 |= 4.4.x|2.4.x|
 |= 4.3.x|2.2.0|
 |<= 4.2.x|1.9.3|
@@ -39,7 +40,7 @@ $ cd sapos
 $ git checkout <version>
 ```
 
-Now, here's something that we have not done in the development guide: generate a key (a secret token) which allows sessions for the application to be verified against a known secure key to prevent tampering. To do that you should execute:
+Now, here's something that we have not done in the development guide: generate a key (a secret token) that allows sessions for the application to be verified against a known secure key to prevent tampering. To do that, you should execute:
 
 ```bash
 $ bundle exec rake secret
@@ -86,9 +87,9 @@ production:
   timeout: 5000
 ```
 
-The `database.yml`, as you can suggestively tell, is the database setup file which will tell to Rails the username, the password and other informations concerning the database which will be used in your application.
+The `database.yml`, as you can suggestively tell, is the database setup file that will tell Rails the username, the password, and other information concerning the database which will be used in your application.
 
-Since this is a quick tutorial, we'll not explain any further detail about the options available in this configuration file. So we suggest that you just change the production environment setup, like thit:
+Since this is a quick tutorial, we'll not explain any further details about the options available in this configuration file. So we suggest that you just change the production environment setup, like thit:
 
 ```yml
 production:
@@ -102,17 +103,19 @@ production:
   socket: /var/run/mysqld/mysqld.sock
 ```
 
-As you can see, its a pretty suggestive configuration file. Just fill it with the matching information about your database and it'll work nicelly.
+As you can see, it's a pretty suggestive configuration file. Just fill it with the matching information about your database, and it'll work nicely. Additionally, it is possible to add a `production_read_only` environment with a username that only has read access for custom queries and notifications. If you do not set it, SAPOS will use the production environment.
 
-Now, we need to use these info and make Rails generate the entire structure for us. To do that, execute:
+Now, we need to use this info and make Rails generate the entire structure for us. To do that, execute:
 
 ```bash
-$ bundle install --deployment --without development test
+$ bundle config set --local deployment 'true'
+$ bundle config set --local without 'development test'
+$ bundle install
 $ bundle exec rake db:setup
 $ bundle exec rake assets:clean assets:precompile RAILS_RELATIVE_URL_ROOT=/sapos
 ```
 
-The `bundle install` will analise the file `Gemfile.lock` and install the dependencies of the project. Notice that we used the flag `--without`, which tells what environment(s) shall not have its dependencies installed, to exclude the (re)installation of the development and test environment.
+The `bundle install` will analyse the file `Gemfile.lock` and install the dependencies of the project. Notice that we used the `bundle config` command to set the environment to production and to disable the installation of development and test dependencies.
 
 The `rake db:setup` will create the database of the current environment, creating all the required tables, and then run the `db/seed.rb` file to insert default data on the database.
 
