@@ -10,7 +10,7 @@ Este manual descreve o processo de inscrição online em disciplinas pelo SAPOS.
 
 ## Descrição Resumida do Processo
 
-O procecsso de inscrição online em disciplinas em um período ocorre da seguinte forma:
+O processo de inscrição online em disciplinas em um período ocorre da seguinte forma:
 
 1. A coordenação ou secretaria cadastra um Quadro de Horários para o período indicando período de inscrições e ajustes.
 
