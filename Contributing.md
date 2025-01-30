@@ -1,7 +1,9 @@
-If you want to contribute to our project, and **DO NOT BELONG TO THE MAIN TEAM**, follow these steps:
+Is this your first time contributing here? Try some [good first issues](https://github.com/gems-uff/sapos/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22) to start. But remember to post your intended solution in the issue to discuss with the team before starting coding.
+
+If you want to contribute to our project and **DO NOT BELONG TO THE MAIN TEAM**, follow these steps:
 
 1. Fork the repo
-2. Choose the correct branch to base your contribution (see details bellow)
+2. Choose the correct branch to base your contribution (see details below)
 3. Implement and test your code
 4. Submit a pull request
 
