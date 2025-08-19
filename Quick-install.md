@@ -1,4 +1,4 @@
-Precondition: Git and Ruby 3.2.x
+Precondition: Git and Ruby 3.2.5
 ```bash
 $ git clone https://github.com/gems-uff/sapos.git
 ```
