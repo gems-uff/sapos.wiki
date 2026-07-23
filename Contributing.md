@@ -9,7 +9,19 @@ If you want to contribute to our project and **DO NOT BELONG TO THE MAIN TEAM**,
 
 If you **DO BELONG TO THE MAIN TEAM**, just follow steps 2 and 3.
 
-We use different branches for different purposes. Our _develop_ branch is for [evolutive maintenance](http://www.bradapp.com/acme/branching/branch-structs.html#LagLine), where [feature branches emerge for major tasks](http://www.bradapp.com/acme/branching/branch-creation.html#BranchPerMajorTask). Moreover, we have a _main_ branch for [corrective maintenance](http://www.bradapp.com/acme/branching/branch-structs.html#ParallelMaintDev). So, choose the correct branch depending on the issue type:
+We use one branch per issue. Every issue gets its own branch named after it (for example, `issue_123`), whether it is a bug fix, a dependency update, or a new feature. All of them are based on _main_.
 
-* Evolutive: all new features should be coded in a feature branch based on the _develop_ branch.
-* Corrective: all bug fixes and dependencies updates should be coded in the _main_ branch. As we do not support old versions, these fixes will be released only for the most recent version.
+The _main_ branch is the baseline and is always stable: every release, corrective or evolutive, is cut from it.
+
+The lifecycle of a branch is:
+
+1. Create `issue_NNN` from _main_.
+2. Implement and test.
+3. Merge _main_ into `issue_NNN` and test again, so the branch is up to date.
+4. Open a pull request for the maintainer to review.
+5. The maintainer merges `issue_NNN` into _main_. Because of step 3 this is a fast-forward.
+6. The maintainer tags the new release on _main_.
+
+Steps 5 and 6 are done by the maintainer only, after reviewing the pull request.
+
+**Security issues are the exception.** Do not open a public issue for a vulnerability: describing it publicly exposes the attack before the fix is released. Work on a branch created directly from _main_, with a generic description, and release it like any other fix.
