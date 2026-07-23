@@ -60,50 +60,28 @@ export RAILS_ENV="production"
 
 We need, now, to make Rails generate the database stuff.
 
-We suggest that you use **MySQL** engine for the production environment. So, we need to setup some of the database stuff. These stuff are located in `config/database.yml`. This file should look like this:
+We suggest that you use **MariaDB/MySQL** for the production environment. The database configuration lives in `config/database.yml`, which is not tracked by git (it carries credentials). Create yours by copying the example:
 
-```yml
-# SQLite version 3.x
-#   gem install sqlite3
-development:
-  adapter: sqlite3
-  database: db/development.sqlite3
-  pool: 5
-  timeout: 5000
-
-# Warning: The database defined as "test" will be erased and
-# re-generated from your development database when you run "rake".
-# Do not set this db to the same as development or production.
-test:
-  adapter: sqlite3
-  database: db/test.sqlite3
-  pool: 5
-  timeout: 5000
-
-production:
-  adapter: sqlite3
-  database: db/production.sqlite3
-  pool: 5
-  timeout: 5000
+```bash
+$ cp config/database.yml.example config/database.yml
 ```
 
-The `database.yml`, as you can suggestively tell, is the database setup file that will tell Rails the username, the password, and other information concerning the database which will be used in your application.
-
-Since this is a quick tutorial, we'll not explain any further details about the options available in this configuration file. So we suggest that you just change the production environment setup, like thit:
+The example keeps development and test on SQLite and ends with a commented MariaDB/MySQL block. Uncomment it and fill the `production` (and, optionally, `production_read_only`) environment with your database, user and password, so it looks like this:
 
 ```yml
 production:
   adapter: mysql2
-  encoding: utf8 
+  encoding: utf8mb4
+  collation: utf8mb4_unicode_ci
   reconnect: false
-  database: sapos_production
+  database: <your database>
   pool: 5
-  username: sapos
-  password: **********
+  username: <your user>
+  password: <your password>
   socket: /var/run/mysqld/mysqld.sock
 ```
 
-As you can see, it's a pretty suggestive configuration file. Just fill it with the matching information about your database, and it'll work nicely. Additionally, it is possible to add a `production_read_only` environment with a username that only has read access for custom queries and notifications. If you do not set it, SAPOS will use the production environment.
+`encoding` is the character set (`utf8mb4` is full UTF-8) and `collation` is the comparison and sorting rule. Use `utf8mb4_unicode_ci` (case- and accent-insensitive) so the database matches what the application and the test suite expect. Additionally, it is possible to add a `production_read_only` environment with a username that only has read access for custom queries and notifications. If you do not set it, SAPOS will use the production environment.
 
 Now, we need to use this info and make Rails generate the entire structure for us. To do that, execute:
 

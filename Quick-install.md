@@ -9,6 +9,9 @@ $ cd sapos
 $ bundle install
 ```
 ```bash
+$ cp config/database.yml.example config/database.yml
+```
+```bash
 $ rake db:setup
 ```
 ```bash

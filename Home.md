@@ -17,5 +17,5 @@ Welcome to the SAPOS Wiki and Documentation.
 * [FAQ](wiki/FAQ)
 
 ## Documentation for Developers
-* [Contributing](wiki/Contributing)
+* [Contributing](https://github.com/gems-uff/sapos/blob/main/CONTRIBUTING.md)
 * [Version History](wiki/Version-History)

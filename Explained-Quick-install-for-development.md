@@ -34,9 +34,15 @@ $ bundle install --without staging production
 
 This command will analise the file `Gemfile.lock` and install the dependencies of the project. The flag `--without` just tell what environment(s) shall not have its dependencies installed.
 
-We are almost there! Now we need to make Rails generate the database stuff and, then, we are ready to go.
+We are almost there! Now we need to set up the database configuration and make Rails generate the database stuff.
 
-Notice that the database setup is already preset to use SQLite. If you ant to use any other database engine you may want to check out the [FAQ](FAQ#wiki-db-engine).
+The real `config/database.yml` is not tracked by git (it may carry credentials and differs per environment). Create yours by copying the example:
+
+```bash
+$ cp config/database.yml.example config/database.yml
+```
+
+The example is preset to use SQLite, so you need no database server to develop. If you want to use MySQL/MariaDB instead (closer to production), edit `config/database.yml` following the commented block at the end of the example.
 
 Now, to generate the database structure, execute the following command on terminal:
 
@@ -63,14 +69,14 @@ If you want to test the Notifications feature of SAPOS, you will also need to fo
 
 1) Log into SAPOS, go to `Configurações`, and then `Variáveis`. Add a variable named `redirect_email`. As the value of this variable, insert an email address that will receive the notifications (if you do not do this, notifications will be sent to their real destinations, which is probably not desirable during development).
 
-2) Create a cron file that will check whether there are pending notifications to be sent. The file should be named  `/etc/cron.daily/sapos` and have the following content:
+2) Create a cron file that runs the maintenance task, which (among other things) sends any pending notifications. The file should be named  `/etc/cron.daily/sapos` and have the following content:
 
 ```
 #!/bin/sh
-wget --spider --no-check-certificate --quiet https://www.foo.com/sapos/notifications/notify
+cd /path/to/your/sapos && bundle exec rails maintenance:run
 ```
 
-Remember to replace www.foo.com by your server domain.
+Remember to replace `/path/to/your/sapos` by the directory where you cloned the project.
 
 Then, add execute permission to the file and make sure it is owned by the root user: 
 
