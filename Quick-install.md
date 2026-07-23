@@ -6,9 +6,6 @@ $ git clone https://github.com/gems-uff/sapos.git
 $ cd sapos
 ```
 ```bash
-$ git checkout bugfixes
-```
-```bash
 $ bundle install
 ```
 ```bash
