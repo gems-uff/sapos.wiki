@@ -58,6 +58,35 @@ This is a good moment to also add to .profile the environment variable that info
 export RAILS_ENV="production"
 ```
 
+Sapos protects its public admission forms with Google reCAPTCHA, and this is the
+only environment where it runs: `config.should_use_recaptcha` is `false` in
+development and test, so there is nothing to configure there.
+
+The keys are **not** kept in the repository. Create a
+`config/initializers/recaptcha.rb` in the instance, with the pair you obtained
+from the Google reCAPTCHA admin console:
+
+```ruby
+Recaptcha.configure do |config|
+  config.site_key = "<your site key>"
+  config.secret_key = "<your secret key>"
+end
+```
+
+Two consequences of this file living outside git. It has to be created once per
+instance, and it is **not** restored by `git checkout` of a new version — which
+is what you want, since upgrading must not overwrite your keys. And because the
+secret key is a credential, keep the file readable only by the user that runs
+Rails.
+
+If you ever need an automated tool to submit the public admission forms — a
+homologation round, for instance — Google publishes a pair of testing keys that
+always validate; they are listed in the
+[reCAPTCHA FAQ](https://developers.google.com/recaptcha/docs/faq). Back up the
+file first, swap the keys in, and put the real ones back as soon as you are
+done. An instance running the testing keys has no protection at all, so never
+leave them in place on anything reachable from the internet.
+
 We need, now, to make Rails generate the database stuff.
 
 We suggest that you use **MariaDB/MySQL** for the production environment. The database configuration lives in `config/database.yml`, which is not tracked by git (it carries credentials). Create yours by copying the example:
