@@ -128,6 +128,8 @@ The `rake db:setup` will create the database of the current environment, creatin
 
 The `rake assets:clean` clean all compiled assets and the `assets:precompile` compile all the assets named in the `config.assets.precompile`.
 
+Notice that no Node.js or Yarn installation is required, even though SAPOS uses a JavaScript library (CodeMirror, which renders the code and SQL editors in the admissions forms). This is on purpose: `config/initializers/assets.rb` adds `node_modules` to the Sprockets asset load path, and that folder is committed to the repository, so `assets:precompile` finds the library straight from the clone. Only a developer upgrading that dependency needs Yarn — and the `rake javascript:check` task, which runs in CI, is what keeps the committed folder from drifting away from `package.json` and `yarn.lock`.
+
 With this the database should be successfully generated!
 
 But first, in such important environment as production is, you must ensure that your important information, such as database user and password in `database.yml` will be inaccessible. To do this, just remove the _read_ permission, by doing:

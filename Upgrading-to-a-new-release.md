@@ -49,6 +49,8 @@ Compile the assets:
 $ bundle exec rake assets:clean assets:precompile RAILS_RELATIVE_URL_ROOT=/sapos RAILS_ENV="production"
 ```
 
+No Node.js or Yarn is needed for this step: the only JavaScript dependency ships in the committed `node_modules` folder. See [Explained quick install for production](Explained-quick-install-for-production) for why.
+
 Restart SAPOS:
 ```bash
 $ touch tmp/restart.txt
