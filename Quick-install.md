@@ -6,6 +6,9 @@ $ git clone https://github.com/gems-uff/sapos.git
 $ cd sapos
 ```
 ```bash
+$ bundle config set --local without production
+```
+```bash
 $ bundle install
 ```
 ```bash

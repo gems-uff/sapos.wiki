@@ -29,10 +29,11 @@ $ git clone git@github.com:gems-uff/sapos.git
 Then, as the majority of Ruby projects, right after creating a new Rails project, we'll execute:
 
 ```bash
-$ bundle install --without staging production
+$ bundle config set --local without production
+$ bundle install
 ```
 
-This command will analise the file `Gemfile.lock` and install the dependencies of the project. The flag `--without` just tell what environment(s) shall not have its dependencies installed.
+The `bundle install` will analise the file `Gemfile.lock` and install the dependencies of the project. The `bundle config` line, which Bundler remembers in `.bundle/config`, tells it to skip the `production` group: it only holds `mysql2`, the MariaDB/MySQL driver, which compiles against the database client headers and is not needed to develop on SQLite. The old `bundle install --without ...` form is deprecated in the Bundler that SAPOS uses (`BUNDLED WITH` in `Gemfile.lock`). If you want to develop on MariaDB/MySQL, skip this line and install the client headers first.
 
 We are almost there! Now we need to set up the database configuration and make Rails generate the database stuff.
 
