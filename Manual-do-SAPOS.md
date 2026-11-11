@@ -65,7 +65,7 @@ _Cálculo de Pontos de Orientação:_ No link "Visualizar" dessa tela, é possí
 
 ![<tela de pontos de orientação>](https://github.com/gems-uff/sapos/blob/master/wiki/pontos-orientacao.png)  
 
-A partir da versão 3.0.0, é possível trocar esses valores na tela de Configurações/Configurações (veja os nomes das variáveis nesse manual, na parte específica que fala sobre a tela de configurações). Portanto, se no seu programa de pós se deseja contar sempre 1, independente de haver ou não co-orientador, basta trocar o valor da variável correspondente na tela de configurações. Essa tela é acessível apenas a usuários com perfil de ADMINISTRADOR.  
+A partir da versão 3.0.0, é possível trocar esses valores na tela de Configurações/Variáveis (veja os nomes das variáveis nesse manual, na parte específica que fala sobre a tela de variáveis). Portanto, se no seu programa de pós se deseja contar sempre 1, independente de haver ou não co-orientador, basta trocar o valor da variável correspondente na tela de configurações. Essa tela é acessível apenas a usuários com perfil de ADMINISTRADOR.  
 
 **ORIENTAÇÕES**
 
@@ -77,7 +77,7 @@ _Emissão de Relatório:_ qualquer busca que seja feita na tela de orientações
 
 **CREDENCIAMENTOS**
 
-Para separar os professores que são credenciados dos que não são, deve-se cadastrar a informação de credenciamento. Para adicionar um credenciamento informa-se o nome do professor, o nível em que ele está credenciado. Como exemplo, um professor pode estar credenciado para orientar apenas mestrado, e outro pode estar credenciado para orientar mestrado e doutorado. Nesse último caso, adiciona-se a informação de credenciamento duas vezes: uma para mestrado, e outra para doutorado. Quando um professor é descredenciado, basta excluir a informação de credenciamento dele. As orientações antigas dele continuam preservadas, uma vez que ele continua existindo como professor -- apenas o credenciamento é apagado. 
+Para separar os professores que são credenciados dos que não são, deve-se cadastrar a informação de credenciamento. Para adicionar um credenciamento informa-se o nome do professor, o nível em que ele está credenciado e a data de credenciamento. Como exemplo, um professor pode estar credenciado para orientar apenas mestrado, e outro pode estar credenciado para orientar mestrado e doutorado. Nesse último caso, adiciona-se a informação de credenciamento duas vezes: uma para mestrado, e outra para doutorado. Os credenciamentos também podem ser editados no formulário do professor. Quando um professor é descredenciado, preenche-se a data de término do credenciamento, e o histórico fica preservado; se ele for credenciado de novo, adiciona-se um novo credenciamento, com a nova data. Dois credenciamentos do mesmo professor no mesmo nível não podem ter períodos que se sobreponham. As orientações antigas dele continuam preservadas, uma vez que ele continua existindo como professor. 
 
 ## BOLSAS ##
 
