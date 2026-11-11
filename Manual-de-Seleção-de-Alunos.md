@@ -162,7 +162,7 @@ Uma lista de opções em que o candidato escolhe uma só. A configuração tem "
 
 ## Seleção
 
-Uma lista suspensa em que o candidato escolhe uma opção. A configuração tem "Obrigatório", "Valor padrão" e a lista de opções. Com "Valor padrão" desmarcado, a lista abre na primeira opção. Marcado, a caixa ao lado decide como a lista abre:
+Uma lista suspensa em que o candidato escolhe uma opção. A configuração tem "Obrigatório", "Valor padrão" e a lista de opções. Com "Valor padrão" desmarcado, a lista do campo não obrigatório abre na primeira opção, e a do obrigatório abre em branco. Marcado, a caixa ao lado decide como a lista abre:
 
 - com uma das opções, a lista abre nela, e o campo não obrigatório oferece também uma opção em branco;
 - vazia, a lista abre em branco;
@@ -227,8 +227,8 @@ A página "Fases" do menu "Seleção" cadastra as etapas de avaliação, pela op
 - Nome.
 - Formulário individual: cada avaliador preenche o seu, separado dos demais. Os preenchimentos formam a lista `committees` usada pelos modelos de consolidação.
 - Formulário compartilhado: um único preenchimento por candidatura, que qualquer avaliador faz e que vale por todos.
-- Formulário de candidato: preenchido pelo próprio candidato, na página da inscrição, enquanto a candidatura está na fase ("Preencher formulário de ..." e "Editar formulário de ...").
 - Consolidação: o modelo de consolidação calculado quando a fase é consolidada.
+- Formulário de candidato: preenchido pelo próprio candidato, na página da inscrição, enquanto a candidatura está na fase ("Preencher formulário de ..." e "Editar formulário de ...").
 - Comitê pode editar candidato?: o avaliador altera o formulário de inscrição e o formulário de candidato.
 - Candidato pode editar: o candidato altera o formulário de inscrição enquanto a candidatura está na fase. Sem a marca, ele vê as respostas sem poder mudá-las.
 - Candidato pode ver preenchimento de formulário individual, de formulário compartilhado e de consolidação: cada marca mostra ao candidato, na página da inscrição, o bloco correspondente.
@@ -304,7 +304,7 @@ O ícone de cópia duplica uma configuração com colunas, grupos, processos e p
 
 A coordenação ou a secretaria cadastra o edital na página "Editais" do menu "Seleção", pela opção "Criar Edital de Seleção". O edital tem os seguintes campos:
 
-- Nome, Ano e Semestre: o título do edital é o nome seguido do ano e do semestre, como em "Mestrado (2027.1)". É esse título que aparece nas páginas do candidato, nos emails e nos relatórios.
+- Nome, Ano e Semestre: o título do edital é o nome seguido do ano e do semestre, como em "Mestrado (2027.1)". É esse título que aparece na página do edital, na inscrição, nos emails e nos relatórios. A lista pública de processos seletivos mostra só o nome.
 - URL: o endereço curto do edital na página pública de inscrições, que fica em `<endereço do SAPOS>/admissions/<URL>`. Em branco, o endereço usa o número interno do edital. A URL não pode ser só um número ("não pode ser um número"), nem repetir a de outro edital que ainda não terminou e cujo período de inscrição se sobrepõe ao deste ("já está sendo usada no mesmo intervalo por outro processo aberto").
 - Data de início e Data de fim: o período de inscrição. Fora dele, o edital não aceita inscrições novas. A data de fim não pode ser anterior à de início.
 - Data limite de edição: até quando o candidato pode modificar a inscrição já enviada. Em branco, o limite é a data de fim. Com uma data posterior ao fim, o edital deixa de aceitar inscrições novas na data de fim, mas o candidato continua modificando a sua e os recomendadores continuam enviando cartas até a data limite. Nesse intervalo, a página do edital já não abre, e o candidato chega à inscrição pelo link do email ou por "Recuperar inscrição em andamento", na página que lista os processos seletivos.
@@ -328,7 +328,7 @@ A lista de editais mostra Ano, Semestre, Nome, URL, as três datas, Inscritos (a
 
 # Uso por candidatos
 
-A página pública de inscrições fica em `<endereço do SAPOS>/admissions`, sem login. Ela tem o título "Processos seletivos", diz quantos processos estão abertos e mostra, para cada edital aberto e visível, o nome, o link "Iniciar processo seletivo" e o prazo (a data de fim). Abaixo, a área "Recuperar inscrição em andamento" pede o Email e o Código de Identificação e abre a inscrição pelo botão "Buscar". O link "Esqueci meu código de identificação" troca o pedido do código pelo envio dele ao email, e "Usar código de identificação" volta ao pedido. Quando a instalação usa reCAPTCHA, as telas públicas pedem a confirmação dele.
+A página pública de inscrições fica em `<endereço do SAPOS>/admissions`, sem login. Ela tem o título "Processos seletivos", diz quantos processos estão abertos e mostra, para cada edital aberto e visível, o nome, o link "Iniciar processo seletivo" e o prazo (a data de fim). Abaixo, a área "Recuperar inscrição em andamento", que abre pelo link "Mostrar", pede o Email e o Código de Identificação e abre a inscrição pelo botão "Buscar". O link "Esqueci meu código de identificação" troca o pedido do código pelo envio dele ao email, e "Usar código de identificação" volta ao pedido. Quando a instalação usa reCAPTCHA, as telas públicas pedem a confirmação dele.
 
 ![<página pública Processos seletivos, com um edital aberto e a área Recuperar inscrição em andamento>](https://github.com/gems-uff/sapos/blob/master/wiki/selecao-processos-publicos.png)
 
@@ -420,7 +420,7 @@ A consolidação fecha uma fase: decide, para cada candidatura, se ela segue par
 
 A consolidação alcança as candidaturas da fase escolhida que ainda não foram consolidadas, isto é, sem situação ou na situação Erro. As que têm pendência seguem a escolha da linha correspondente. Reprovar e cancelar mudam só a situação, sem passar pela consolidação, e "Manter na fase" as deixa como estão. As demais são consolidadas como descrito em [Fases](#fases). Na consolidação de "Candidatura", toda inscrição enviada é aprovada. As candidaturas aprovadas passam à fase seguinte do edital, sem situação, e ganham as pendências dela. A aprovada que não encontra comitê que a avalie passa mesmo assim e entra no bloco "Comitê incompleto". Se a condição de algum comitê citar campo inexistente, a candidatura fica na situação Erro, na fase anterior. Na última fase do edital, a candidatura aprovada fica Aprovado nessa fase.
 
-O resultado tem o título "Consolidação da fase: ..." e se divide em blocos: "Erros na consolidação", com o aviso "Verifique o formulário de homologação da fase" e o motivo de cada erro, "Comitê incompleto", com o aviso "Nenhum comitê satisfaz condições para avaliar os seguintes candidatos", "Continuaram na mesma fase", "Reprovados", "Cancelados" e "Aprovados", cada um com o número de candidaturas. Sem "Mostrar alterações", a página fecha e uma mensagem reúne esses números. Com a marca, cada bloco traz a tabela das candidaturas, com Código de Identificação, Nome Completo e Email.
+O resultado tem o título "Consolidação da fase: ..." e se divide em blocos: "Erros na consolidação", com o aviso "Verifique o formulário de homologação da fase" e o motivo de cada erro, "Comitê incompleto", com o aviso "Nenhum comitê satisfaz condições para avaliar os seguintes candidatos", "Continuaram na mesma fase", "Reprovados", "Cancelados" e "Aprovados", cada um com o número de candidaturas. Sem "Mostrar alterações", a página fecha e uma mensagem reúne esses números. Com a marca, cada bloco traz, recolhida atrás do link "Mostrar", a tabela das candidaturas, com Código de Identificação, Nome Completo e Email.
 
 ![<resultado da consolidação da fase Candidatura com Mostrar alterações marcado, com a tabela das candidaturas aprovadas>](https://github.com/gems-uff/sapos/blob/master/wiki/selecao-resultado-consolidacao.png)
 
