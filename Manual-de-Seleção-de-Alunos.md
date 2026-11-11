@@ -418,3 +418,25 @@ O formulário de mapeamento tem duas áreas. A primeira, "Criar novo aluno", "As
 
 O preenchimento é uma sugestão, e o que se grava ao clicar em "Salvar" é o que estiver no formulário. As mudanças que ele faz num aluno existente ficam registradas nas Observações do aluno, sob "Candidatura" e o nome e o identificador do candidato, com o valor anterior de cada atributo ("Nome da mãe alterado. Valor anterior: ...") e as cidades, estados, países e cursos não encontrados. O aluno e a matrícula são gravados com as mesmas conferências e os mesmos efeitos do cadastro pelas telas de alunos e matrículas, como a criação do usuário do aluno quando o tipo de matrícula tem "Com usuário" (veja MATRÍCULAS no [Manual do SAPOS](https://github.com/gems-uff/sapos/wiki/Manual-do-SAPOS)). Depois do mapeamento, a Situação da candidatura passa a terminar em " - Com aluno" ou " - Com matrícula".
 
+# Relatórios de inscrições
+
+A lista de editais oferece três relatórios para cada edital, para administrador, coordenação e secretaria:
+
+- "Resumo das Inscrições", em PDF: o título "Inscrições para" e o título do edital, as datas de início e de encerramento, o total de inscritos e uma tabela com uma linha por candidatura e as colunas dos grupos marcados "No resumo".
+- "Relatório Completo de Inscrições", em PDF: o mesmo cabeçalho e uma página por candidatura, com todas as seções.
+- "Relatório Completo em .xls", em planilha: uma linha por candidatura e uma coluna por campo. Na configuração padrão, os títulos das seções ficam numa linha acima dos cabeçalhos.
+
+Entram nos relatórios as candidaturas que enviaram o formulário de inscrição. Elas vêm ordenadas pelo primeiro ranking do edital e, em seguida, pelo nome. As que não têm os campos de ordenação vão para o fim. Arquivos enviados aparecem como links. A mesma tabela aparece no Visualizar do edital.
+
+Sem configuração, os relatórios têm, nesta ordem, as seções Principal (Código de Identificação, Nome Completo e Email), Carta Principal (Recomendações solicitadas e Recomendações preenchidas, quando o edital pede cartas), uma por ranking, uma por formulário de cada fase, da última para a primeira, Candidato (os campos do formulário de inscrição) e uma por indicação de carta (Nome do Indicado, Email do Indicado, Telefone do Indicado e os campos do modelo de carta). Ficam de fora os campos sincronizados, os grupos e os campos HTML, e a seção sem nenhum valor some.
+
+O link "Configurar relatórios", no topo da lista de editais, muda essa composição. O formulário tem:
+
+- Consolidação: um modelo de consolidação calculado só para o relatório, que vira a seção "Consolidação do Relatório".
+- Identificador de grupo: como o título de cada seção aparece na planilha e na tabela, "Título mesclado", "Coluna" (uma coluna com o título antes das colunas da seção) ou "Nenhum".
+- Condição de seleção: só as candidaturas que a satisfazem entram nos relatórios.
+- Grupos de campos: as seções, cada uma com Ordem, Tipo (Principal, Carta Principal, Principal (sem identificar candidato), Candidato, Carta, Fase, Fase sem comitês, Fase (última para a primeira), Fase sem comitês (última para a primeira), Ranking ou Consolidação do Relatório), Formato no PDF (Lista ou Tabela), No resumo e Colunas. Em Colunas, a operação "Incluir" mostra só as colunas listadas, na ordem dada, e "Excluir" mostra todas menos as listadas.
+- Ordenar por: as colunas de ordenação, cada uma com Nome e Ordem ASC ou DESC. Vazio, vale a ordem do primeiro ranking do edital.
+
+O botão "Usar configuração" guarda a configuração para o usuário até o fim da sessão de login, e ela passa a valer para os relatórios e para o Visualizar de todos os editais. Enquanto ela vale, a lista de editais mostra o aviso "Usando relatório customizado. A customização escolhida pode não ser compatível com todos os editais. Clique aqui para desativar", e clicar no aviso, ou em "Resetar" no formulário, volta à composição padrão.
+
