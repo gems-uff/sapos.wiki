@@ -1,6 +1,6 @@
 O SAPOS está virando príncipe, e para que a transformação seja completa, precisa "mudar de cara". É por isso que estamos lançando o **Concurso Cultural** para a escolha do logotipo do SAPOS. Atualmente, o SAPOS não tem logotipo, e é identificado apenas pelo nome, conforme abaixo. 
 
-![<logo do SAPOS>](https://github.com/gems-uff/sapos/blob/master/wiki/sapos.png)
+![<logo do SAPOS>](https://github.com/gems-uff/sapos/blob/main/wiki/sapos.png)
 
 O objetivo do concurso é escolher um logotipo para o SAPOS. O logotipo deve ter 600 dpi de resolução, e não pode usar material pronto, imagens da web, nem nada que seja de propriedade de terceiros. Tem que ser uma criação original.  
 
@@ -41,5 +41,5 @@ O autor do logotipo vencedor concorda desde já a disponibilizar sua criação p
 
 Saiu o resultado do concurso cultural para a escolha do logotipo do SAPOS! Parabéns Pedro Henrique Pegado Ribeiro pela elaboração do logo, e Tiago Amaro, o desenvolvedor indicado pelo Pedro. 
 
-![<logo novo do SAPOS>](https://github.com/gems-uff/sapos/blob/master/wiki/sapos-novo.png)
+![<logo novo do SAPOS>](https://github.com/gems-uff/sapos/blob/main/wiki/sapos-novo.png)
 

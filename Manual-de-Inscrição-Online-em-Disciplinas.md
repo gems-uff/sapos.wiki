@@ -40,15 +40,15 @@ Por padrão, matrículas de aluno no SAPOS não dão acesso ao sistema. Porém, 
 
 O SAPOS pode ser configurado para criar automaticamente usuários para determinados tipos de matrícula. Para isto, acesse a tela "Tipos de Matrícula" e edite um tipo existente ou crie um tipo novo, marcando o campo "Com usuário", como na figura a seguir:
 
-![<tela de edição de tipo de matrícula configurando a matrícula regular para ter usuários>](https://github.com/gems-uff/sapos/blob/master/wiki/matricula-com-usuario.png)
+![<tela de edição de tipo de matrícula configurando a matrícula regular para ter usuários>](https://github.com/gems-uff/sapos/blob/main/wiki/matricula-com-usuario.png)
 
 Após essa configuração, ao criar uma matrícula para um aluno com algum email, o sistema também criará um usuário para o aluno e enviará um email de boas vindas com um link para definição de senha:
 
-![<email de convite para aluno>](https://github.com/gems-uff/sapos/blob/master/wiki/email-convite.png)
+![<email de convite para aluno>](https://github.com/gems-uff/sapos/blob/main/wiki/email-convite.png)
 
 Em algumas situações pode ser que uma matrícula fique sem usuário. Isso pode ocorrer pela configuração do tipo de matrícula ter sido feita após a criação da matrícula ou pelo aluno não ter email cadastrado no momento de criação da matrícula. Para criar usuários para essas matrículas de uma vez, existe uma ação no topo da tela de matrícula:
 
-![<tela de criação de usuários para matrículas>](https://github.com/gems-uff/sapos/blob/master/wiki/criar-usuarios-matriculas.png)
+![<tela de criação de usuários para matrículas>](https://github.com/gems-uff/sapos/blob/main/wiki/criar-usuarios-matriculas.png)
 
 É possível usar condições de busca avançada na tela de matrícula para limitar a criação de usuários.
 
@@ -56,7 +56,7 @@ Em algumas situações pode ser que uma matrícula fique sem usuário. Isso pode
 
 Alunos só podem realizar pedidos de inscrição e ajuste em disciplinas de um semestre em períodos configurados no sistema. Para a configuração desses períodos, acesse a tela "Disciplinas > Quadros de Horários" e adicione um novo quadro de horários com as datas desejadas:
 
-![<tela de criação de quadro de horários>](https://github.com/gems-uff/sapos/blob/master/wiki/criar-quadro-horarios.png)
+![<tela de criação de quadro de horários>](https://github.com/gems-uff/sapos/blob/main/wiki/criar-quadro-horarios.png)
 
 A escolha dessas datas pode ser feita da maneira que melhor atender ao programa:
 - O uso padrão é ter um intervalo de inscrição em que alunos podem realizar pedidos de inscriçao e remoção de disciplinas livremente, seguido de uma pausa nas inscrições para a realização das efetivações pela secretaria, seguido de um período de ajustes onde alunos podem fazer novos pedidos.
@@ -86,41 +86,41 @@ Após o cadastro das turmas, recomenda-se gerar um quadro de horários para o an
 
 Durante o período de inscrição de disciplinas, alunos podem logar com seus usuários para realizar a inscrição. Aparece uma opção na página de alunos:
 
-![<tela de visualização de matrículo por aluno>](https://github.com/gems-uff/sapos/blob/master/wiki/inscricao-aberta.png)
+![<tela de visualização de matrículo por aluno>](https://github.com/gems-uff/sapos/blob/main/wiki/inscricao-aberta.png)
 
 Ao entrar nessa opção, são exibidas todas as turmas cadastradas no período, considerando as regras de aparecer no quadro de horários. Os alunos podem escolher as disciplinas e enviar uma mensagem:
 
-![<tela de inscrição em disciplinas>](https://github.com/gems-uff/sapos/blob/master/wiki/inscricao-selecao.png)
+![<tela de inscrição em disciplinas>](https://github.com/gems-uff/sapos/blob/main/wiki/inscricao-selecao.png)
 
 Note que o campo de professor em Dissertação e Tese é um campo de seleção. Isso ocorre pois a disciplina foi cadastrada como sendo sob demanda e nenhuma turma foi cadastrada para ela.
 
 Ao enviar, o sistema valida as seleções verificando se tem conflito de horário ou se a disciplina foi cursada anteriormente e exibe os erros:
 
-![<tela de inscrição em disciplinas com erros>](https://github.com/gems-uff/sapos/blob/master/wiki/inscricao-validacao.png)
+![<tela de inscrição em disciplinas com erros>](https://github.com/gems-uff/sapos/blob/main/wiki/inscricao-validacao.png)
 
 Ao corrigir os erros e enviar novamente, o pedido é salvo e tanto o orientador quanto o aluno recebem notificações por email.  Em seguida, é necessário esperar validações de orientadores e/ou efetivações da secretaria.
 
 Após validações e efetivações, se ainda estiver no período de inscrições ou ajustes, alunos podem abrir a página de inscrição e fazer edições, adicionando novos pedidos de disciplinas, removendo pedidos existentes, ou solicitando a remoção de pedidos efetivados:
 
-![<tela de inscrição após validações e efetivações>](https://github.com/gems-uff/sapos/blob/master/wiki/inscricao-edicao.png)
+![<tela de inscrição após validações e efetivações>](https://github.com/gems-uff/sapos/blob/main/wiki/inscricao-edicao.png)
 
 Para remover alguma solicitação de adição de disciplina ou solicitar a remoção de pedidos efetivados, basta desmarcar as disciplinas na tela de inscrição. Solicitações não efetivadas são prontamente removidas do pedido. Solicitações que já haviam sido efetivadas passam novamente pelo processo de validação por orientadores/efetivação por secretaria para decidirem se a remoção pode ser realizada. A visualização do pedido de inscrição exibe quais remoções foram solicitadas:
 
-![<tela de inscrição após solicitação de remoção>](https://github.com/gems-uff/sapos/blob/master/wiki/inscricao-remocao.png)
+![<tela de inscrição após solicitação de remoção>](https://github.com/gems-uff/sapos/blob/main/wiki/inscricao-remocao.png)
 
 
 ## Uso por Orientadores
 
 Quando um aluno realiza um pedido de inscrição, seus orientadores recebem um e-mail notificando o pedido e a página inicial do SAPOS no usuário do orientador exibe a pendência de validação:
 
-![<tela de pendências de orientadores>](https://github.com/gems-uff/sapos/blob/master/wiki/inscricao-pendencia-orientador.png)
+![<tela de pendências de orientadores>](https://github.com/gems-uff/sapos/blob/main/wiki/inscricao-pendencia-orientador.png)
 
 Os pedidos de inscrição de disciplina podem estar em 4 estados: Inválido, Solicitado, Válido, ou Efetivado. Orientadores podem alterar o estado para indicar se o pedido está Válido ou Inválido, mas não podem Efetivar inscrições. Enquanto algum pedido de disciplina estiver com estado Solicitado, 
 o pedido do orientando continuará aparecendo como pendência para o orientador.
 
 Ao clicar na ação do pedido de inscrição, aparece o seguinte formulário com opções de escolher o estado de cada disciplina e uma caixa de texto para a comunicação com o aluno:
 
-![<formulário de validação de pedido de inscrição>](https://github.com/gems-uff/sapos/blob/master/wiki/inscricao-validacao-orientador.png)
+![<formulário de validação de pedido de inscrição>](https://github.com/gems-uff/sapos/blob/main/wiki/inscricao-validacao-orientador.png)
 
 *Atenção:* como alunos podem solicitar a remoção de inscrições efetivadas, a coluna "Ação" indica se o pedido é de adição de disciplina ou de remoção. Orientadores podem validar ambos os pedidos.
 
@@ -128,15 +128,15 @@ Ao clicar na ação do pedido de inscrição, aparece o seguinte formulário com
 
 Para que pedidos de inscrição em disciplinas de fato se tornem inscrições em disciplinas, a secretaria precisa efetivar esses pedidos. A [página de pendências](https://github.com/gems-uff/sapos/wiki/Manual-do-SAPOS#principal) da Secretaria exibe todos os pedidos que estão sem decisão (situaçao Solicitada) ou válidos.
 
-![<tela de pendências da secretaria>](https://github.com/gems-uff/sapos/blob/master/wiki/inscricao-pendencia-secretaria.png)
+![<tela de pendências da secretaria>](https://github.com/gems-uff/sapos/blob/main/wiki/inscricao-pendencia-secretaria.png)
 
 *Atenção:* como alunos podem solicitar a remoção de inscrições efetivadas, a coluna "Ação" indica se o pedido é de adição de disciplina ou de remoção. Ambas as ações dependem da atuação da secretaria efetivando para que sejam concretizadas.
 
 Efetivações podem ser feitas individualmente por disciplina, através dos ícones que aparecem na lateral de cada disciplina. Ou em conjunto por meio da ação "Efetivar lista".
 
-![<Efetivar lista de disciplinas>](https://github.com/gems-uff/sapos/blob/master/wiki/inscricao-efetivar-lista.png)
+![<Efetivar lista de disciplinas>](https://github.com/gems-uff/sapos/blob/main/wiki/inscricao-efetivar-lista.png)
 
 Essa lista pode ser filtrada por meio das condições de busca. Para isso, abra o formulário de busca, adicione as condições desejadas, realize a busca, e abra a ação de "Efetivar lista" em seguida. Se ela estiver aberta antes da execução da busca, é recomendável que feche e abra novamente após a realização da busca. Por fim, clique em "Efetivar" para que as inscrições em disciplinas sejam criadas.
 
-![<Efetivar lista de disciplinas com busca>](https://github.com/gems-uff/sapos/blob/master/wiki/inscricao-efetivar-lista-busca.png)
+![<Efetivar lista de disciplinas com busca>](https://github.com/gems-uff/sapos/blob/main/wiki/inscricao-efetivar-lista-busca.png)
 
