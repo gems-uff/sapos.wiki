@@ -1,4 +1,4 @@
-Precondition: Git and Ruby 3.2.5
+Precondition: Git and Ruby in the version named by the repository's [`.ruby-version`](https://github.com/gems-uff/sapos/blob/main/.ruby-version) (the `Gemfile` refuses any other series)
 ```bash
 $ git clone https://github.com/gems-uff/sapos.git
 ```

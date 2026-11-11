@@ -14,11 +14,12 @@ With no further delay, let us proceed!
 ## <a name="requirements"/> Requirements 
 To make this tutorial quick, we'll assume that you already have the following installed in your computer:
 
-* Ruby 3.2.x - Make sure you're using Ruby's correct version. Check the expected Ruby version for each SAPOS version:
+* Ruby - Make sure you're using Ruby's correct version: the one named by the `.ruby-version` file of the SAPOS version you are installing (`git show <version>:.ruby-version`); versions older than 6.0.0, which lack that file, declare it in the `ruby` line of the `Gemfile`. The series for each SAPOS version:
 
 |SAPOS|RUBY|
 |---|---|
-|>= 5.1.x|3.2.x|
+|>= 7.15.23|3.4.x|
+|>= 5.1.x, <= 7.15.22|3.2.x|
 |>= 4.5.x, <= 5.0.x|2.7.x|
 |= 4.4.x|2.4.x|
 |= 4.3.x|2.2.0|

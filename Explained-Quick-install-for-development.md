@@ -12,9 +12,9 @@ With no further delay, let us proceed!
 * [Configuration](#wiki-configuration)
 
 ## <a name="requirements"/> Requirements
-To make this tutorial quick, we'll assume that you already have **Ruby _3.2.x_** installed on your machine. We also assume you have wget. 
+To make this tutorial quick, we'll assume that you already have **Ruby** installed on your machine, in the version named by the [`.ruby-version`](https://github.com/gems-uff/sapos/blob/main/.ruby-version) file of the repository. We also assume you have wget. 
 
-> Make sure you're using Ruby's correct version.
+> Make sure you're using Ruby's correct version. Version managers such as RVM and rbenv read `.ruby-version` on their own, and the `ruby` line of the `Gemfile` refuses any other series.
 
 
 With that said, we can proceed smoothly. :)
