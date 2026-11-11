@@ -179,6 +179,8 @@ Outra fonte de erro acontece ao tentar alocar uma bolsa que ultrapassa a data de
 
 É possível também fazer o cadastro de alocação de bolsa diretamente na tela de matrícula. Ali, as mesmas verificações são realizadas. 
 
+_Suspensões:_ ao editar uma alocação de bolsa já cadastrada, o campo Suspensões permite registrar os períodos em que a bolsa ficou suspensa. Cada suspensão tem data de início, data de fim (mês e ano) e a marcação "Suspensão ativa?". As duas datas têm de ficar entre a Data de Início e a Data Limite de Concessão da alocação, e duas suspensões ativas da mesma alocação não podem se sobrepor. O boletim lista as suspensões abaixo da alocação a que pertencem, como "Suspensão ativa" ou "Suspensão inativa". As suspensões não aparecem na criação da alocação nem no cadastro feito pela tela de matrícula. Na busca avançada, o campo Suspenso encontra as alocações com suspensão num intervalo de meses ("A partir de" e "até"). A opção "Suspensão ativa?" restringe o resultado: "Alguma" fica com as alocações que têm suspensão ativa no intervalo, e "Nenhuma" com as que têm suspensão no intervalo e nenhuma suspensão ativa.
+
 _Busca Avançada:_ pode-se buscar por número de bolsa, data de início, data limite de concessão, data de encerramento, matrícula, orientador, agência de fomento, tipo de bolsa, nível e por bolsas ativas ou inativas (bolsas inativas são bolsas que cuja alocação já se encerrou -- ou seja, que possuem data de fim preenchida). 
 
 _Emissão de Relatório:_ qualquer busca que seja feita na tela de alocação de bolsas pode ser materializada em um relatório em PDF que contém o número da bolsa, data de início, data limite de concessão, data de encerramento e número da matrícula. Basta usar o botão "Gerar Relatório" após efetuar uma busca.
