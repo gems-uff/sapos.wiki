@@ -125,7 +125,7 @@ $ bundle exec rake assets:clean assets:precompile RAILS_RELATIVE_URL_ROOT=/sapos
 
 The `bundle install` will analyse the file `Gemfile.lock` and install the dependencies of the project. Notice that we used the `bundle config` command to set the environment to production and to disable the installation of development and test dependencies.
 
-The `rake db:setup` will create the database of the current environment, creating all the required tables, and then run the `db/seed.rb` file to insert default data on the database.
+The `rake db:setup` will create the database of the current environment, creating all the required tables, and then run the `db/seeds.rb` file (which loads everything under `db/seeds/`) to insert default data on the database.
 
 The `rake assets:clean` clean all compiled assets and the `assets:precompile` compile all the assets named in the `config.assets.precompile`.
 

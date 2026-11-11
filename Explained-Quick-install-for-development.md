@@ -51,7 +51,7 @@ Now, to generate the database structure, execute the following command on termin
 $ rake db:setup
 ```
 
-The `rake db:setup` will create the database of the current environment, creating all the required tables, and then run the `db/seed.rb` file to insert default data on the database.
+The `rake db:setup` will create the database of the current environment, creating all the required tables, and then run the `db/seeds.rb` file (which loads everything under `db/seeds/`) to insert default data on the database.
 
 With this, the database should be successfully generated, and you should be ready to go!
 
