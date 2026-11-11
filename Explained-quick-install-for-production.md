@@ -155,7 +155,6 @@ Alias /sapos /var/www/sapos
     Options -MultiViews
     PassengerAppRoot /usr/local/sapos
     PassengerRuby <path of the Ruby that runs SAPOS>
-    PassengerPreloadBundler on
     RackBaseURI /sapos
 </Directory>
 ```
@@ -164,11 +163,12 @@ and enable it with `a2enconf sapos` (with `a2enmod passenger` first, if the Pass
 
 * `Alias` maps the sub-URI to the link, which is needed when `/var/www` is not itself the `DocumentRoot` of the virtual host that serves SAPOS.
 * `PassengerAppRoot` names the clone, instead of leaving Passenger to find it through the link.
-* `PassengerRuby` is the Ruby of `.ruby-version`, with the gems installed above. With RVM, it is the wrapper `/home/<user>/.rvm/wrappers/ruby-<version>/ruby`, in the home of the user that installed that Ruby; `passenger-config about ruby-command`, run from the clone, prints the line to use.
-* `PassengerPreloadBundler on` loads Bundler before the application, so the gem versions of `Gemfile.lock` win over the default gems of the same name that Ruby ships.
+* `PassengerRuby` is the Ruby of `.ruby-version`, with the gems installed above. With RVM, it is the wrapper `/home/<user>/.rvm/wrappers/ruby-<version>/ruby`, in the home of the user that installed that Ruby. `passenger-config about ruby-command` prints the `PassengerRuby` line for the Ruby it runs on, the first `ruby` in the `PATH`: run it in a shell where the Ruby of `.ruby-version` is the active one (with RVM, after `rvm use <version>`); in a shell without it, it prints the system Ruby. With RVM it may print the same wrapper under another path, `/home/<user>/.rvm/gems/ruby-<version>/wrappers/ruby`; either one works.
 * `RackBaseURI` is the sub-URI. Passenger hands it to the application as `RAILS_RELATIVE_URL_ROOT`, which puts the prefix in every route and link the application builds. It must be the same prefix given to `assets:precompile` above, which runs outside Passenger and does not get the variable; the compiled stylesheets carry it.
 
-Passenger runs the application as the owner of `config.ru`, so the clone must belong to the operating system user that runs Rails (`chown -R <rails user>: /usr/local/sapos`); a clone owned by root runs as an unprivileged default user instead. Passenger starts the application through that user's login shell, which reads the `.profile` where you set `RAILS_ENV` and `SECRET_KEY_BASE`: that is how they reach the application, with no `SetEnv` in the Apache configuration.
+If the application fails to start with Bundler's `You have already activated <gem> <version>, but your Gemfile requires <gem> <other version>`, add `PassengerPreloadBundler on` to the block. Passenger's own loader runs before the application's Bundler and may load a gem that Ruby ships as a default gem; when `Gemfile.lock` locks another version of it, Bundler refuses to start. The directive makes Passenger put `-r bundler/setup` in the application's `RUBYOPT`, so Bundler activates the versions of `Gemfile.lock` before anything else. Without that error, the block does not need it.
+
+Unless `PassengerUser` names a user, Passenger runs the application as the owner of its startup file, `config.ru`, so the clone must belong to the operating system user that runs Rails (`chown -R <rails user>: /usr/local/sapos`). When that owner is root, Passenger runs the application as `PassengerDefaultUser` instead, `nobody` unless configured. Passenger sets `RAILS_ENV` itself, from `PassengerAppEnv` (`production` unless configured), and starts the application through that user's login shell (`PassengerLoadShellEnvvars`, on by default), which reads the `.profile` where you set `SECRET_KEY_BASE`: that is how it reaches the application, with no `SetEnv` in the Apache configuration.
 
 Now that you changed the configurations of your server you shall restart it to make all modifications work. Just run:
 
