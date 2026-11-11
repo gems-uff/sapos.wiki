@@ -393,3 +393,13 @@ A ação "Desfazer última consolidação", entre as ações avançadas da lista
 
 Nos dois casos, o SAPOS apaga as pendências ainda abertas da fase em que a candidatura estava e o resultado de consolidação da fase em que ela fica, e refaz as pendências dessa fase. As pendências já realizadas e as avaliações enviadas continuam gravadas. A mensagem final diz "Fase alterada para ..." com o nome da fase. Os emails enviados pela consolidação não voltam atrás, e os rankings não são recalculados.
 
+# Rankings do edital
+
+O subformulário Rankings do edital diz quais configurações de ranking (veja [Configurações de Ranking e Seletor de Ranking](#configurações-de-ranking-e-seletor-de-ranking)) o edital usa. Cada linha tem Ordem, Configuração de Ranking e "Calcular durante consolidação de fase", que tem de ser uma das fases do edital ("Fase deve fazer parte de edital"). A Ordem é a sequência em que os rankings da mesma fase são calculados, e um ranking pode usar a posição e o seletor de um ranking anterior.
+
+O ranking com fase marcada é calculado na consolidação dessa fase, depois que as candidaturas recebem a nova situação e antes que as aprovadas passem à fase seguinte. A precondição enxerga, então, a situação recém-gravada. Antes de consolidar qualquer candidatura, o SAPOS confere os grupos de vagas dos rankings da fase, e um grupo inexistente impede a consolidação inteira. A consolidação de "Candidatura" não calcula ranking.
+
+O ícone "Rankings" da lista de editais abre uma página com a lista "Ranking", das configurações do edital, e o botão "Calcular ranking". O cálculo grava os resultados e mostra uma tabela com Código de Identificação, Nome Completo, Email, Posição e Seletor das candidaturas posicionadas, na ordem das colunas de ordenação, que nem sempre é a da posição. Um erro aparece na lista de editais como "Erro ao calcular ranking: ..." seguido do motivo, como `Campo "Nota" usado em Coluna de Ranking não existe`. Se o cálculo falha, os resultados anteriores ficam como estavam.
+
+Cada cálculo substitui o anterior: a candidatura que não é mais posicionada perde a posição e o seletor que tinha. Editais que usam a mesma configuração têm resultados independentes.
+
