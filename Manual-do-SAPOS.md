@@ -4,7 +4,7 @@ O SAPOS é o Sistema de Apoio à Pós-Graduação, desenvolvido pela Universidad
 
 As funcionalidades do SAPOS estão agrupadas por afinidade em diversas abas. Abaixo, agrupamos as funcionalidades da mesma forma em que elas aparecem na interface do SAPOS. 
 
-É importante notar que as datas no SAPOS são sempre informadas com mês e ano apenas. Assume-se o primeiro dia do mês para datas iniciais e o último dia do mês para datas finais, exceto para bolsas. Em bolsas, as datas iniciais assumem o primeiro dia do mês, e as datas limite de alocação, data de fim da bolsa, e data de fim de alocação da bolsa assumem o último dia do mês.    
+A maior parte das datas no SAPOS é informada com mês e ano apenas. Os campos que pedem o dia, como a data de defesa e a data de expedição da identidade, trazem um calendário. Nas datas de mês e ano, assume-se o primeiro dia do mês para datas iniciais e o último dia do mês para datas finais, exceto para bolsas. Em bolsas, as datas iniciais assumem o primeiro dia do mês, e as datas limite de alocação, data de fim da bolsa, e data de fim de alocação da bolsa assumem o último dia do mês.    
 
 Para cada tipo de informação mantida pelo SAPOS existe uma opção de busca simples. Em algumas telas mais importantes, existe a opção de busca avançada que é capaz de cruzar diversas informações. Sempre que essa opção existir para alguma tela, ela estará explicitada abaixo. 
 
@@ -61,7 +61,7 @@ Em algumas situações pode ser que uma matrícula fique sem usuário. Isso pode
 
 As condições de busca indicadas a seguir podem ser usadas para limitar a criação de usuários.
 
-_Busca Avançada:_ a busca avançada de matrícula é apresentada abaixo. Cabe ressaltar a possibilidade de buscar por etapas atrasadas em uma determinada data. Por exemplo, eu poderia querer saber quais alunos precisam pedir banca até Julho de 2013. Para isso, basta eu consultar por etapa atrasada "pedido de banca" em Agosto de 2013 (note que os nomes das etapas são configuráveis).
+_Busca Avançada:_ a busca avançada de matrícula é apresentada abaixo. Ela permite buscar por etapas atrasadas em uma determinada data. Por exemplo, eu poderia querer saber quais alunos precisam pedir banca até Julho de 2013. Para isso, basta eu consultar por etapa atrasada "pedido de banca" em Agosto de 2013 (note que os nomes das etapas são configuráveis).
 
 ![<tela de busca avançada de matrícula>](https://github.com/gems-uff/sapos/blob/master/wiki/busca-matricula.png)
 
@@ -116,7 +116,7 @@ _Emissão de Relatório:_ qualquer busca que seja feita na tela de orientações
 
 **CREDENCIAMENTOS**
 
-Para separar os professores que são credenciados dos que não são, deve-se cadastrar a informação de credenciamento. Para adicionar um credenciamento informa-se o nome do professor, o nível em que ele está credenciado e a data de credenciamento. Como exemplo, um professor pode estar credenciado para orientar apenas mestrado, e outro pode estar credenciado para orientar mestrado e doutorado. Nesse último caso, adiciona-se a informação de credenciamento duas vezes: uma para mestrado, e outra para doutorado. Os credenciamentos também podem ser editados no formulário do professor. Quando um professor é descredenciado, preenche-se a data de término do credenciamento, e o histórico fica preservado; se ele for credenciado de novo, adiciona-se um novo credenciamento, com a nova data. Dois credenciamentos do mesmo professor no mesmo nível não podem ter períodos que se sobreponham. As orientações antigas dele continuam preservadas, uma vez que ele continua existindo como professor. 
+Para separar os professores que são credenciados dos que não são, deve-se cadastrar a informação de credenciamento. Para adicionar um credenciamento informa-se o nome do professor, o nível em que ele está credenciado e a data de credenciamento. Como exemplo, um professor pode estar credenciado para orientar apenas mestrado, e outro pode estar credenciado para orientar mestrado e doutorado. Nesse último caso, adiciona-se a informação de credenciamento duas vezes: uma para mestrado, e outra para doutorado. Os credenciamentos também podem ser editados no formulário do professor. Quando um professor é descredenciado, preenche-se a data de término do credenciamento, e o histórico fica preservado. Se ele for credenciado de novo, adiciona-se um novo credenciamento, com a nova data. Dois credenciamentos do mesmo professor no mesmo nível não podem ter períodos que se sobreponham. As orientações antigas dele continuam preservadas, uma vez que ele continua existindo como professor. 
 
 **BANCAS**
 
@@ -309,7 +309,7 @@ O papel determina as permissões que aquele usuário terá no sistema. Por defau
 
 **USUÁRIOS**
 
-Cada usuário tem um email, um nome e um ou mais papéis. Usuários com papel de administrador têm permissão para usar todas as funções do sistema. A coordenação também pode usar quase todas, exceto as telas de Variáveis e de Configurações de Documentos. A secretaria pode cadastrar e alterar os dados acadêmicos, mas não tem acesso às telas de Usuários, Papéis, Variáveis, Templates de Email e Configurações de Documentos (da aba de configurações, vê apenas o Log), e não cria nem altera consultas, notificações e declarações; pode, porém, criar os usuários de alunos pela tela de matrículas. Usuários com papel de professor podem visualizar os dados acadêmicos, mas em geral não podem editá-los; as exceções são os próprios registros de coordenações de projetos e da avaliação quadrienal, a validação dos pedidos de inscrição em disciplinas dos orientandos e, se a variável professor_login_can_post_grades permitir, o lançamento de notas das próprias turmas. Eles podem usar as buscas avançadas e emitir relatórios e pautas; o boletim, quando o tipo de matrícula permite ("Professor pode gerar boletim"), e o histórico, de matrícula com defesa aprovada. Professor também não tem permissão de ver a aba de configuração. Usuários com papel de aluno acessam a própria matrícula: a inscrição online em disciplinas (veja o [Manual de Inscrição Online em Disciplinas](https://github.com/gems-uff/sapos/wiki/Manual-de-Inscrição-Online-em-Disciplinas)), o boletim, o histórico depois da defesa aprovada e as declarações que o aluno pode gerar. 
+Cada usuário tem um email, um nome e um ou mais papéis. Usuários com papel de administrador têm permissão para usar todas as funções do sistema. A coordenação também pode usar quase todas, exceto as telas de Variáveis e de Configurações de Documentos. A secretaria pode cadastrar e alterar os dados acadêmicos, mas não tem acesso às telas de Usuários, Papéis, Variáveis, Templates de Email e Configurações de Documentos (da aba de configurações, vê apenas o Log), e não cria nem altera consultas, notificações e declarações. Ela pode, porém, criar os usuários de alunos pela tela de matrículas. Usuários com papel de professor podem visualizar os dados acadêmicos, mas em geral não podem editá-los. As exceções são os próprios registros de coordenações de projetos e da avaliação quadrienal, a validação dos pedidos de inscrição em disciplinas dos orientandos e, se a variável professor_login_can_post_grades permitir, o lançamento de notas das próprias turmas. Eles podem usar as buscas avançadas e emitir relatórios e pautas. Emitem também o boletim, quando o tipo de matrícula permite ("Professor pode gerar boletim"), e o histórico de matrícula com defesa aprovada. Professor também não tem permissão de ver a aba de configuração. Usuários com papel de aluno acessam a própria matrícula: a inscrição online em disciplinas (veja o [Manual de Inscrição Online em Disciplinas](https://github.com/gems-uff/sapos/wiki/Manual-de-Inscrição-Online-em-Disciplinas)), o boletim, o histórico depois da defesa aprovada e as declarações que o aluno pode gerar. 
 
 Usuários podem alterar Email e Senha na página "Editar perfil", localizada no menu "Principal".
 
@@ -353,7 +353,7 @@ A tela de variáveis pode ser usada para determinar comportamento específico pa
 * reply_to: endereço de email para onde vão as respostas dos emails automáticos.
 * minimum_grade_for_approval: nota mínima para aprovação (6,0 se a variável não existir).
 * grade_of_disapproval_for_absence: nota atribuída na reprovação por falta. Tem de ser menor que a nota mínima para aprovação.
-* professor_login_can_post_grades: indica se o professor, com o próprio usuário, pode lançar notas das suas turmas. O valor yes habilita turmas do semestre atual, yes_all_semesters habilita qualquer semestre; qualquer outro valor não habilita.
+* professor_login_can_post_grades: indica se o professor, com o próprio usuário, pode lançar notas das suas turmas. O valor yes habilita turmas do semestre atual, yes_all_semesters habilita qualquer semestre, e qualquer outro valor não habilita.
 * quadrennial_period: período da avaliação quadrienal, usado nos registros da tela Avaliação quadrienal - 4N.
 * instance_name: nome da instalação, exibido no cabeçalho das páginas e na tela de login.
 * enable_advisor_accreditation_validation: ativa a validação de credenciamento de orientadores no nível da matrícula (yes/no).
@@ -361,7 +361,7 @@ A tela de variáveis pode ser usada para determinar comportamento específico pa
 
 As variáveis multiple_advisor_points e single_advisor_points influenciam no cálculo da coluna Pontos de Orientação na tela de Professor.   
 
-O nível do programa na CAPES, impresso no histórico dos alunos, deixou de ser uma variável: ele é cadastrado, com o período de vigência, na tela Configurações > Conceito CAPES.
+O nível do programa na CAPES, impresso no histórico dos alunos, deixou de ser uma variável. Ele é cadastrado, com o período de vigência, na tela Configurações > Conceito CAPES.
 
 **CONCEITO CAPES**
 
@@ -373,7 +373,7 @@ Os documentos da matrícula usam o conceito em vigor na data de defesa. O histó
 
 **CONSULTAS** 
 
-Essa tela é acessível a administrador, coordenação e secretaria; a secretaria pode executar as consultas, mas não criá-las, alterá-las nem excluí-las. Ela permite criar consultas complexas em SQL, que depois podem ser usadas para envio de notificações. As consultas podem ser executadas clicando-se no ícone de grade que aparece ao lado do nome da consulta. Um exemplo de consulta é mostrado na próxima seção (NOTIFICAÇÕES). 
+Essa tela é acessível a administrador, coordenação e secretaria. A secretaria pode executar as consultas, mas não criá-las, alterá-las nem excluí-las. Ela permite criar consultas complexas em SQL, que depois podem ser usadas para envio de notificações. As consultas podem ser executadas clicando-se no ícone de grade que aparece ao lado do nome da consulta. Um exemplo de consulta é mostrado na próxima seção (NOTIFICAÇÕES). 
 
 **NOTIFICAÇÕES**
 
@@ -383,7 +383,7 @@ Notificações são mensagens de email automáticas enviadas pelo SAPOS. Algumas
 * Envio de email a cada vez que uma etapa é concluída. São notificados o aluno e o orientador. 
 * Envio de email a cada vez que uma prorrogação é aprovada. São notificados o aluno e o orientador. 
 
-É possível também criar notificações específicas usando as consultas SQL criadas na tela anterior. Essas notificações podem ser enviadas em situações onde deseja-se avisar o aluno de algum prazo ou exigência. As notificações têm uma periodicidade. Elas podem ser enviadas diariamente, semanalmente, mensalmente, semestralmente ou anualmente; com a frequência Manual, só são enviadas quando alguém usa a ação "Enviar agora". É possível também definir o offset do envio, que se soma ao início de cada período: o dia 1º do mês na frequência mensal, 1º de março e 1º de agosto na semestral, 1º de janeiro na anual, a segunda-feira na semanal e a meia-noite na diária. Por exemplo, uma notificação mensal com offset 0 é enviada no dia 1º, e com offset 5 é enviada no dia 6 de cada mês (1º + 5 dias); uma semanal com offset 2 sai na quarta-feira. Número sem unidade conta dias; também valem `y` (anos), `M` (meses), `w` (semanas), `d` (dias), `h` (horas), `m` (minutos) e `s` (segundos), como em `1w` ou `5d12h`. O offset pode ser negativo, e então antecipa o envio: uma mensal com offset -2 sai no penúltimo dia do mês anterior. Ele não pode alcançar a duração do período, por isso a diária só aceita horas e minutos. O envio sai na primeira execução da rotina diária de manutenção do servidor depois do instante calculado; quando o offset tem horas, o dia do envio depende do horário em que essa rotina roda. Pode-se também definir o deslocamento da data da consulta. Esse deslocamento atua em cima da variável data_consulta que tem que ser adicionada em consultas que serão usadas em notificações: ela vale o início do período mais o offset da consulta, qualquer que seja o offset da notificação. Abaixo colocamos um exemplo para facilitar o entendimento. 
+É possível também criar notificações específicas usando as consultas SQL criadas na tela anterior. Essas notificações podem ser enviadas em situações onde deseja-se avisar o aluno de algum prazo ou exigência. As notificações têm uma periodicidade. Elas podem ser enviadas diariamente, semanalmente, mensalmente, semestralmente ou anualmente. Com a frequência Manual, só são enviadas quando alguém usa a ação "Enviar agora". É possível também definir o offset do envio, que se soma ao início de cada período: o dia 1º do mês na frequência mensal, 1º de março e 1º de agosto na semestral, 1º de janeiro na anual, a segunda-feira na semanal e a meia-noite na diária. Por exemplo, uma notificação mensal com offset 0 é enviada no dia 1º, e com offset 5 é enviada no dia 6 de cada mês (1º + 5 dias). Uma semanal com offset 2 sai na quarta-feira. Número sem unidade conta dias. Também valem `y` (anos), `M` (meses), `w` (semanas), `d` (dias), `h` (horas), `m` (minutos) e `s` (segundos), como em `1w` ou `5d12h`. O offset pode ser negativo, e então antecipa o envio. Uma mensal com offset -2 sai no penúltimo dia do mês anterior. Ele não pode alcançar a duração do período, por isso a diária só aceita horas e minutos. O envio sai na primeira execução da rotina diária de manutenção do servidor depois do instante calculado. Quando o offset tem horas, o dia do envio depende do horário em que essa rotina roda. Pode-se também definir o deslocamento da data da consulta. Esse deslocamento atua em cima da variável data_consulta que tem que ser adicionada em consultas que serão usadas em notificações. Ela vale o início do período mais o offset da consulta, qualquer que seja o offset da notificação. Abaixo colocamos um exemplo para facilitar o entendimento. 
 
 Na tela de CONSULTAS, criar uma consulta SQL da seguinte forma: 
 
@@ -404,7 +404,7 @@ Note o uso da variável :data_consulta. Essa consulta retorna todos os alunos qu
 
 Na tela de NOTIFICAÇÕES, demos um título para a notificação "COORD: Alunos ainda não desligados". Escolhemos frequência mensal, Offset da notificação = 17, Offset da consulta = -2M. Esse offset é de 2 meses. Isso significa que, ao fazer a consulta, a variável :data_consulta será o dia 1º do mês decrescido de 2 meses. Isso faz com que o sistema busque os alunos que pediram banca até o dia 1º de dois meses atrás. Além disso, o offset da notificação diz que a mensagem de notificação será enviada sempre no dia 18 de cada mês (1º + 17 dias). Assim, o envio de 18 de maio consulta com :data_consulta igual a 1º de março. 
 
-Para completar o cadastro, é preciso também configurar os templates, escritos na linguagem Liquid (campo "Formato do Template"). Templates no formato ERB, de versões anteriores, não podem mais ser criados nem alterados: para mudar um deles, converta-o para Liquid e troque o formato. Primeiro, o template do destinatário. No nosso caso, estamos enviando para dois destinatários:
+Para completar o cadastro, é preciso também configurar os templates, escritos na linguagem Liquid (campo "Formato do Template"). Templates no formato ERB, de versões anteriores, não podem mais ser criados nem alterados. Para mudar um deles, converta-o para Liquid e troque o formato. Primeiro, o template do destinatário. No nosso caso, estamos enviando para dois destinatários:
 
 ```
 {% emails Coordenação %}; secretaria.pos@ic.uff.br 
@@ -428,9 +428,9 @@ Em instalações novas, essa notificação já vem cadastrada, com frequência M
 
 Nesse caso, escolhemos a opção de enviar um email único contendo a lista com todos os nomes de alunos que foram retornados pela consulta. Pode-se também enviar um email individual para cada resultado. Por exemplo, para notificar o aluno de que o prazo dele para pedido de banca termina dentro de X tempo. 
 
-A monografia de projeto final de João Felipe e Luis Vieira detalha melhor o uso de notificações. Vale ressaltar que, quando foi produzido, ainda não havia a separação de consultas e notificações (tudo era cadastrado na mesma tela, a de notificações).  
+A monografia de projeto final de João Felipe e Luis Vieira detalha melhor o uso de notificações. Quando ela foi produzida, ainda não havia a separação de consultas e notificações (tudo era cadastrado na mesma tela, a de notificações).  
 
-Para impedir o envio de notificações, basta criar a variável redirect_email na tela de variáveis, e deixá-la sem valor nenhum; vazia, ela também impede os emails de conta de usuário, como convites e troca de senha. Em instalações novas, a variável já vem criada e vazia, e é preciso excluí-la (ou preenchê-la) para que o SAPOS envie emails. Pode-se também colocar um endereço de email como valor dessa variável. Nesse caso, as notificações são todas enviadas para esse email de redirecionamento, independente de quem seria o destinatário original. Para que as notificações sejam enviadas para o destinatário original, a variável redirect_email não deve existir.
+Para impedir o envio de notificações, basta criar a variável redirect_email na tela de variáveis, e deixá-la sem valor nenhum. Vazia, ela também impede os emails de conta de usuário, como convites e troca de senha. Em instalações novas, a variável já vem criada e vazia, e é preciso excluí-la (ou preenchê-la) para que o SAPOS envie emails. Pode-se também colocar um endereço de email como valor dessa variável. Nesse caso, as notificações são todas enviadas para esse email de redirecionamento, independente de quem seria o destinatário original. Para que as notificações sejam enviadas para o destinatário original, a variável redirect_email não deve existir.
 
 **NOTIFICAÇÕES ENVIADAS**
 
