@@ -318,5 +318,45 @@ O link funciona enquanto o edital aceita inscrições ou modificações, até a 
 
 Enquanto a carta não foi enviada, o candidato pode trocar o email do indicado. O SAPOS gera então um link novo e o manda ao endereço novo, e o link antigo deixa de funcionar. Depois de enviada a carta, o candidato não muda mais o email do indicado. Para pedir a carta a outra pessoa, ele remove a indicação e cria outra.
 
+# Candidaturas
 
+A página "Candidaturas" do menu "Seleção" lista as candidaturas de todos os editais, do edital mais recente para o mais antigo e, dentro dele, pelo nome. Administrador, coordenação e secretaria veem todas. O professor vê o menu só quando avalia alguma candidatura, e a lista dele traz as candidaturas em que tem ou teve alguma pendência, de qualquer fase. Ninguém cria candidatura por essa tela.
+
+As colunas são:
+
+- Edital de Seleção, Nome Completo, Email e Data de inscrição.
+- Código de Identificação: o código inteiro, ou só o identificador, conforme o item 5 da [Descrição resumida do processo](#descrição-resumida-do-processo).
+- Cartas de Recomendação: os nomes dos indicados que já enviaram a carta, entre os três primeiros, seguidos de uma barra e do total de indicações.
+- Fase: "Pré-candidatura" enquanto o candidato não enviou o formulário, "Candidatura" depois do envio e antes da primeira fase, ou o nome da fase em que a candidatura está.
+- Situação: Aprovado, Reprovado, Cancelado ou Erro, seguida da razão quando há uma, ou "Pendente" quando o próprio usuário tem pendência na fase atual da candidatura. Depois do mapeamento, a situação ganha " - Com aluno" ou " - Com matrícula".
+
+A busca tem os campos Edital de Seleção, Fase, Código de Identificação, Nome Completo, Email, Preenchido (o formulário de inscrição foi enviado), Pendência de comitê (alguma pendência ainda aberta na fase atual, de qualquer avaliador), Situação e Mapeamento ("Com aluno", "Com matrícula" e "Com aluno sem matrícula"). Na Situação, "-" encontra as candidaturas sem situação em que o usuário não tem pendência, e "Pendente", as que esperam o próprio usuário. Um trecho do código encontra a candidatura pelo identificador, e o código completo só a encontra quando digitado inteiro.
+
+O Visualizar de uma candidatura mostra os dados, o formulário preenchido, as cartas de recomendação, os resultados das fases, as avaliações dos comitês e os resultados dos rankings. A lista de cartas tem Chave de acesso, Nome do Indicado, Email do Indicado, Telefone do Indicado, Preenchida (Aguardando ou Recebida) e Dados, com as respostas da carta. Para administrador e coordenação, a chave de acesso é um link para a página pública da carta. A secretaria vê a chave como texto, e o avaliador não a vê. Não há ação de reenviar o pedido de carta.
+
+## Avaliação pelos comitês
+
+O avaliador encontra as candidaturas que esperam por ele na tela de Pendências (veja PENDÊNCIAS no [Manual do SAPOS](https://github.com/gems-uff/sapos/wiki/Manual-do-SAPOS#principal)), com o aviso "Essa lista de pendências exibe apenas candidaturas não avaliadas. Para ver a lista completa de candidaturas, acesse Seleção > Candidaturas", e na própria lista de Candidaturas, em que a Situação delas aparece como "Pendente".
+
+O ícone "Editar" de uma candidatura aparece para quem é membro de um comitê da fase atual cuja condição a candidatura satisfaz, enquanto ela está numa fase e não está Aprovado, Reprovado ou Cancelado. A regra vale também para administrador, coordenação e secretaria: fora dos comitês, eles alteram a candidatura só pela edição especial, descrita abaixo.
+
+A tela de edição mostra a fase atual e, quando existem, os alunos já cadastrados que coincidem com o candidato ("Aluno(a) encontrado(a) por CPF", "por email" ou "por CPF e email"), com links para o aluno e as matrículas. Abaixo vem uma seção para cada formulário:
+
+- "Candidatura": o formulário de inscrição e as indicações de carta. O avaliador o altera quando a fase tem "Comitê pode editar candidato?" marcado e, sem a marca, vê as respostas.
+- "Carta de ...": uma seção para cada indicação de carta.
+- Uma seção para cada formulário das fases já percorridas e da fase atual, com o nome da fase e, entre parênteses, "Compartilhado", "Candidato", "Consolidação" ou o nome do avaliador, no formulário individual. Só as seções da fase atual vêm abertas.
+
+Na fase atual, o avaliador preenche o próprio formulário individual e o compartilhado. O formulário individual dos outros avaliadores só aparece quando a fase tem "Comitê pode ver preenchimento de formulário individual de outros membros" marcado, e não pode ser alterado. O formulário de candidato só é alterado pelo avaliador quando a fase tem "Comitê pode editar candidato?".
+
+Ao salvar, o SAPOS envia juntos todos os formulários que a tela deixou o avaliador alterar e confere cada um. Se todos passam, as pendências correspondentes passam a "Realizado", e a candidatura sai da lista de Pendências do avaliador. Se algum falha, nada é marcado, e a tela aponta o erro.
+
+## Edição de candidaturas
+
+As ações de gestão de cada candidatura ficam escondidas atrás do ícone "Avançado", na linha da candidatura, ou do link "Exibir ações avançadas", no topo da lista, que as mostra em todas as linhas. São elas "Excluir", para administrador e coordenação, e "Cancelar candidatura", "Desfazer última consolidação" e "Editar especial", para administrador, coordenação e secretaria. Desfazer depende de "Equipe pode desfazer consolidação" marcado no edital e está descrita em [Consolidação de fases](#consolidação-de-fases).
+
+"Editar especial" é a edição total da candidatura e depende de "Equipe pode editar" marcado no edital. Ela vale para a candidatura em qualquer fase e situação, inclusive a pré-candidatura e a já consolidada, e deixa alterar todos os formulários: a inscrição, as cartas, os formulários de todas as fases já percorridas e os resultados dos rankings. Cada formulário traz, em vermelho, a caixa "Habilitar formulário nesta submissão", que vem desmarcada e deixa os campos dele desabilitados. Ao salvar, só os formulários com a caixa marcada são gravados e conferidos, e só eles resolvem pendências. Pela edição especial, a equipe também preenche a carta que o recomendador ainda não enviou. O resultado de ranking alterado aqui é substituído no próximo cálculo do ranking.
+
+O email da candidatura só muda pela edição especial. Quando ele muda, o código de identificação é renovado, mantendo os seis primeiros caracteres, e o candidato recebe no endereço novo a mensagem de inscrição alterada, com o código novo. Quando muda o email de uma indicação cuja carta ainda não foi enviada, o recomendador recebe no endereço novo o pedido de carta com um link novo, e o antigo deixa de funcionar. O email da indicação cuja carta já foi enviada não muda. A indicação que a equipe acrescenta não gera email nesse momento: o pedido sai quando o candidato enviar a inscrição de novo.
+
+"Cancelar candidatura" pede confirmação ("Você tem certeza que deseja cancelar a candidatura?") e põe a candidatura na situação Cancelado, sem mudar a fase, as pendências nem os formulários. A candidatura cancelada deixa de oferecer "Editar" aos avaliadores e continua aceitando a edição especial. O cancelamento só se desfaz por "Desfazer última consolidação".
 
