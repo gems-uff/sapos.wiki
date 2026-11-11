@@ -16,10 +16,10 @@ Yes, but you should edit the file `config/initializers/session_store.rb` and giv
 
 ### <a name="external-smtp"/>Can I use an external smtp server to send e-mails?
 
-Yes (thanks to Guilherme Nasseh)! In this case, please, edit the file config/environments/production.rb commenting config.action_mailer.sendmail_settings and adding config.action_mailer.smtp_settings with the following configuration:
+Yes (thanks to Guilherme Nasseh)! In this case, please, edit the file config/environments/production.rb changing config.action_mailer.delivery_method to `:smtp`, commenting config.action_mailer.sendmail_settings and adding config.action_mailer.smtp_settings with the following configuration (with `:sendmail` left in place, Rails ignores the `smtp_settings`):
 
 ```
-config.action_mailer.delivery_method = :sendmail
+config.action_mailer.delivery_method = :smtp
 config.action_mailer.default_url_options = { :host => 'www.foo.com/sapos' }
 #config.action_mailer.sendmail_settings = { :arguments => '-i -f "SAPOS <sapos@www.foo.com>"', :location => '/usr/sbin/sendmail' }
 
@@ -31,5 +31,6 @@ config.action_mailer.smtp_settings = {
         enable_starttls_auto: true,
         user_name: ENV["email"],
         password: ENV["password"]
+}
 ```
 Obs.: remember to replace www.foo.com by the SAPOS server domain, smtp.bar.com by the SMTP server, and email/password by your SMTP authentication data.
