@@ -7,8 +7,10 @@ $ cd /usr/local/sapos
 
 Get new versions from Git:
 ```bash
-$ git fetch
+$ git fetch --tags --force
 ```
+
+`--force` also updates a tag that was moved after your last fetch; a plain `git fetch --tags` keeps the old one, and you would check out the old code under the new version number.
 
 Remove local changes to db/schema.rb:
 ```bash
@@ -20,9 +22,9 @@ Save other local changes in the stash:
 $ git stash
 ```
 
-Check-out the desired version (4.4.0 in this example)*:
+Check-out the desired version, replacing `<version>` with one of the [releases](https://github.com/gems-uff/sapos/releases)*:
 ```bash
-$ git checkout 4.4.0
+$ git checkout <version>
 ```
 *Obs 1.: If you are using a version < 4.0.0 and are willing to upgrade to a newer version, you will have to migrate first to version 4.0.0-migration before migrating to the desired version.
 
@@ -36,8 +38,10 @@ $ git stash apply
 
 Install new gems:
 ```bash
-$ bundle install --deployment --without development test
+$ bundle install
 ```
+
+The `deployment` and `without` settings made at install time (see [Explained quick install for production](Explained-quick-install-for-production)) are remembered in `.bundle/config`, and so are the `--deployment --without development test` flags of older versions of this guide. Bundler deprecated those flags because it will stop remembering them; an instance installed with them can record the same settings the current way, once, with `bundle config set --local deployment 'true'` and `bundle config set --local without 'development test'`.
 
 Migrate the database:
 ```bash
