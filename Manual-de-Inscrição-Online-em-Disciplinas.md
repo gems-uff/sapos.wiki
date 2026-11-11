@@ -54,7 +54,7 @@ Em algumas situações pode ser que uma matrícula fique sem usuário. Isso pode
 
 ### Configuração do período de inscrição e ajustes
 
-Alunos só podem realizar pedidos de inscrição e ajuste em disciplinas de um semestre em períodos configurados no sistema. Para a configuração desses períodos, acesse a tela "Disciplinas > Quadro de Horários" e adicione um novo quadro de horários com as datas desejadas:
+Alunos só podem realizar pedidos de inscrição e ajuste em disciplinas de um semestre em períodos configurados no sistema. Para a configuração desses períodos, acesse a tela "Disciplinas > Quadros de Horários" e adicione um novo quadro de horários com as datas desejadas:
 
 ![<tela de criação de quadro de horários>](https://github.com/gems-uff/sapos/blob/master/wiki/criar-quadro-horarios.png)
 
