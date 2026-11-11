@@ -403,3 +403,18 @@ O ícone "Rankings" da lista de editais abre uma página com a lista "Ranking", 
 
 Cada cálculo substitui o anterior: a candidatura que não é mais posicionada perde a posição e o seletor que tinha. Editais que usam a mesma configuração têm resultados independentes.
 
+# Mapeamento para aluno e matrícula
+
+A ação "Mapear para estudante/matrícula" da lista de Candidaturas cria ou atualiza o aluno e a matrícula a partir da candidatura. Ela vale para administrador, coordenação e secretaria, em candidatura de qualquer situação.
+
+Na primeira vez, a página "Mapeamento de ..." mostra, em "Associar aluno(a)", os alunos já cadastrados que coincidem com a candidatura ("Encontrado(a) por CPF", "por email" ou "por CPF e email", com as matrículas de cada um ou "Sem matrícula") e a opção "Novo aluno". A comparação por CPF só acontece quando o formulário de inscrição tem um Campo de Aluno de CPF, e ignora pontos, traço e espaços. A de email ignora maiúsculas e espaços. A caixa "Não criar matrícula" deixa o mapeamento só no aluno. O botão "Abrir formulário de mapeamento" leva ao passo seguinte, que é também o primeiro quando a candidatura já tem aluno.
+
+O formulário de mapeamento tem duas áreas. A primeira, "Criar novo aluno", "Associar aluno existente" ou "Editar aluno associado", traz os campos do cadastro de alunos. A segunda, "Criar nova matrícula" ou "Editar matrícula associada", traz os do cadastro de matrículas. Quando o aluno é novo ou acaba de ser associado, os campos vêm preenchidos com as respostas da candidatura:
+
+- cada Campo de Aluno do formulário de inscrição, dos formulários das fases e dos rankings preenche o atributo do aluno que ele indica, e resposta vazia não apaga o que o aluno já tem;
+- o nome e o email vêm do Campo de Aluno de Nome e de Email, ou, na falta deles, do campo sincronizado, ou do nome e do email da candidatura;
+- Residência\* e Naturalidade\* são procurados nas cidades, estados e países cadastrados, Logradouro\* vira o endereço, e Cursos\* acrescenta ao aluno os cursos encontrados no cadastro;
+- a matrícula nova recebe o Nível da matrícula, o Tipo da matrícula e a Data de admissão da matrícula do edital, quando preenchidos, e o número de matrícula do campo da candidatura indicado em "Campo de número da matrícula". Se a candidatura não tem esse campo, o SAPOS avisa "Campo de número da matrícula definido no edital não encontrado em candidato".
+
+O preenchimento é uma sugestão, e o que se grava ao clicar em "Salvar" é o que estiver no formulário. As mudanças que ele faz num aluno existente ficam registradas nas Observações do aluno, sob "Candidatura" e o nome e o identificador do candidato, com o valor anterior de cada atributo ("Nome da mãe alterado. Valor anterior: ...") e as cidades, estados, países e cursos não encontrados. O aluno e a matrícula são gravados com as mesmas conferências e os mesmos efeitos do cadastro pelas telas de alunos e matrículas, como a criação do usuário do aluno quando o tipo de matrícula tem "Com usuário" (veja MATRÍCULAS no [Manual do SAPOS](https://github.com/gems-uff/sapos/wiki/Manual-do-SAPOS)). Depois do mapeamento, a Situação da candidatura passa a terminar em " - Com aluno" ou " - Com matrícula".
+
