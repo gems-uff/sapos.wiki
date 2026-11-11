@@ -337,7 +337,7 @@ A lista completa de templates aparece nas opções da tela ao clicar em "Adicion
 - Pedir para desbloquear conta: devise:unlock_instructions
 - Alterar email ou senha da conta: devise:email_changed, devise:password_change
 - Inscrição online em disciplinas: student_enrollments:email_to_student, student_enrollments:email_to_advisor, student_enrollments:removal_email_to_student, student_enrollments:removal_email_to_advisor, enrollment_requests:email_to_student, class_enrollment_requests:email_to_student, class_enrollment_requests:removal_email_to_student
-- Processo seletivo: admissions/admissions:send_token (código de identificação da inscrição), admissions/admissions:recover_tokens (recuperação do código), admissions/apply:email_to_student (inscrição realizada), admissions/apply:edit_email_to_student (inscrição alterada), admissions/apply:request_letter (carta de recomendação solicitada)
+- Processo seletivo: admissions/admissions:send_token (código de identificação da inscrição), admissions/admissions:recover_tokens (recuperação do código), admissions/apply:email_to_student (inscrição realizada), admissions/apply:edit_email_to_student (inscrição alterada), admissions/apply:confirm_email_change (confirmação do novo email da inscrição, enviada ao endereço novo), admissions/apply:request_letter (carta de recomendação solicitada)
 
 
 **VARIÁVEIS**
