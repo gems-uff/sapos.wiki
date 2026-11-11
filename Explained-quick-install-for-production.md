@@ -147,20 +147,33 @@ $ ln -s /usr/local/sapos/public /var/www/sapos
 ```
 > Run the command above as Super User.
 
-And enable the Passenger on this folder by associating the domain `/sapos` to the directory `/var/www/sapos`. To do that, edit the `/etc/apache2/conf.d` configuration file and insert this:
+And serve this folder with Passenger under the sub-URI `/sapos`. On Debian/Ubuntu, create `/etc/apache2/conf-available/sapos.conf` with:
 
 ```
-<Directory /var/www/sapos/>
+Alias /sapos /var/www/sapos
+<Directory /var/www/sapos>
     Options -MultiViews
-    PassengerEnabled on
+    PassengerAppRoot /usr/local/sapos
+    PassengerRuby <path of the Ruby that runs SAPOS>
+    PassengerPreloadBundler on
     RackBaseURI /sapos
 </Directory>
 ```
 
+and enable it with `a2enconf sapos` (with `a2enmod passenger` first, if the Passenger package did not enable the module). What each line does:
+
+* `Alias` maps the sub-URI to the link, which is needed when `/var/www` is not itself the `DocumentRoot` of the virtual host that serves SAPOS.
+* `PassengerAppRoot` names the clone, instead of leaving Passenger to find it through the link.
+* `PassengerRuby` is the Ruby of `.ruby-version`, with the gems installed above. With RVM, it is the wrapper `/home/<user>/.rvm/wrappers/ruby-<version>/ruby`, in the home of the user that installed that Ruby; `passenger-config about ruby-command`, run from the clone, prints the line to use.
+* `PassengerPreloadBundler on` loads Bundler before the application, so the gem versions of `Gemfile.lock` win over the default gems of the same name that Ruby ships.
+* `RackBaseURI` is the sub-URI. Passenger hands it to the application as `RAILS_RELATIVE_URL_ROOT`, which puts the prefix in every route and link the application builds. It must be the same prefix given to `assets:precompile` above, which runs outside Passenger and does not get the variable; the compiled stylesheets carry it.
+
+Passenger runs the application as the owner of `config.ru`, so the clone must belong to the operating system user that runs Rails (`chown -R <rails user>: /usr/local/sapos`); a clone owned by root runs as an unprivileged default user instead. Passenger starts the application through that user's login shell, which reads the `.profile` where you set `RAILS_ENV` and `SECRET_KEY_BASE`: that is how they reach the application, with no `SetEnv` in the Apache configuration.
+
 Now that you changed the configurations of your server you shall restart it to make all modifications work. Just run:
 
 ```
-$ /etc/init.d/apache restart
+$ systemctl restart apache2
 ```
 > Run the command above as Super User.
 
