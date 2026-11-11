@@ -1,5 +1,7 @@
 Precondition: previous release of SAPOS installed
 
+Run the steps below as the operating system user that runs Rails (`su - <rails user>`), not as root: files that root creates in the clone, such as the cache under `tmp/` or a new log under `log/`, cannot be written by the application, which Passenger runs as that user.
+
 Go to the SAPOS directory (/usr/local/sapos in this example):
 ```bash
 $ cd /usr/local/sapos
@@ -59,7 +61,7 @@ Compile the assets:
 $ bundle exec rake assets:clean assets:precompile RAILS_RELATIVE_URL_ROOT=/sapos RAILS_ENV="production"
 ```
 
-No Node.js or Yarn is needed for this step: the only JavaScript dependency ships in the committed `node_modules` folder. See [Explained quick install for production](Explained-quick-install-for-production) for why.
+`RAILS_RELATIVE_URL_ROOT` is the sub-URI of the instance, the `RackBaseURI` of its Apache block; with another prefix, the compiled stylesheets point to images that do not exist. No Node.js or Yarn is needed for this step: the only JavaScript dependency ships in the committed `node_modules` folder. See [Explained quick install for production](Explained-quick-install-for-production) for why.
 
 Restart SAPOS:
 ```bash
