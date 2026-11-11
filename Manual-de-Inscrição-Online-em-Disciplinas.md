@@ -126,7 +126,7 @@ Ao clicar na ação do pedido de inscrição, aparece o seguinte formulário com
 
 ## Uso por Secretaria
 
-Para que pedidos de inscrição em disciplinas de fato se tornem inscrições em disciplinas, a secretaria precisa efetivar esses pedidos. A página de pendências da Secretaria exibe todos os pedidos que estão sem decisão (situaçao Solicitada) ou válidos.
+Para que pedidos de inscrição em disciplinas de fato se tornem inscrições em disciplinas, a secretaria precisa efetivar esses pedidos. A [página de pendências](https://github.com/gems-uff/sapos/wiki/Manual-do-SAPOS#principal) da Secretaria exibe todos os pedidos que estão sem decisão (situaçao Solicitada) ou válidos.
 
 ![<tela de pendências da secretaria>](https://github.com/gems-uff/sapos/blob/master/wiki/inscricao-pendencia-secretaria.png)
 
