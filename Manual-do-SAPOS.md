@@ -295,6 +295,12 @@ Todos os estados do Brasil já vêm pré-cadastrados no SAPOS.
 
 Todos os países do mundo já vêm pré-cadastrados no SAPOS. 
 
+## SELEÇÃO ##
+
+O menu Seleção reúne as telas do processo seletivo de candidatos: Editais, Formulários, Consolidações, Comitês, Fases, Configurações de Ranking, Seletor de Ranking e Candidaturas. O processo, a criação de formulários e a de editais estão descritos no [Manual de Seleção de Alunos](https://github.com/gems-uff/sapos/wiki/Manual-de-Seleção-de-Alunos).
+
+Administrador e coordenação usam todas essas telas. A secretaria cadastra editais, comitês e configurações de ranking, usa o Seletor de Ranking, consulta formulários e consolidações e altera candidaturas, mas não acessa a tela de Fases. O professor só vê o menu Seleção quando há candidatura com avaliação atribuída a ele, e então só a tela de Candidaturas, com essas candidaturas. As candidaturas que esperam a avaliação do usuário na fase atual aparecem também na tela de Pendências.
+
 ## CONFIGURAÇÕES ##
 
 **PAPÉIS**
