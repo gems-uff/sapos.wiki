@@ -162,6 +162,75 @@ Caixa de texto de uma linha. A configuração tem "Obrigatório", "Valor padrão
 
 Caixa de texto de várias linhas. A configuração tem "Obrigatório", "Valor padrão", "Linhas" e "Colunas", que dão o tamanho da caixa (5 linhas e 40 colunas quando ficam em branco).
 
+# Consolidações
+
+A página "Consolidações" do menu "Seleção" cadastra os modelos de consolidação, pela opção "Criar Modelo de Consolidação". Um modelo de consolidação é um formulário que o SAPOS preenche sozinho quando uma fase é consolidada: cada campo calcula um valor a partir da candidatura e das avaliações, ou envia um email. A fase indica o modelo que usa no campo "Consolidação" (veja [Fases](#fases)).
+
+O modelo tem Nome, Descrição e os campos, com as colunas Ordem, Campo, Descrição, Tipo e Configuração. Há dois tipos de campo:
+
+- Consolidação: o campo "Código", escrito em [Liquid](https://shopify.dev/docs/api/liquid/), produz o valor que fica gravado. "Tipo do resultado" (Número, Texto ou Data) diz como esse valor é comparado em condições e rankings. O código enxerga `process` (o edital), `application` (a candidatura), `fields`, com o valor de cada campo da candidatura pelo nome, como em `{{ fields["Nome"] }}`, e `committees`, a lista dos formulários individuais preenchidos pelos membros na fase. A ajuda da tela traz exemplos de média e mediana de um campo dos formulários individuais: `{{- committees | avg: 'Nota' -}}` e `{{- committees | median: 'Nota' -}}`.
+- Email: "Template do Destinatário" (que vem com `{{ application.email }}`), "Template do Assunto" e "Template do Corpo", todos obrigatórios e com as mesmas variáveis. O email sai no momento da consolidação, e o campo guarda o destinatário, o assunto e o corpo enviados.
+
+Os dois tipos têm também "Condição", no editor descrito em [Comitês](#comitês). Com a condição falsa, o campo não é calculado nem enviado e recebe o valor "[Pulou]". Os campos são calculados na Ordem, e cada um já enxerga em `fields` o resultado dos anteriores.
+
+O "Formato do template" oferece Liquid e, conforme o tipo, Ruby ou ERB, mas o SAPOS não aceita criar nem alterar campo nos dois últimos ("Não é possível fazer alterações em template ERB ou Ruby. Converta para Liquid e altere o formato"). Os campos antigos nesses formatos continuam sendo executados.
+
+Ao consolidar de novo uma candidatura que já passou pela consolidação da fase, como a que ficou em Erro ou continuou na mesma fase, o SAPOS calcula só os campos que ainda não têm valor. Os valores já gravados ficam como estavam, e os emails já enviados não saem de novo. A ação "Desfazer última consolidação" apaga o resultado de consolidação da fase de destino (veja [Consolidação de fases](#consolidação-de-fases)).
+
+Administrador e coordenação cadastram os modelos. A secretaria só consulta.
+
+# Comitês
+
+A página "Comitês" do menu "Seleção" cadastra os grupos de usuários que avaliam as candidaturas, pela opção "Criar Comitê". O comitê tem Nome, Condições e Membros. A lista mostra também as fases que usam o comitê, mas a ligação entre fase e comitê é feita na tela de [Fases](#fases). O ícone de cópia duplica um comitê com os membros e as condições.
+
+Os membros são usuários do SAPOS. O subformulário Membros tem cinco botões:
+
+- "Adicionar usuário": uma linha para escolher um usuário.
+- "Adicionar todos professores credenciados": os usuários ligados a um professor com credenciamento em vigor na data de hoje.
+- "Adicionar todos professores": os usuários com o papel Professor.
+- "Adicionar toda coordenação" e "Adicionar toda secretaria": os usuários com esses papéis.
+
+Os botões só acrescentam linhas ao formulário, e nada é gravado até o comitê ser salvo. Eles não descartam quem já é membro, e o mesmo usuário pode ficar em duas linhas.
+
+As Condições dizem quais candidaturas o comitê avalia. O comitê sem condição avalia todas as candidaturas das fases a que está ligado. O mesmo editor de condições aparece nas fases, nos modelos de consolidação e nos rankings. O "Modo" da raiz pode ser "Nenhuma", "Condição", "E" ou "Ou". "E" e "Ou" reúnem várias condições, acrescentadas por "Adicionar condição", que podem ser, por sua vez, outros "E" e "Ou". "E" exige todas, e "Ou", pelo menos uma. Cada condição simples tem:
+
+- Campo: o nome de um campo de formulário, que a tela sugere enquanto se digita, ou um dado da candidatura: Nome Completo, Email, Código de Identificação, Situação, Identificador, Fase, Recomendações solicitadas ou Recomendações preenchidas. O SAPOS recusa o nome que não existe ("Campo não encontrado").
+- Operador: "Contém", "Começa com", "Termina com", "=", "!=", ">=", "<=", ">", "<", "Nulo" e "Não nulo". "=", "!=" e os três operadores de texto comparam o texto exato, com maiúsculas e acentos. Os de ordem comparam pelo tipo do campo, como número ou data. "Nulo" vale para o campo sem nenhum valor, e um texto vazio não conta como nulo.
+- Valor: o valor comparado, que some para "Nulo" e "Não nulo".
+
+Num campo de lista, como Checkbox Múltiplo, a condição vale se algum dos itens marcados a satisfaz. O valor de um campo é procurado primeiro nos formulários compartilhados, de candidato e de consolidação das fases, do mais recente para o mais antigo, depois no formulário de inscrição, depois nos rankings e, por fim, nos dados da candidatura. Os formulários individuais dos membros não entram nessa busca.
+
+Administrador, coordenação e secretaria cadastram comitês. A escolha de um usuário por "Adicionar usuário" e a gravação das condições dependem de acessos que a secretaria não tem, e ela fica com os botões que acrescentam usuários em lote.
+
+# Fases
+
+A página "Fases" do menu "Seleção" cadastra as etapas de avaliação, pela opção "Criar fase". O mesmo cadastro de fase pode ser usado por vários editais, e cada edital diz em que ordem percorre as suas (veja [Criação de edital de seleção](#criação-de-edital-de-seleção)). Administrador e coordenação usam essa tela. A fase tem os seguintes campos:
+
+- Nome.
+- Formulário individual: cada avaliador preenche o seu, separado dos demais. Os preenchimentos formam a lista `committees` usada pelos modelos de consolidação.
+- Formulário compartilhado: um único preenchimento por candidatura, que qualquer avaliador faz e que vale por todos.
+- Formulário de candidato: preenchido pelo próprio candidato, na página da inscrição, enquanto a candidatura está na fase ("Preencher formulário de ..." e "Editar formulário de ...").
+- Consolidação: o modelo de consolidação calculado quando a fase é consolidada.
+- Comitê pode editar candidato?: o avaliador altera o formulário de inscrição e o formulário de candidato.
+- Candidato pode editar: o candidato altera o formulário de inscrição enquanto a candidatura está na fase. Sem a marca, ele vê as respostas sem poder mudá-las.
+- Candidato pode ver preenchimento de formulário individual, de formulário compartilhado e de consolidação: cada marca mostra ao candidato, na página da inscrição, o bloco correspondente.
+- Comitê pode ver preenchimento de formulário individual de outros membros: sem a marca, cada avaliador vê só o próprio formulário individual.
+- Condição de aprovação e Condição de não-reprovação: decidem o resultado da consolidação, como descrito abaixo.
+- Comitês: os comitês que avaliam a fase.
+
+Os formulários individual, compartilhado e de candidato são escolhidos entre os do tipo "Formulário", e a consolidação, entre os modelos de consolidação. As marcas de edição e de visibilidade valem conforme a fase em que a candidatura está no momento. O ícone de cópia duplica uma fase com os comitês e as condições.
+
+Quando uma candidatura entra numa fase, os avaliadores dela são os membros de todos os comitês da fase cujas condições a candidatura satisfaz. O SAPOS cria então as pendências da fase: uma "Individual" para cada avaliador, se a fase tem formulário individual, uma "Compartilhado" para cada avaliador, se tem formulário compartilhado, e uma "Candidato", se tem formulário de candidato. A pendência passa de "Pendente" a "Realizado" quando o formulário correspondente é enviado, e a compartilhada se resolve para todos os avaliadores de uma vez. Sem nenhum comitê cuja condição a candidatura satisfaça, a pendência fica sem avaliador e aparece como "Sem comitê válido" em Gerenciar Fases. A escolha dos avaliadores é refeita para as candidaturas ainda não consolidadas na fase sempre que se altera um comitê, um membro, uma condição, a fase ou a ligação entre fase e comitê. Mudar as respostas da candidatura não refaz a escolha.
+
+Ao consolidar a fase, cada candidatura passa por estes passos:
+
+1. Se a fase tem consolidação, o SAPOS calcula o modelo. Um erro no cálculo deixa a candidatura na situação Erro, com o motivo.
+2. Se a candidatura satisfaz a Condição de aprovação, fica Aprovado e, se houver, segue para a próxima fase do edital. Sem condição de aprovação, todas as candidaturas são aprovadas.
+3. Se não satisfaz a de aprovação mas satisfaz a Condição de não-reprovação, continua na mesma fase, sem situação. Sem condição de não-reprovação, nenhuma candidatura fica nesse caso.
+4. Nos demais casos, fica Reprovado.
+
+Uma condição que cita campo inexistente leva a candidatura à situação Erro, com a mensagem. Na fase que tem consolidação, as condições enxergam também os campos calculados por ela.
+
 # Configurações de Ranking e Seletor de Ranking
 
 Um ranking ordena as candidaturas de um edital por um ou mais campos e distribui entre elas as vagas, separadas por tipo. Ele se monta em duas telas do menu "Seleção". Em "Seletor de Ranking" ficam as condições para ocupar cada tipo de vaga, e em "Configurações de Ranking", a ordenação e as vagas. O edital escolhe quais configurações usa e quando elas são calculadas (veja [Rankings do edital](#rankings-do-edital)). Administrador, coordenação e secretaria usam as duas telas.
