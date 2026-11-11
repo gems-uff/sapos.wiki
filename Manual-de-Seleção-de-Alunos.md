@@ -1,15 +1,23 @@
 **(This page is in Portuguese because it is intended for SAPOS final users)**
 
-(Em construção)
-
-Este manual descreve o processo de seleção de alunos para ingresso no programa pelo SAPOS. Atualmente, ele é composto por seis partes:
+Este manual descreve o processo de seleção de alunos para ingresso no programa pelo SAPOS. As partes seguem a ordem em que quem conduz um processo seletivo usa as telas do menu "Seleção":
 
 - [Descrição resumida do processo](#descrição-resumida-do-processo)
-- Criação de formulários
-- Criação de edital de seleção
-- Uso por candidatos
-- Uso por quem deve enviar carta de recomendação (opcional)
-- Relatórios de inscrições
+- [Criação de formulários](#criação-de-formulários), com os tipos de campo
+- [Consolidações](#consolidações)
+- [Comitês](#comitês)
+- [Fases](#fases)
+- [Configurações de Ranking e Seletor de Ranking](#configurações-de-ranking-e-seletor-de-ranking)
+- [Criação de edital de seleção](#criação-de-edital-de-seleção)
+- [Uso por candidatos](#uso-por-candidatos)
+- [Uso por quem deve enviar carta de recomendação](#uso-por-quem-deve-enviar-carta-de-recomendação) (opcional)
+- [Candidaturas](#candidaturas), com a avaliação pelos comitês e a edição pela equipe
+- [Consolidação de fases](#consolidação-de-fases)
+- [Rankings do edital](#rankings-do-edital)
+- [Mapeamento para aluno e matrícula](#mapeamento-para-aluno-e-matrícula)
+- [Relatórios de inscrições](#relatórios-de-inscrições)
+
+Comitês, fases, consolidações e rankings são opcionais. Um edital sem fases recebe inscrições, cartas e relatórios, e as candidaturas podem ser mapeadas para alunos diretamente.
 
 # Descrição resumida do processo
 
@@ -24,6 +32,10 @@ O processo de seleção em um determinado período ocorre da seguinte forma:
 4. Se o edital cadastrado considerar carta de recomendação, indicados pelos candidatos recebem email diretamente do SAPOS com link único para o preenchimento
 
 5. A coordenação ou secretaria pode baixar relatórios em PDF ou XLSX com as inscrições dos candidatos, ou visualizar a lista no edital de seleção. Nas telas internas, o código de identificação inteiro aparece só para quem gerencia o processo seletivo (administrador, coordenação e secretaria). Os demais, como os membros das comissões, veem apenas o identificador da inscrição, formado pelos seis primeiros caracteres do código.
+
+6. Se o edital tem fases, os membros dos comitês de cada fase avaliam as candidaturas pelos formulários da fase, e a coordenação ou secretaria consolida a fase, o que aprova, mantém ou reprova cada candidatura e calcula os rankings marcados para ela.
+
+7. A coordenação ou secretaria mapeia as candidaturas escolhidas para alunos e matrículas do SAPOS.
 
 # Criação de formulários
 
