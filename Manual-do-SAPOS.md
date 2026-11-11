@@ -118,6 +118,32 @@ _Emissão de Relatório:_ qualquer busca que seja feita na tela de orientações
 
 Para separar os professores que são credenciados dos que não são, deve-se cadastrar a informação de credenciamento. Para adicionar um credenciamento informa-se o nome do professor, o nível em que ele está credenciado e a data de credenciamento. Como exemplo, um professor pode estar credenciado para orientar apenas mestrado, e outro pode estar credenciado para orientar mestrado e doutorado. Nesse último caso, adiciona-se a informação de credenciamento duas vezes: uma para mestrado, e outra para doutorado. Os credenciamentos também podem ser editados no formulário do professor. Quando um professor é descredenciado, preenche-se a data de término do credenciamento, e o histórico fica preservado; se ele for credenciado de novo, adiciona-se um novo credenciamento, com a nova data. Dois credenciamentos do mesmo professor no mesmo nível não podem ter períodos que se sobreponham. As orientações antigas dele continuam preservadas, uma vez que ele continua existindo como professor. 
 
+**BANCAS**
+
+Cada registro dessa tela diz que um professor participou da banca de uma matrícula: informa-se a matrícula e o professor. Para uma banca com quatro membros, cadastram-se quatro registros. O mesmo professor não pode constar duas vezes na banca da mesma matrícula. A banca também pode ser preenchida na tela de matrícula, no campo Banca Avaliadora, e é ela que o histórico escolar mostra como composição da banca. A busca avançada filtra por professor.
+
+**COORDENAÇÕES DE PROJETOS**
+
+Registra os projetos com financiamento coordenados pelos professores do programa. Os campos são Título, Ano de Início, Ano de Término, Coordenador (o professor), Tipo de financiamento ("Público" ou "Privado"), Financiador (por exemplo, uma agência de fomento ou o nome de uma empresa) e Valor total. Só o Ano de Término é opcional, e ele não pode ser menor que o Ano de Início.
+
+O professor, com o próprio usuário, cadastra os projetos que coordena: o campo Coordenador já vem preenchido com o nome dele e não pode ser trocado. Ele vê os projetos de todos os professores, mas só altera e exclui os seus. Administrador, coordenação e secretaria cadastram e alteram projetos de qualquer professor.
+
+**AVALIAÇÃO QUADRIENAL - 4N**
+
+Nessa tela cada professor indica os artigos que considera mais relevantes na sua produção do quadriênio, ordenados de 1 a 8. Cada artigo tem:
+
+* Avaliação quadrienal - 4N: o quadriênio a que o artigo se refere. No cadastro de um artigo novo, o campo vem preenchido com o valor da variável quadrennial_period.
+* Professor: o dono da lista.
+* Referência completa e DOI ou ISSN ou Sigla Evento, que a tela sugere copiar do Lattes.
+* Relevância: a posição do artigo na lista, de 1 (o mais relevante) a 8. Um professor não pode repetir a mesma relevância no mesmo quadriênio.
+* Tipo: "Periódico" ou "Conferência".
+* Autores docentes da Pós, Autores discentes da Pós ou egressos (escolhidos entre os professores e alunos cadastrados) e Outros autores, separados por ponto e vírgula.
+* Uma lista de aspectos que justificam a escolha do artigo, para marcar (valor quantitativo do fórum, lista de referência internacional, número de citações, receptividade nacional e internacional, representatividade nacional, contribuição científica, tecnológica, de inovação ou social), um campo de texto para outro aspecto, a justificativa das marcações e um campo livre para outras observações.
+
+Referência completa, DOI ou ISSN ou Sigla Evento, Tipo, Relevância e a justificativa são obrigatórios.
+
+Com o próprio usuário, o professor cadastra artigos em seu nome: os campos Professor e Avaliação quadrienal - 4N aparecem preenchidos e não podem ser alterados por ele. Ele vê os artigos de todos os professores, mas só altera e exclui os seus, inclusive os autores. Administrador, coordenação e secretaria podem escolher o professor e o quadriênio de qualquer artigo. A lista vem ordenada pelo quadriênio, do mais recente ao mais antigo, depois pelo professor e pela relevância.
+
 ## BOLSAS ##
 
 **AGÊNCIAS DE FOMENTO**
