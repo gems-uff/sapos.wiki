@@ -162,6 +162,51 @@ Caixa de texto de uma linha. A configuração tem "Obrigatório", "Valor padrão
 
 Caixa de texto de várias linhas. A configuração tem "Obrigatório", "Valor padrão", "Linhas" e "Colunas", que dão o tamanho da caixa (5 linhas e 40 colunas quando ficam em branco).
 
+# Configurações de Ranking e Seletor de Ranking
+
+Um ranking ordena as candidaturas de um edital por um ou mais campos e distribui entre elas as vagas, separadas por tipo. Ele se monta em duas telas do menu "Seleção". Em "Seletor de Ranking" ficam as condições para ocupar cada tipo de vaga, e em "Configurações de Ranking", a ordenação e as vagas. O edital escolhe quais configurações usa e quando elas são calculadas (veja [Rankings do edital](#rankings-do-edital)). Administrador, coordenação e secretaria usam as duas telas.
+
+## Seletor de Ranking
+
+O seletor tem Nome e Condição, montada com o mesmo editor das condições de comitê (veja [Comitês](#comitês)). Por exemplo, um seletor "Cotista" com a condição de que o campo de cota do formulário tenha a opção de cotista marcada. Sem condição, o seletor aceita qualquer candidato. Um seletor pode ser usado por várias configurações, e excluí-lo exclui também as linhas de processo que o usam, em todas elas.
+
+## Configurações de Ranking
+
+A configuração tem os seguintes campos:
+
+- Nome: também dá nome aos dois resultados que o ranking grava em cada candidatura, "Posição/<Nome>" e "Seletor/<Nome>". Esses resultados podem ser usados como campos em outros rankings, em condições e nos relatórios. Renomear a configuração renomeia os dois, e o que citava o nome antigo deixa de encontrá-los.
+- Precondição: só as candidaturas que satisfazem a condição entram no ranking. Sem precondição, entram todas as candidaturas do edital, em qualquer fase e situação.
+- Em caso de condição inválida: o que acontece quando a precondição ou a condição de um seletor cita um campo que a candidatura não tem. Com "Ignorar", a condição é tratada como falsa. Com "Erro - seletores e precondição", "Erro - apenas em seletores" (o valor inicial) ou "Erro - apenas em precondição", o cálculo para com erro nos casos indicados e trata como falsa a condição dos demais.
+- Em caso de coluna de ranking inexistente: com "Erro" (o valor inicial), o cálculo para quando uma candidatura não tem um campo das colunas de ordenação. Com "Ignorar", essa candidatura fica fora do ranking.
+- Candidato pode ver posição: mostra ao candidato ranqueado, na página da inscrição, um bloco com o nome da configuração, a posição e o seletor.
+- Colunas de ordenação: pelo menos uma. Cada coluna tem Nome, o campo usado, que a tela sugere enquanto se digita e que tem de existir, e Ordem, DESC (do maior para o menor) ou ASC. O ranking ordena pela primeira coluna, desempata pela segunda e assim por diante, na ordem em que as colunas foram cadastradas.
+- Grupos de vagas: cada grupo tem Nome e Vagas. Vagas em branco não limitam.
+- Processo: pelo menos uma linha. Cada linha tem Ordem (reordenada pelas setas), Vagas, Grupo, Seletor de Ranking e Passada (1 quando não preenchida). A tela lembra que, com as vagas em branco, o processo consome as do grupo e que, com o grupo em branco, as vagas do processo são independentes. O Grupo é digitado e tem de ser o nome exato de um dos grupos de vagas ("Processo com grupo ... que não existe nos grupos de vagas").
+
+O campo das colunas de ordenação é lido conforme o tipo. Número vazio ou que não é número conta como zero, e a parte depois da vírgula se perde ("8,5" conta como 8). Texto é comparado caractere a caractere, e não em ordem alfabética: maiúsculas vêm antes de minúsculas, e letras acentuadas depois das sem acento. Data vazia ou inválida conta como campo inexistente.
+
+O cálculo segue estes passos:
+
+1. Separa as candidaturas que passam pela precondição e as ordena pelas colunas.
+2. Percorre as passadas em ordem crescente. Em cada passada, percorre as candidaturas ainda sem posição, na ordem do ranking, e põe cada uma na primeira linha de processo daquela passada, pela Ordem, que ainda tem vaga e cujo seletor ela satisfaz. Uma linha tem vaga enquanto não esgotou as próprias Vagas nem as do grupo. A candidatura que não cabe em nenhuma linha fica para a passada seguinte.
+3. Dá a cada candidatura posicionada um número de posição, que continua de uma passada para a outra. Quem entra na segunda passada fica depois de todos os da primeira.
+4. Grava em cada candidatura a posição e o nome do seletor, com "/2", "/3" e assim por diante quando a passada não é a primeira.
+
+Candidatos empatados em todas as colunas recebem a mesma posição quando entram pela mesma linha, e a posição seguinte pula tantos números quantos forem eles. Se o empate acontece na última vaga, todos os empatados entram, além das vagas, e o excesso é descontado do grupo na passada seguinte.
+
+Por exemplo, numa configuração com o grupo Geral, de 3 vagas, o grupo PcD, de 1 vaga, a coluna Nota em DESC e as linhas de processo abaixo:
+
+| Ordem | Seletor | Vagas | Grupo | Passada |
+|---|---|---|---|---|
+| 1 | Ampla concorrência (sem condição) | 2 | Geral | 1 |
+| 2 | Cotista | 1 | Geral | 1 |
+| 3 | PcD | 1 | PcD | 1 |
+| 4 | Ampla concorrência (sem condição) | | Geral | 2 |
+
+Com seis candidatos de notas 100, 90 (cotista), 80 (pessoa com deficiência), 70, 60 e 50, a primeira passada põe os dois primeiros na linha 1, porque ela vem antes da de cotistas e ainda tinha vaga, e o terceiro na linha 3. O de nota 70 não satisfaz os seletores das linhas com vaga e fica para a segunda passada, que lhe dá a vaga do grupo Geral não usada pela linha 2. As posições ficam 1, 2, 3 e 4, com os seletores "Ampla concorrência", "Ampla concorrência", "PcD" e "Ampla concorrência/2". Os candidatos de nota 60 e 50 ficam sem posição.
+
+O ícone de cópia duplica uma configuração com colunas, grupos, processos e precondição, mantendo o mesmo nome. A configuração usada em algum edital não pode ser excluída.
+
 # Criação de edital de seleção
 
 A coordenação ou a secretaria cadastra o edital na página "Editais" do menu "Seleção", pela opção "Criar Edital de Seleção". O edital tem os seguintes campos:
