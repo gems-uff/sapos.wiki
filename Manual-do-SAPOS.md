@@ -280,7 +280,7 @@ Notificações são mensagens de email automáticas enviadas pelo SAPOS. Algumas
 * Envio de email a cada vez que uma etapa é concluída. São notificados o aluno e o orientador. 
 * Envio de email a cada vez que uma prorrogação é aprovada. São notificados o aluno e o orientador. 
 
-É possível também criar notificações específicas usando as consultas SQL criadas na tela anterior. Essas notificações podem ser enviadas em situações onde deseja-se avisar o aluno de algum prazo ou exigência. As notificações têm uma periodicidade. Elas podem ser enviadas diariamente, semanalmente, mensalmente ou semestralmente. É possível também definir o offset do envio (por exemplo, uma notificação mensal com offset de 5
+É possível também criar notificações específicas usando as consultas SQL criadas na tela anterior. Essas notificações podem ser enviadas em situações onde deseja-se avisar o aluno de algum prazo ou exigência. As notificações têm uma periodicidade. Elas podem ser enviadas diariamente, semanalmente, mensalmente, semestralmente ou anualmente; com a frequência Manual, só são enviadas quando alguém usa a ação "Enviar agora". É possível também definir o offset do envio (por exemplo, uma notificação mensal com offset de 5
 será enviada no dia 5 de cada mês). Pode-se também definir o deslocamento da data da consulta. Esse deslocamento atua em cima da variável data_consulta que tem que ser adicionada em consultas que serão usadas em notificações. Abaixo colocamos um exemplo para facilitar o entendimento. 
 
 Na tela de CONSULTAS, criar uma consulta SQL da seguinte forma: 
@@ -302,13 +302,13 @@ Note o uso da variável :data_consulta. Essa consulta retorna todos os alunos qu
 
 Na tela de NOTIFICAÇÕES, demos um título para a notificação "COORD: Alunos ainda não desligados". Escolhemos frequência mensal, Offset da notificação = 17, Offset da consulta = -2M. Esse offset é de 2 meses. Isso significa que, ao fazer a consulta, a variável :data_consulta será decrescida de 2 meses. Isso faz com que o sistema busque os alunos que pediram banca a dois meses atrás. Além disso, o offset da notificação diz que a mensagem de notificação será enviada sempre no dia 17 de cada mês. 
 
-Para completar o cadastro, é preciso também configurar o template do destinatário. No nosso caso, estamos enviando para dois destinatários:
+Para completar o cadastro, é preciso também configurar os templates, escritos na linguagem Liquid (campo "Formato do Template"). Templates no formato ERB, de versões anteriores, não podem mais ser criados nem alterados: para mudar um deles, converta-o para Liquid e troque o formato. Primeiro, o template do destinatário. No nosso caso, estamos enviando para dois destinatários:
 
 ```
-<%= User.where(:role_id => 2).map(&:email).join(';') %>; secretaria.pos@ic.uff.br 
+{% emails Coordenação %}; secretaria.pos@ic.uff.br 
 ```
 
-Esse código seleciona os emails dos usuários que têm papel de coordenador no sistema (role_id = 2), além do email secretaria.pos@ic.uff.br. 
+A tag `emails` seleciona os emails dos usuários que têm o papel Coordenação no sistema, separados por ponto e vírgula, e a eles se soma o email secretaria.pos@ic.uff.br. 
 
 Por último, é necessário preencher o template do assunto do email (no nosso caso será "Alunos ainda não desligados"), e o template do corpo do email, que é mostrado abaixo.
 
@@ -317,16 +317,18 @@ Prezado Coordenador,
 
 Informamos que os seguintes alunos pediram banca há mais de 45 dias, mas ainda não foram desligados no SAPOS:
 
-<% records.each do |record| %>
- - <%= record['name'] %> (<%= record['email'] %>)  
-<% end %>
+{% for record in records %}
+ - {{ record.name }} ({{ record.email }})
+{% endfor %}
 ```
+
+Em instalações novas, essa notificação já vem cadastrada, com frequência Manual, junto com uma versão mais completa da consulta e outros exemplos.
 
 Nesse caso, escolhemos a opção de enviar um email único contendo a lista com todos os nomes de alunos que foram retornados pela consulta. Pode-se também enviar um email individual para cada resultado. Por exemplo, para notificar o aluno de que o prazo dele para pedido de banca termina dentro de X tempo. 
 
 A monografia de projeto final de João Felipe e Luis Vieira detalha melhor o uso de notificações. Vale ressaltar que, quando foi produzido, ainda não havia a separação de consultas e notificações (tudo era cadastrado na mesma tela, a de notificações).  
 
-Para impedir o envio de notificações, basta criar a variável redirect_email na tela de variáveis, e deixá-la sem valor nenhum. Pode-se também colocar um endereço de email como valor dessa variável. Nesse caso, as notificações são todas enviadas para esse email de redirecionamento, independente de quem seria o destinatário original. Para que as notificações sejam enviadas para o destinatário original, a variável redirect_email não deve existir.
+Para impedir o envio de notificações, basta criar a variável redirect_email na tela de variáveis, e deixá-la sem valor nenhum; vazia, ela também impede os emails de conta de usuário, como convites e troca de senha. Em instalações novas, a variável já vem criada e vazia, e é preciso excluí-la (ou preenchê-la) para que o SAPOS envie emails. Pode-se também colocar um endereço de email como valor dessa variável. Nesse caso, as notificações são todas enviadas para esse email de redirecionamento, independente de quem seria o destinatário original. Para que as notificações sejam enviadas para o destinatário original, a variável redirect_email não deve existir.
 
 ## BUGS CONHECIDOS ##
 
