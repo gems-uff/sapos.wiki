@@ -8,6 +8,29 @@ As funcionalidades do SAPOS estão agrupadas por afinidade em diversas abas. Aba
 
 Para cada tipo de informação mantida pelo SAPOS existe uma opção de busca simples. Em algumas telas mais importantes, existe a opção de busca avançada que é capaz de cruzar diversas informações. Sempre que essa opção existir para alguma tela, ela estará explicitada abaixo. 
 
+## PRINCIPAL ##
+
+**PÁGINA INICIAL**
+
+A página que aparece depois do login depende do papel do usuário. Administrador, coordenação, secretaria e professor vão para a tela de Pendências. O aluno vai para a página de uma das suas matrículas cujo tipo de matrícula tem **Com usuário** marcado: a que não tem desligamento e, entre essas, a de admissão mais recente. No menu Principal do aluno aparece um item para cada uma dessas matrículas, com o número da matrícula. Usuário com papel desconhecido vê só uma mensagem de boas-vindas.
+
+A página da matrícula mostra ao aluno o nome, a data de admissão e a área de concentração, e abaixo os blocos Desligamento, Disciplinas, Orientações, Etapas, Prorrogações, Trancamentos e Bolsas, cada um quando há registro daquele tipo. O bloco Declarações aparece sempre e oferece o boletim, o histórico (depois da defesa aprovada) e as declarações marcadas como "Pode ser gerada pelo aluno" (veja DECLARAÇÕES, em Informativos). Enquanto o período de inscrição ou de ajustes estiver aberto e a matrícula não tiver desligamento, a página traz também o link para a inscrição online em disciplinas. Se a matrícula estiver trancada no semestre, aparece no lugar do link um aviso para procurar a secretaria. A inscrição online está descrita no [Manual de Inscrição Online em Disciplinas](https://github.com/gems-uff/sapos/wiki/Manual-de-Inscrição-Online-em-Disciplinas).
+
+**PAPEL EM USO**
+
+Um usuário pode ter mais de um papel, mas o SAPOS aplica as permissões de um papel por vez. Quem tem dois ou mais papéis escolhe o papel em uso numa lista no cabeçalho, à direita. Ao trocar, o sistema volta à página inicial, já com as permissões e o menu do papel escolhido.
+
+**PENDÊNCIAS**
+
+A tela de Pendências reúne o que espera uma ação do usuário. Cada lista abaixo só aparece quando tem algum item, e cada uma tem um link para a tela completa correspondente. Sem nenhuma, a tela mostra "Nenhuma pendência encontrada.".
+
+* Pedidos de inscrição dos orientandos com alguma disciplina na situação Solicitada. Aparece para o professor.
+* Pedidos de inscrição em disciplina nas situações Solicitada e Válida, à espera da efetivação. Aparece para coordenação e secretaria.
+* Turmas do semestre corrente com algum aluno na situação Incompleto, contando só as disciplinas cujo tipo tem "Aparecer no QH" marcado. A lista começa a aparecer sete dias antes da Data de Fim do Período Letivo cadastrada no quadro de horários do semestre, e mostra em vermelho a Data Limite para Lançamento de Notas. Coordenação e secretaria veem todas as turmas. O professor vê as próprias, e só quando a variável professor_login_can_post_grades permite que ele lance notas.
+* Candidaturas de processo seletivo cuja fase atual espera uma avaliação do próprio usuário. Aparece para administrador, coordenação, secretaria e professor.
+
+O fluxo dos pedidos de inscrição está no [Manual de Inscrição Online em Disciplinas](https://github.com/gems-uff/sapos/wiki/Manual-de-Inscrição-Online-em-Disciplinas), e o das candidaturas no [Manual de Seleção de Alunos](https://github.com/gems-uff/sapos/wiki/Manual-de-Seleção-de-Alunos).
+
 ## ALUNOS ##
 
 **NÍVEIS**
