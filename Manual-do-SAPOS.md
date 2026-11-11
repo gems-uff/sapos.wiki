@@ -363,6 +363,12 @@ As variáveis multiple_advisor_points e single_advisor_points influenciam no cá
 
 O nível do programa na CAPES, impresso no histórico dos alunos, deixou de ser uma variável: ele é cadastrado, com o período de vigência, na tela Configurações > Conceito CAPES.
 
+**CONCEITO CAPES**
+
+Registra o conceito do programa na CAPES ao longo do tempo. Cada registro tem Nível (o conceito), Portaria (opcional), Data de início e Data de fim. A Data de fim fica em branco enquanto o conceito estiver em vigor. Dois registros não podem ter períodos sobrepostos ("Já existe um conceito CAPES que se sobrepõe a este período"), mas o conceito seguinte pode começar na mesma data em que o anterior termina, porque o dia da Data de fim já não pertence ao registro.
+
+Os documentos da matrícula usam o conceito em vigor na data de defesa. O histórico imprime o nível no campo CONCEITO CAPES, e o histórico e o boletim imprimem a portaria, entre parênteses, ao lado do nome do curso. Na busca, o campo "Ativo?" separa os registros em vigor hoje dos demais. A tela é acessível a administrador e coordenação.
+
 ## INFORMATIVOS ##
 
 **CONSULTAS** 
