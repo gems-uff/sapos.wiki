@@ -120,13 +120,13 @@ Para separar os professores que são credenciados dos que não são, deve-se cad
 
 **BANCAS**
 
-Cada registro dessa tela diz que um professor participou da banca de uma matrícula: informa-se a matrícula e o professor. Para uma banca com quatro membros, cadastram-se quatro registros. O mesmo professor não pode constar duas vezes na banca da mesma matrícula. A banca também pode ser preenchida na tela de matrícula, no campo Banca Avaliadora, e é ela que o histórico escolar mostra como composição da banca. A busca avançada filtra por professor.
+Cada registro dessa tela, com a matrícula e o professor, diz que esse professor participou da banca daquela matrícula. Para uma banca com quatro membros, cadastram-se quatro registros. O mesmo professor não pode constar duas vezes na banca da mesma matrícula. A banca também pode ser preenchida na tela de matrícula, no campo Banca Avaliadora, e é ela que o histórico escolar mostra como composição da banca. A busca avançada filtra por professor.
 
 **COORDENAÇÕES DE PROJETOS**
 
 Registra os projetos com financiamento coordenados pelos professores do programa. Os campos são Título, Ano de Início, Ano de Término, Coordenador (o professor), Tipo de financiamento ("Público" ou "Privado"), Financiador (por exemplo, uma agência de fomento ou o nome de uma empresa) e Valor total. Só o Ano de Término é opcional, e ele não pode ser menor que o Ano de Início.
 
-O professor, com o próprio usuário, cadastra os projetos que coordena: o campo Coordenador já vem preenchido com o nome dele e não pode ser trocado. Ele vê os projetos de todos os professores, mas só altera e exclui os seus. Administrador, coordenação e secretaria cadastram e alteram projetos de qualquer professor.
+O professor, com o próprio usuário, cadastra os projetos que coordena, e o campo Coordenador já vem preenchido com o nome dele, sem poder ser trocado. Ele vê os projetos de todos os professores, mas só altera e exclui os seus. Administrador, coordenação e secretaria cadastram e alteram projetos de qualquer professor.
 
 **AVALIAÇÃO QUADRIENAL - 4N**
 
@@ -142,7 +142,7 @@ Nessa tela cada professor indica os artigos que considera mais relevantes na sua
 
 Referência completa, DOI ou ISSN ou Sigla Evento, Tipo, Relevância e a justificativa são obrigatórios.
 
-Com o próprio usuário, o professor cadastra artigos em seu nome: os campos Professor e Avaliação quadrienal - 4N aparecem preenchidos e não podem ser alterados por ele. Ele vê os artigos de todos os professores, mas só altera e exclui os seus, inclusive os autores. Administrador, coordenação e secretaria podem escolher o professor e o quadriênio de qualquer artigo. A lista vem ordenada pelo quadriênio, do mais recente ao mais antigo, depois pelo professor e pela relevância.
+Quando o professor cadastra um artigo com o próprio usuário, os campos Professor e Avaliação quadrienal - 4N aparecem preenchidos e não podem ser alterados por ele. Ele vê os artigos de todos os professores, mas só altera e exclui os seus, inclusive os autores. Administrador, coordenação e secretaria podem escolher o professor e o quadriênio de qualquer artigo. A lista vem ordenada pelo quadriênio, do mais recente ao mais antigo, depois pelo professor e pela relevância.
 
 ## BOLSAS ##
 
@@ -438,7 +438,7 @@ Essa tela lista os emails que o SAPOS enviou, do mais recente para o mais antigo
 
 Os emails de conta de usuário (convite, confirmação, troca e recuperação de senha, desbloqueio) não passam por essa lista. Quando a variável redirect_email está vazia, o SAPOS não envia nada e também não registra nada aqui. Quando ela desvia uma mensagem para o endereço de redirecionamento, a coluna Para mostra esse endereço, e o corpo começa com "Originalmente para", seguido dos destinatários originais.
 
-A tela é só de consulta: nada se cria, altera ou exclui nela. É acessível a administrador, coordenação e secretaria.
+A tela é só de consulta, sem criação, alteração ou exclusão, e é acessível a administrador, coordenação e secretaria.
 
 **DECLARAÇÕES**
 
@@ -448,9 +448,9 @@ Uma declaração é um documento em PDF cujo texto sai de um template preenchido
 * Pode ser gerada pelo aluno: com essa opção marcada, a declaração passa a ser oferecida ao aluno na página da matrícula e ao professor no Visualizar da matrícula. Ela só pode ser marcada se a consulta tiver um único parâmetro, chamado matricula_aluno.
 * Consulta: a consulta cujo resultado alimenta o texto.
 * Formato do Template e Template do Corpo: o texto da declaração, em Liquid. Ao lado do campo, o formulário lista as variáveis, filtros e tags disponíveis. As colunas da consulta cujo valor é o mesmo em todas as linhas do resultado podem ser escritas no texto pelo nome, como `{{ nome_da_coluna }}`, e `records` percorre todas as linhas. Como nas notificações, templates ERB não podem mais ser criados nem alterados.
-* Validade (meses): quantos meses a declaração vale a partir da emissão. Só tem efeito quando o documento é assinado por Código QR (veja CONFIGURAÇÕES DE DOCUMENTOS); o rodapé então informa "Documento válido até" e a data. Em branco, a declaração não expira. Numa declaração nova, o campo vem preenchido com a validade da configuração de documentos usada em declarações.
+* Validade (meses): quantos meses a declaração vale a partir da emissão. Só tem efeito quando o documento é assinado por Código QR (veja CONFIGURAÇÕES DE DOCUMENTOS), e nesse caso o rodapé informa "Documento válido até" e a data. Em branco, a declaração não expira. Numa declaração nova, o campo vem preenchido com a validade da configuração de documentos usada em declarações.
 
-Há três caminhos para gerar o PDF. Na tela de declarações, o ícone Simular de cada declaração abre os parâmetros da consulta: preenchidos os valores e clicado Simular, o SAPOS mostra o resultado da consulta, uma pré-visualização do texto e, quando a consulta retorna alguma linha, um ícone que gera o PDF. No Visualizar de uma matrícula, o bloco Declarações reúne o boletim, o histórico e as declarações marcadas como "Pode ser gerada pelo aluno", já com o número daquela matrícula. Administrador, coordenação e secretaria escolhem ali, para cada documento, entre gerar sem assinatura ("Sem ass."), com assinatura manual ("Ass. manual") ou com assinatura por QR code ("Ass. QR Code"). Os demais usuários veem só "Gerar", e o documento sai com o tipo de assinatura da configuração de documentos. O aluno encontra o mesmo bloco na página da própria matrícula (veja PÁGINA INICIAL). Se a consulta não retornar nada para a matrícula, o SAPOS avisa que não há dados para gerar a declaração e orienta o aluno a procurar a secretaria.
+Há três caminhos para gerar o PDF. Na tela de declarações, o ícone Simular de cada declaração abre os parâmetros da consulta. Preenchidos os valores e clicado Simular, o SAPOS mostra o resultado da consulta, uma pré-visualização do texto e, quando a consulta retorna alguma linha, um ícone que gera o PDF. No Visualizar de uma matrícula, o bloco Declarações reúne o boletim, o histórico e as declarações marcadas como "Pode ser gerada pelo aluno", já com o número daquela matrícula. Administrador, coordenação e secretaria escolhem ali, para cada documento, entre gerar sem assinatura ("Sem ass."), com assinatura manual ("Ass. manual") ou com assinatura por QR code ("Ass. QR Code"). Os demais usuários veem só "Gerar", e o documento sai com o tipo de assinatura da configuração de documentos. O aluno encontra o mesmo bloco na página da própria matrícula (veja PÁGINA INICIAL). Se a consulta não retornar nada para a matrícula, o SAPOS avisa que não há dados para gerar a declaração e orienta o aluno a procurar a secretaria.
 
 Quem não é administrador, coordenação ou secretaria recebe o boletim, o histórico e as declarações com a marca d'água "DOCUMENTO PARA USO INTERNO E SEM VALOR OFICIAL", exceto quando o documento é assinado por Código QR.
 
