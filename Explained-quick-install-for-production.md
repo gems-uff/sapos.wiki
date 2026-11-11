@@ -43,13 +43,15 @@ $ git checkout <version>
 Now, here's something that we have not done in the development guide: generate a key (a secret token) that allows sessions for the application to be verified against a known secure key to prevent tampering. To do that, you should execute:
 
 ```bash
-$ bundle exec rake secret
+$ bundle exec rails secret
 ```
+
+This command needs the gems, which are only installed further below. Before that, `ruby -rsecurerandom -e 'puts SecureRandom.hex(64)'` prints the same kind of key — it is what `rails secret` runs.
 
 Then, you shall create an environment variable with this value in the operating system user account that runs Rails. This environment variable should be named SECRET_KEY_BASE. This is usually done in Unix environments by adding the following line to the .profile file in the home of the Rails user:
 
 ```bash
-export SECRET_KEY_BASE=<the key generated with _bundle exec rake secret_>
+export SECRET_KEY_BASE=<the key generated with _bundle exec rails secret_>
 ```
 
 This is a good moment to also add to .profile the environment variable that informs that we intend to run Sapos in production:
