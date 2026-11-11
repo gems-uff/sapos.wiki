@@ -238,9 +238,9 @@ Aqui pode-se cadastrar as etapas realizadas. É preciso informar a matrícula, o
 
 **LINHAS DE PESQUISA**
 
-Cada linha de pesquisa pertence a uma área de pesquisa. Ela tem nome (único), área de pesquisa, os professores da linha e a marcação "Linha de Pesquisa Ativa". Professores e disciplinas também podem ser ligados às linhas nos próprios formulários, e o Visualizar da linha mostra os professores e as disciplinas ligados a ela. Linha desativada, ou de área desativada, deixa de ser oferecida na escolha de linhas desses formulários.
+Cada linha de pesquisa pertence a uma área de pesquisa. Ela tem nome (único), área de pesquisa, os professores da linha e a marcação "Linha de Pesquisa Ativa". Professores e disciplinas também podem ser ligados às linhas nos próprios formulários, e o Visualizar da linha mostra os professores e as disciplinas ligados a ela. A escolha de linhas desses formulários deveria deixar de oferecer linha desativada, ou de área desativada, mas hoje esse filtro não funciona ([issue #722](https://github.com/gems-uff/sapos/issues/722)).
 
-Na matrícula, o campo Linha de Pesquisa tem de pertencer à Área de Concentração escolhida. Se a matrícula tiver linha e nenhuma área, o SAPOS preenche a área com a da linha.
+Na matrícula, o campo Linha de Pesquisa tem de pertencer à Área de Concentração escolhida. Se a matrícula tiver linha e nenhuma área, o SAPOS preenche a área com a da linha. A lista de Área de Concentração oferece só as áreas ativas, e a de Linha de Pesquisa oferece as linhas ativas da área escolhida, ou as linhas ativas de todas as áreas ativas enquanto nenhuma área foi escolhida. Ao trocar a área, a lista de linhas se refaz, e a linha escolhida antes sai da seleção. Na edição de uma matrícula cuja área ou linha foi desativada depois, a lista acrescenta a área ou a linha gravada, que continua selecionada. Essa linha desativada continua na lista mesmo depois da troca de área, e salvar com ela e com outra área é recusado ("Área de Concentração deve ser correspondente à area da linha de pesquisa selecionada").
 
 _Busca Avançada:_ pode-se buscar por nome, área de pesquisa e professor.
 
