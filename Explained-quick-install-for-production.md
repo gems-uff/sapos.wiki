@@ -27,6 +27,7 @@ To make this tutorial quick, we'll assume that you already have the following in
 
 * Apache
 * Passenger
+* MariaDB/MySQL, with the client development headers (the `mysql2` gem is a native extension and compiles against them; on Debian/Ubuntu, `libmariadb-dev`)
 
 With that said, we can proceed smoothly. :)
 
@@ -97,19 +98,18 @@ We suggest that you use **MariaDB/MySQL** for the production environment. The da
 $ cp config/database.yml.example config/database.yml
 ```
 
-The example keeps development and test on SQLite and ends with a commented MariaDB/MySQL block. Uncomment it and fill the `production` (and, optionally, `production_read_only`) environment with your database, user and password, so it looks like this:
+The example keeps every environment on SQLite and ends with a commented MariaDB/MySQL block. Replace the SQLite `production` block with the commented one and fill it (and, optionally, `production_read_only`) with your database, user and password, so it looks like this:
 
 ```yml
 production:
   adapter: mysql2
   encoding: utf8mb4
   collation: utf8mb4_unicode_ci
-  reconnect: false
   database: <your database>
-  pool: 5
   username: <your user>
   password: <your password>
   socket: /var/run/mysqld/mysqld.sock
+  pool: 5
 ```
 
 `encoding` is the character set (`utf8mb4` is full UTF-8) and `collation` is the comparison and sorting rule. Use `utf8mb4_unicode_ci` (case- and accent-insensitive) so the database matches what the application and the test suite expect. Additionally, it is possible to add a `production_read_only` environment with a username that only has read access for custom queries and notifications. If you do not set it, SAPOS will use the production environment.
