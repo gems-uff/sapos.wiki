@@ -420,6 +420,54 @@ A monografia de projeto final de João Felipe e Luis Vieira detalha melhor o uso
 
 Para impedir o envio de notificações, basta criar a variável redirect_email na tela de variáveis, e deixá-la sem valor nenhum; vazia, ela também impede os emails de conta de usuário, como convites e troca de senha. Em instalações novas, a variável já vem criada e vazia, e é preciso excluí-la (ou preenchê-la) para que o SAPOS envie emails. Pode-se também colocar um endereço de email como valor dessa variável. Nesse caso, as notificações são todas enviadas para esse email de redirecionamento, independente de quem seria o destinatário original. Para que as notificações sejam enviadas para o destinatário original, a variável redirect_email não deve existir.
 
+**NOTIFICAÇÕES ENVIADAS**
+
+Essa tela lista os emails que o SAPOS enviou, do mais recente para o mais antigo, com as colunas Notificação, Para, Assunto, Corpo e Data de Execução. O Visualizar de cada email mostra também os nomes dos Anexos. Entram na lista as mensagens das notificações cadastradas e as automáticas: de notas, etapas, prorrogações, orientações, inscrição online em disciplinas e processo seletivo. Na coluna Notificação, a mensagem de uma notificação cadastrada traz o título dela, com link. As automáticas, e as de notificação que já foi excluída, trazem "Notificação Síncrona ou Assíncrona Removida".
+
+Os emails de conta de usuário (convite, confirmação, troca e recuperação de senha, desbloqueio) não passam por essa lista. Quando a variável redirect_email está vazia, o SAPOS não envia nada e também não registra nada aqui. Quando ela desvia uma mensagem para o endereço de redirecionamento, a coluna Para mostra esse endereço, e o corpo começa com "Originalmente para", seguido dos destinatários originais.
+
+A tela é só de consulta: nada se cria, altera ou exclui nela. É acessível a administrador, coordenação e secretaria.
+
+**DECLARAÇÕES**
+
+Uma declaração é um documento em PDF cujo texto sai de um template preenchido com o resultado de uma consulta da tela CONSULTAS. Ao cadastrar uma declaração, informa-se:
+
+* Nome da Declaração.
+* Pode ser gerada pelo aluno: com essa opção marcada, a declaração passa a ser oferecida ao aluno na página da matrícula e ao professor no Visualizar da matrícula. Ela só pode ser marcada se a consulta tiver um único parâmetro, chamado matricula_aluno.
+* Consulta: a consulta cujo resultado alimenta o texto.
+* Formato do Template e Template do Corpo: o texto da declaração, em Liquid. Ao lado do campo, o formulário lista as variáveis, filtros e tags disponíveis. As colunas da consulta cujo valor é o mesmo em todas as linhas do resultado podem ser escritas no texto pelo nome, como `{{ nome_da_coluna }}`, e `records` percorre todas as linhas. Como nas notificações, templates ERB não podem mais ser criados nem alterados.
+* Validade (meses): quantos meses a declaração vale a partir da emissão. Só tem efeito quando o documento é assinado por Código QR (veja CONFIGURAÇÕES DE DOCUMENTOS); o rodapé então informa "Documento válido até" e a data. Em branco, a declaração não expira. Numa declaração nova, o campo vem preenchido com a validade da configuração de documentos usada em declarações.
+
+Há três caminhos para gerar o PDF. Na tela de declarações, o ícone Simular de cada declaração abre os parâmetros da consulta: preenchidos os valores e clicado Simular, o SAPOS mostra o resultado da consulta, uma pré-visualização do texto e, quando a consulta retorna alguma linha, um ícone que gera o PDF. No Visualizar de uma matrícula, o bloco Declarações reúne o boletim, o histórico e as declarações marcadas como "Pode ser gerada pelo aluno", já com o número daquela matrícula. Administrador, coordenação e secretaria escolhem ali, para cada documento, entre gerar sem assinatura ("Sem ass."), com assinatura manual ("Ass. manual") ou com assinatura por QR code ("Ass. QR Code"). Os demais usuários veem só "Gerar", e o documento sai com o tipo de assinatura da configuração de documentos. O aluno encontra o mesmo bloco na página da própria matrícula (veja PÁGINA INICIAL). Se a consulta não retornar nada para a matrícula, o SAPOS avisa que não há dados para gerar a declaração e orienta o aluno a procurar a secretaria.
+
+Quem não é administrador, coordenação ou secretaria recebe o boletim, o histórico e as declarações com a marca d'água "DOCUMENTO PARA USO INTERNO E SEM VALOR OFICIAL", exceto quando o documento é assinado por Código QR.
+
+Administrador e coordenação cadastram, alteram e excluem declarações. A secretaria simula e gera, mas não cria, altera nem exclui.
+
+**DOCUMENTOS ASSINADOS**
+
+Todo PDF gerado com assinatura por Código QR fica registrado nessa tela, seja histórico, boletim, declaração, quadro de horários ou relatório. O QR code e o endereço impressos no rodapé do documento abrem o arquivo guardado pelo SAPOS, sem pedir login, para que qualquer pessoa confira o original.
+
+A lista mostra Gerado por, Nome do Arquivo, Identificador (o código que aparece no endereço do documento), Data de Criação e Data de Expiração, que traz "Invalidado" no lugar da data quando o documento foi invalidado. Cada documento tem ações para baixar o arquivo e para invalidá-lo. Invalidado ou expirado, o documento deixa de abrir pelo QR code, que passa a mostrar "Documento invalidado ou expirado". No próprio dia da Data de Expiração, o documento ainda abre. Os registros não podem ser excluídos. A edição muda apenas a Data de Expiração, e o texto de validade já impresso no documento continua o mesmo.
+
+A ação "Gerar Documento Assinado" cria um documento avulso, assinado por Código QR, a partir de quatro campos: Nome do Arquivo (o SAPOS acrescenta ".pdf" se faltar), Título do Documento (vem preenchido com "DECLARAÇÃO"), Corpo do Documento e Validade (meses). A Validade vem preenchida com a da configuração de documentos usada em declarações, e em branco o documento não expira. O documento usa o cabeçalho dessa mesma configuração.
+
+A tela é acessível a administrador, coordenação e secretaria.
+
+**CONFIGURAÇÕES DE DOCUMENTOS**
+
+Essa tela, acessível só ao administrador, define o cabeçalho e o tipo de assinatura dos PDFs que o SAPOS gera. Cada configuração tem:
+
+* Nome.
+* Logo, Escala, X e Y: a imagem que aparece à direita do cabeçalho, o tamanho dela e a posição dentro do quadro. Sem logo, o SAPOS usa a imagem que vem com o sistema.
+* Header: o texto do cabeçalho, à esquerda do logo.
+* Tipo de Assinatura: "Sem Assinatura" imprime no rodapé apenas a data e a hora da geração; "Manual" imprime o local e a data, um aviso sobre a validade do documento e uma linha para a assinatura do coordenador; "Código QR" imprime o QR code, a data e a hora da assinatura e o endereço do documento, e registra o documento em DOCUMENTOS ASSINADOS.
+* Validade (meses): só pode ser preenchida com o tipo de assinatura Código QR. Em branco, os documentos não expiram.
+* Usar em relatórios, Usar no histórico, Usar no boletim, Usar no quadro de horários e Usar em declarações: os documentos a que a configuração se aplica. "Relatórios" são os PDFs gerados pelo botão "Gerar Relatório" das buscas, as pautas de turma e os relatórios de editais de seleção. Os documentos avulsos de DOCUMENTOS ASSINADOS seguem a configuração de declarações.
+* Prioridade: quando mais de uma configuração está marcada para o mesmo documento, vale a de maior prioridade.
+
+O botão Visualizar do formulário gera um PDF de amostra com os valores que estão na tela, antes de salvar. Na lista, o ícone de cópia duplica uma configuração existente.
+
 ## BUGS CONHECIDOS ##
 
 Existe um bug conhecido, relacionado ao subform do active_scaffold. Ele se manifesta escondendo campos relacionados a outras tabelas. Por exemplo, na tela de matrícula, o campo nome da turma que relaciona aquela matrícula com as disciplinas que já cursou às vezes desaparece da tela. Para contornar esse tipo de problema, normalmente basta entrar na tela de disciplinas/inscrições, e voltar à tela de matrícula. Os campos aparecem novamente, e pode-se continuar usando o sistema sem problemas. Esse bug está em nossa lista de prioridades a serem resolvidas.
