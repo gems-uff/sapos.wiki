@@ -215,7 +215,15 @@ Aqui pode-se cadastrar as etapas realizadas. É preciso informar a matrícula, o
 
 **ÁREAS DE PESQUISA**
 
-Áreas de pesquisa do programa de pós-graduação. Usamos esse cadastro para vincular as disciplinas obrigatórias de área. No futuro, teremos também a ligação de professores com as áreas de pesquisa. 
+Áreas de pesquisa do programa de pós-graduação. Usamos esse cadastro para vincular as disciplinas obrigatórias de área. Cada área tem nome, código, os professores que atuam nela e a marcação "Área de Pesquisa Ativa". Os professores também podem ser ligados às áreas no formulário do professor. Na matrícula, a área aparece como Área de Concentração. Quando a matrícula tem orientador, o SAPOS só aceita a Área de Concentração que for uma das áreas de algum dos orientadores. 
+
+**LINHAS DE PESQUISA**
+
+Cada linha de pesquisa pertence a uma área de pesquisa. Ela tem nome (único), área de pesquisa, os professores da linha e a marcação "Linha de Pesquisa Ativa". Professores e disciplinas também podem ser ligados às linhas nos próprios formulários, e o Visualizar da linha mostra os professores e as disciplinas ligados a ela. Linha desativada, ou de área desativada, deixa de ser oferecida na escolha de linhas desses formulários.
+
+Na matrícula, o campo Linha de Pesquisa tem de pertencer à Área de Concentração escolhida. Se a matrícula tiver linha e nenhuma área, o SAPOS preenche a área com a da linha.
+
+_Busca Avançada:_ pode-se buscar por nome, área de pesquisa e professor.
 
 **TIPOS DE DISCIPLINAS**
 
@@ -256,6 +264,10 @@ Pode-se lançar inscrições informando a matrícula, turma, situação, nota e 
 **ALOCAÇÕES**
 
 As alocações informam o horário e sala onde uma determinada turma será ministrada. É possível cadastrar essa informação diretamente na tela de turma. 
+
+**PEDIDOS DE INSCRIÇÃO E PEDIDOS DE INSCRIÇÃO EM DISCIPLINA**
+
+Essas duas telas acompanham a inscrição online em disciplinas. Pedidos de Inscrição lista o pedido que o aluno fez para um semestre, e Pedidos de Inscrição em Disciplina lista cada disciplina pedida, com a situação Solicitada, Válida, Inválida ou Efetivada. Os pedidos nascem da página do aluno, e nenhum papel os cria nem os exclui por essas telas. A validação pelo orientador e a efetivação pela secretaria estão descritas no [Manual de Inscrição Online em Disciplinas](https://github.com/gems-uff/sapos/wiki/Manual-de-Inscrição-Online-em-Disciplinas).
 
 ## FORMAÇÃO ##
 
