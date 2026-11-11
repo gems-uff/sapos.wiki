@@ -102,6 +102,8 @@ Seleção, Radio, Checkbox Múltiplo e Formações oferecem ao candidato uma lis
 
 A seguir os tipos de campos são apresentados. Os tipos Consolidação e Email não aparecem na tela de formulários: eles existem só nos formulários de consolidação, descritos em [Consolidações](#consolidações).
 
+![<pré-visualização de um formulário de inscrição com campos HTML, Grupo, Campo de Aluno, Cidade, Estado, País, Logradouro, Número, Número, Seleção, Checkbox Múltiplo, Radio, Texto, Data, Texto longo, Formações, Arquivo e Checkbox Único>](https://github.com/gems-uff/sapos/blob/master/wiki/selecao-tipos-campo.png)
+
 ## Arquivo
 
 O candidato vê um botão para escolher um arquivo do computador. A configuração tem "Obrigatório" e "Extensões permitidas", lista em que cada extensão entra por "Adicionar extensão", escrita como termina o nome do arquivo (por exemplo, `.pdf`). O arquivo pode ter até 15 MB ("não pode ser maior do que 15MB"). Com extensões cadastradas, o SAPOS recusa o arquivo cujo nome não termina por uma delas ("possui extensão inválida. Opções permitidas: ..."). Quando nenhuma extensão foi cadastrada, valem documentos, imagens, áudio, vídeo e arquivos compactados: pdf, doc, docx, odt, rtf, txt, xls, xlsx, jpg, jpeg, png, gif, webp, heic, mp3, m4a, ogg, opus, mp4, mov, webm, zip, rar, 7z, tar.gz e tgz. A tela oferece também "Popular extensões permitidas com SQL", mas a conferência do arquivo usa só a lista digitada.
@@ -183,6 +185,8 @@ O modelo tem Nome, Descrição e os campos, com as colunas Ordem, Campo, Descri�
 - Consolidação: o campo "Código", escrito em [Liquid](https://shopify.dev/docs/api/liquid/), produz o valor que fica gravado. "Tipo do resultado" (Número, Texto ou Data) diz como esse valor é comparado em condições e rankings. O código enxerga `process` (o edital), `application` (a candidatura), `fields`, com o valor de cada campo da candidatura pelo nome, como em `{{ fields["Nome"] }}`, e `committees`, a lista dos formulários individuais preenchidos pelos membros na fase. A ajuda da tela traz exemplos de média e mediana de um campo dos formulários individuais: `{{- committees | avg: 'Nota' -}}` e `{{- committees | median: 'Nota' -}}`.
 - Email: "Template do Destinatário" (que vem com `{{ application.email }}`), "Template do Assunto" e "Template do Corpo", todos obrigatórios e com as mesmas variáveis. O email sai no momento da consolidação, e o campo guarda o destinatário, o assunto e o corpo enviados.
 
+![<modelo de consolidação com três campos do tipo Consolidação e a configuração do campo Nota final aberta, com o código Liquid>](https://github.com/gems-uff/sapos/blob/master/wiki/selecao-consolidacao-modelo.png)
+
 Os dois tipos têm também "Condição", no editor descrito em [Comitês](#comitês). Com a condição falsa, o campo não é calculado nem enviado e recebe o valor "[Pulou]". Os campos são calculados na Ordem, e cada um já enxerga em `fields` o resultado dos anteriores.
 
 O "Formato do template" oferece Liquid e, conforme o tipo, Ruby ou ERB, mas o SAPOS não aceita criar nem alterar campo nos dois últimos ("Não é possível fazer alterações em template ERB ou Ruby. Converta para Liquid e altere o formato"). Os campos antigos nesses formatos continuam sendo executados.
@@ -203,6 +207,8 @@ Os membros são usuários do SAPOS. O subformulário Membros tem cinco botões:
 - "Adicionar toda coordenação" e "Adicionar toda secretaria": os usuários com esses papéis.
 
 Os botões só acrescentam linhas ao formulário, e nada é gravado até o comitê ser salvo. Eles não descartam quem já é membro, e o mesmo usuário pode ficar em duas linhas.
+
+![<formulário de comitê com três membros e os botões que acrescentam usuários>](https://github.com/gems-uff/sapos/blob/master/wiki/selecao-comite.png)
 
 As Condições dizem quais candidaturas o comitê avalia. O comitê sem condição avalia todas as candidaturas das fases a que está ligado. O mesmo editor de condições aparece nas fases, nos modelos de consolidação e nos rankings. O "Modo" da raiz pode ser "Nenhuma", "Condição", "E" ou "Ou". "E" e "Ou" reúnem várias condições, acrescentadas por "Adicionar condição", que podem ser, por sua vez, outros "E" e "Ou". "E" exige todas, e "Ou", pelo menos uma. Cada condição simples tem:
 
@@ -232,6 +238,8 @@ A página "Fases" do menu "Seleção" cadastra as etapas de avaliação, pela op
 
 Os formulários individual, compartilhado e de candidato são escolhidos entre os do tipo "Formulário", e a consolidação, entre os modelos de consolidação. As marcas de edição e de visibilidade valem conforme a fase em que a candidatura está no momento. O ícone de cópia duplica uma fase com os comitês e as condições.
 
+![<formulário de fase com formulário individual, consolidação, marcas de edição e visibilidade, condição de aprovação e comitê>](https://github.com/gems-uff/sapos/blob/master/wiki/selecao-fase.png)
+
 Quando uma candidatura entra numa fase, os avaliadores dela são os membros de todos os comitês da fase cujas condições a candidatura satisfaz. O SAPOS cria então as pendências da fase: uma "Individual" para cada avaliador, se a fase tem formulário individual, uma "Compartilhado" para cada avaliador, se tem formulário compartilhado, e uma "Candidato", se tem formulário de candidato. A pendência passa de "Pendente" a "Realizado" quando o formulário correspondente é enviado, e a compartilhada se resolve para todos os avaliadores de uma vez. Sem nenhum comitê cuja condição a candidatura satisfaça, a pendência fica sem avaliador e aparece como "Sem comitê válido" em Gerenciar Fases. A escolha dos avaliadores é refeita para as candidaturas ainda não consolidadas na fase sempre que se altera um comitê, um membro, uma condição, a fase ou a ligação entre fase e comitê. Mudar as respostas da candidatura não refaz a escolha.
 
 Ao consolidar a fase, cada candidatura passa por estes passos:
@@ -251,6 +259,8 @@ Um ranking ordena as candidaturas de um edital por um ou mais campos e distribui
 
 O seletor tem Nome e Condição, montada com o mesmo editor das condições de comitê (veja [Comitês](#comitês)). Por exemplo, um seletor "Cotista" com a condição de que o campo de cota do formulário tenha a opção de cotista marcada. Sem condição, o seletor aceita qualquer candidato. Um seletor pode ser usado por várias configurações, e excluí-lo exclui também as linhas de processo que o usam, em todas elas.
 
+![<seletor de ranking com uma condição E que reúne duas condições>](https://github.com/gems-uff/sapos/blob/master/wiki/selecao-seletor-ranking.png)
+
 ## Configurações de Ranking
 
 A configuração tem os seguintes campos:
@@ -263,6 +273,8 @@ A configuração tem os seguintes campos:
 - Colunas de ordenação: pelo menos uma. Cada coluna tem Nome, o campo usado, que a tela sugere enquanto se digita e que tem de existir, e Ordem, DESC (do maior para o menor) ou ASC. O ranking ordena pela primeira coluna, desempata pela segunda e assim por diante, na ordem em que as colunas foram cadastradas.
 - Grupos de vagas: cada grupo tem Nome e Vagas. Vagas em branco não limitam.
 - Processo: pelo menos uma linha. Cada linha tem Ordem (reordenada pelas setas), Vagas, Grupo, Seletor de Ranking e Passada (1 quando não preenchida). A tela lembra que, com as vagas em branco, o processo consome as do grupo e que, com o grupo em branco, as vagas do processo são independentes. O Grupo é digitado e tem de ser o nome exato de um dos grupos de vagas ("Processo com grupo ... que não existe nos grupos de vagas").
+
+![<configuração de ranking com precondição, colunas de ordenação, grupos de vagas e linhas de processo>](https://github.com/gems-uff/sapos/blob/master/wiki/selecao-configuracao-ranking.png)
 
 O campo das colunas de ordenação é lido conforme o tipo. Número vazio ou que não é número conta como zero, e a parte depois da vírgula se perde ("8,5" conta como 8). Texto é comparado caractere a caractere, e não em ordem alfabética: maiúsculas vêm antes de minúsculas, e letras acentuadas depois das sem acento. Data vazia ou inválida conta como campo inexistente.
 
@@ -308,25 +320,39 @@ A coordenação ou a secretaria cadastra o edital na página "Editais" do menu "
 
 Cada linha do subformulário Fases tem Fase, escolhida entre as cadastradas na tela de [Fases](#fases), Data de início, Data de fim, Permitir parcial? e Ordem, que dá a sequência em que as candidaturas percorrem as fases. A tela avisa que as datas de fases servem só para controle e não interferem na consolidação. A data de início decide qual fase vem escolhida ao abrir Gerenciar Fases: a última, na ordem, que já começou. "Permitir parcial?" vem marcado e está descrito em [Consolidação de fases](#consolidação-de-fases). A escolha da fase depende do acesso à tela de Fases, que a secretaria não tem.
 
+![<formulário de edital com datas, modelos de formulário e de carta, quantidade de cartas, marcas, dados da matrícula e os subformulários Fases e Rankings>](https://github.com/gems-uff/sapos/blob/master/wiki/selecao-edital-formulario.png)
+
 A lista de editais mostra Ano, Semestre, Nome, URL, as três datas, Inscritos (as inscrições já enviadas) e Aberto. A URL é um link para a página pública do edital e, depois da data de fim, vem seguida de "(Fechado)". Cada edital tem os ícones "Gerenciar Fases", "Rankings", "Resumo das Inscrições", "Relatório Completo de Inscrições", "Relatório Completo em .xls" e o de cópia, que cria um edital novo com os mesmos campos, fases e rankings. O Visualizar do edital lista as candidaturas.
+
+![<lista de editais, com um aberto e dois fechados, e os ícones de cada edital>](https://github.com/gems-uff/sapos/blob/master/wiki/selecao-editais-lista.png)
 
 # Uso por candidatos
 
 A página pública de inscrições fica em `<endereço do SAPOS>/admissions`, sem login. Ela tem o título "Processos seletivos", diz quantos processos estão abertos e mostra, para cada edital aberto e visível, o nome, o link "Iniciar processo seletivo" e o prazo (a data de fim). Abaixo, a área "Recuperar inscrição em andamento" pede o Email e o Código de Identificação e abre a inscrição pelo botão "Buscar". O link "Esqueci meu código de identificação" troca o pedido do código pelo envio dele ao email, e "Usar código de identificação" volta ao pedido. Quando a instalação usa reCAPTCHA, as telas públicas pedem a confirmação dele.
 
+![<página pública Processos seletivos, com um edital aberto e a área Recuperar inscrição em andamento>](https://github.com/gems-uff/sapos/blob/master/wiki/selecao-processos-publicos.png)
+
 Em edital com "Fluxo com sessão", a página do edital pede Nome Completo e Email em "Informações básicas" e tem o botão "Iniciar inscrição". O SAPOS envia o código de identificação ao email e mostra "Enviamos o código de identificação para ... Informe-o abaixo para continuar a inscrição.", já com o formulário de recuperação aberto e o email preenchido. Digitado o código, abre o formulário da inscrição. Os links "Recuperar inscrição em andamento" e "Criar nova inscrição" alternam entre as duas partes da página. Em edital sem fluxo com sessão, "Iniciar processo seletivo" leva direto ao formulário.
 
+![<página de um edital com fluxo com sessão, pedindo Nome Completo e Email em Informações básicas>](https://github.com/gems-uff/sapos/blob/master/wiki/selecao-inicio-inscricao.png)
+
 O formulário da inscrição traz o título do edital e os campos do modelo de formulário. Quando o edital pede cartas, vem depois a seção "Cartas de Recomendação", com a quantidade mínima e a máxima e, para cada indicação, Email do Indicado, Nome do Indicado e Telefone do Indicado. O email do indicado novo ou alterado tem de ser um endereço válido. Os links "Adicionar carta" e "Remover carta" somem quando a quantidade chega ao máximo ou ao mínimo. O botão de envio diz "Enviar inscrição" na primeira vez e "Modificar inscrição" nas seguintes. Se algo estiver errado, a tela lista os erros sob "Não foi possível prosseguir com a inscrição".
+
+![<seção Cartas de Recomendação do formulário da inscrição, com uma indicação e o link Adicionar carta>](https://github.com/gems-uff/sapos/blob/master/wiki/selecao-formulario-cartas.png)
 
 Enviada a inscrição, o SAPOS manda ao candidato o email "Inscrição realizada", com o código e o link da inscrição, e, a cada modificação, o email "Inscrição em processo seletivo alterada". Cada indicação nova recebe o email "Carta de recomendação solicitada", com o link para a carta. Em edital sem fluxo com sessão, o candidato volta à lista de processos com o aviso de que o código e o link foram enviados ao email.
 
 A página da inscrição tem o bloco "Inscrição", com a situação ("Inscrição em andamento", "Inscrição realizada (aguardando cartas)" enquanto faltam cartas para o mínimo, ou "Inscrição realizada"), o Código de Identificação, o Nome Completo e o Email. Logo abaixo vem o link que a situação permite: "Continuar inscrição", enquanto ela não foi enviada e o período de inscrição está aberto; "Modificar inscrição", até a data limite de edição; ou "Preencher formulário de ..." e "Editar formulário de ...", quando a fase em que a candidatura está tem formulário de candidato (veja [Fases](#fases)). Os blocos seguintes mostram os rankings e os formulários de fase que o candidato pode ver, o bloco "Dados", com as respostas, e o bloco "Cartas de Recomendação", com o nome, o email e o telefone de cada indicado e a situação da carta (Aguardando ou Recebida).
+
+![<página da inscrição vista pelo candidato, com os blocos Inscrição, Dados e Cartas de Recomendação>](https://github.com/gems-uff/sapos/blob/master/wiki/selecao-pagina-inscricao.png)
 
 O código de identificação, a recuperação pelo email e a troca de email da inscrição estão descritos no item 3 da [Descrição resumida do processo](#descrição-resumida-do-processo).
 
 # Uso por quem deve enviar carta de recomendação
 
 O indicado recebe o email "Carta de recomendação solicitada", que diz quem pediu a carta e para qual edital e traz um link próprio, sem login. A página "Carta de Recomendação" mostra o candidato ("Preencher carta de recomendação para"), o indicado ("Carta solicitada a") e o processo seletivo, seguidos dos campos do modelo de carta e do botão "Enviar carta". Enviada a carta, o SAPOS volta à lista de processos com "Carta enviada com sucesso!", e a indicação passa a Recebida na página do candidato. O mesmo link reabre a carta com o aviso "Esta carta já foi enviada. O formulário abaixo pode ser usado para atualizá-la.".
+
+![<página Carta de Recomendação aberta pelo link do indicado, com o candidato, o indicado, o processo seletivo e os campos do modelo de carta>](https://github.com/gems-uff/sapos/blob/master/wiki/selecao-carta-recomendacao.png)
 
 O link funciona enquanto o edital aceita inscrições ou modificações, até a data limite de edição. Depois disso, ou com um link que não existe, a página avisa que o processo está fechado ou que a carta não existe.
 
@@ -343,6 +369,8 @@ As colunas são:
 - Cartas de Recomendação: os nomes dos indicados que já enviaram a carta, entre os três primeiros, seguidos de uma barra e do total de indicações.
 - Fase: "Pré-candidatura" enquanto o candidato não enviou o formulário, "Candidatura" depois do envio e antes da primeira fase, ou o nome da fase em que a candidatura está.
 - Situação: Aprovado, Reprovado, Cancelado ou Erro, seguida da razão quando há uma, ou "Pendente" quando o próprio usuário tem pendência na fase atual da candidatura. Depois do mapeamento, a situação ganha " - Com aluno" ou " - Com matrícula".
+
+![<lista de candidaturas de dois editais em fases e situações diferentes, com as ações avançadas à mostra>](https://github.com/gems-uff/sapos/blob/master/wiki/selecao-candidaturas-lista.png)
 
 A busca tem os campos Edital de Seleção, Fase, Código de Identificação, Nome Completo, Email, Preenchido (o formulário de inscrição foi enviado), Pendência de comitê (alguma pendência ainda aberta na fase atual, de qualquer avaliador), Situação e Mapeamento ("Com aluno", "Com matrícula" e "Com aluno sem matrícula"). Na Situação, "-" encontra as candidaturas sem situação em que o usuário não tem pendência, e "Pendente", as que esperam o próprio usuário. Um trecho do código encontra a candidatura pelo identificador, e o código completo só a encontra quando digitado inteiro.
 
@@ -362,6 +390,8 @@ A tela de edição mostra a fase atual e, quando existem, os alunos já cadastra
 
 Na fase atual, o avaliador preenche o próprio formulário individual e o compartilhado. O formulário individual dos outros avaliadores só aparece quando a fase tem "Comitê pode ver preenchimento de formulário individual de outros membros" marcado, e não pode ser alterado. O formulário de candidato só é alterado pelo avaliador quando a fase tem "Comitê pode editar candidato?".
 
+![<tela de edição da candidatura vista por um avaliador, com o formulário de inscrição, os formulários individuais dos outros membros e o próprio formulário individual a preencher>](https://github.com/gems-uff/sapos/blob/master/wiki/selecao-candidatura-avaliacao.png)
+
 Ao salvar, o SAPOS envia juntos todos os formulários que a tela deixou o avaliador alterar e confere cada um. Se todos passam, as pendências correspondentes passam a "Realizado", e a candidatura sai da lista de Pendências do avaliador. Se algum falha, nada é marcado, e a tela aponta o erro.
 
 ## Edição de candidaturas
@@ -369,6 +399,8 @@ Ao salvar, o SAPOS envia juntos todos os formulários que a tela deixou o avalia
 As ações de gestão de cada candidatura ficam escondidas atrás do ícone "Avançado", na linha da candidatura, ou do link "Exibir ações avançadas", no topo da lista, que as mostra em todas as linhas. São elas "Excluir", para administrador e coordenação, e "Cancelar candidatura", "Desfazer última consolidação" e "Editar especial", para administrador, coordenação e secretaria. Desfazer depende de "Equipe pode desfazer consolidação" marcado no edital e está descrita em [Consolidação de fases](#consolidação-de-fases).
 
 "Editar especial" é a edição total da candidatura e depende de "Equipe pode editar" marcado no edital. Ela vale para a candidatura em qualquer fase e situação, inclusive a pré-candidatura e a já consolidada, e deixa alterar todos os formulários: a inscrição, as cartas, os formulários de todas as fases já percorridas e os resultados dos rankings. Cada formulário traz, em vermelho, a caixa "Habilitar formulário nesta submissão", que vem desmarcada e deixa os campos dele desabilitados. Ao salvar, só os formulários com a caixa marcada são gravados e conferidos, e só eles resolvem pendências. Pela edição especial, a equipe também preenche a carta que o recomendador ainda não enviou. O resultado de ranking alterado aqui é substituído no próximo cálculo do ranking.
+
+![<edição especial de uma candidatura, com a caixa Habilitar formulário nesta submissão desmarcada e os campos desabilitados>](https://github.com/gems-uff/sapos/blob/master/wiki/selecao-editar-especial.png)
 
 O email da candidatura só muda pela edição especial. Fora dela, a tela mostra o email como texto, e o campo sincronizado com ele fica somente leitura, com a dica "O e-mail da candidatura só é alterado por quem tem a edição total da candidatura.". Quando ele muda, o código de identificação é renovado, mantendo os seis primeiros caracteres, e o candidato recebe no endereço novo a mensagem de inscrição alterada, com o código novo. Quando muda o email de uma indicação cuja carta ainda não foi enviada, o recomendador recebe no endereço novo o pedido de carta com um link novo, e o antigo deixa de funcionar. O email da indicação cuja carta já foi enviada não muda. A indicação que a equipe acrescenta não gera email nesse momento: o pedido sai quando o candidato enviar a inscrição de novo. A correção que a equipe faz no nome, no email ou no telefone de uma indicação passa também para os campos da carta sincronizados com eles. Corrigir o email da candidatura cancela a troca de email que o candidato tenha pedido e ainda não confirmado.
 
@@ -384,9 +416,13 @@ A consolidação fecha uma fase: decide, para cada candidatura, se ela segue par
 - Uma linha para cada tipo de pendência que a fase tem: "Formulário não preenchido", em Candidatura, e "Pendência individual de comitê", "Pendência compartilhada de comitê", "Pendência de candidato" e "Com comitê incompleto", nas fases. Cada linha escolhe o que fazer com as candidaturas que têm aquela pendência: "Manter na fase" (o valor inicial), "Consolidar mesmo assim", "Reprovar candidatura na fase" ou "Cancelar candidatura".
 - O botão "Consolidar fase".
 
+![<Gerenciar Fases de um edital na fase de avaliação, com a linha de pendência individual, as quantidades por situação e a lista das candidaturas da fase>](https://github.com/gems-uff/sapos/blob/master/wiki/selecao-gerenciar-fases.png)
+
 A consolidação alcança as candidaturas da fase escolhida que ainda não foram consolidadas, isto é, sem situação ou na situação Erro. As que têm pendência seguem a escolha da linha correspondente. Reprovar e cancelar mudam só a situação, sem passar pela consolidação, e "Manter na fase" as deixa como estão. As demais são consolidadas como descrito em [Fases](#fases). Na consolidação de "Candidatura", toda inscrição enviada é aprovada. As candidaturas aprovadas passam à fase seguinte do edital, sem situação, e ganham as pendências dela. A aprovada que não encontra comitê que a avalie passa mesmo assim e entra no bloco "Comitê incompleto". Se a condição de algum comitê citar campo inexistente, a candidatura fica na situação Erro, na fase anterior. Na última fase do edital, a candidatura aprovada fica Aprovado nessa fase.
 
 O resultado tem o título "Consolidação da fase: ..." e se divide em blocos: "Erros na consolidação", com o aviso "Verifique o formulário de homologação da fase" e o motivo de cada erro, "Comitê incompleto", com o aviso "Nenhum comitê satisfaz condições para avaliar os seguintes candidatos", "Continuaram na mesma fase", "Reprovados", "Cancelados" e "Aprovados", cada um com o número de candidaturas. Sem "Mostrar alterações", a página fecha e uma mensagem reúne esses números. Com a marca, cada bloco traz a tabela das candidaturas, com Código de Identificação, Nome Completo e Email.
+
+![<resultado da consolidação da fase Candidatura com Mostrar alterações marcado, com a tabela das candidaturas aprovadas>](https://github.com/gems-uff/sapos/blob/master/wiki/selecao-resultado-consolidacao.png)
 
 A consolidação de uma fase do edital com "Permitir parcial?" desmarcado é recusada, antes de qualquer mudança, nos seguintes casos:
 
@@ -413,6 +449,8 @@ O ranking com fase marcada é calculado na consolidação dessa fase, depois que
 
 O ícone "Rankings" da lista de editais abre uma página com a lista "Ranking", das configurações do edital, e o botão "Calcular ranking". O cálculo grava os resultados e mostra uma tabela com Código de Identificação, Nome Completo, Email, Posição e Seletor das candidaturas posicionadas, na ordem das colunas de ordenação, que nem sempre é a da posição. Um erro aparece na lista de editais como "Erro ao calcular ranking: ..." seguido do motivo, como `Campo "Nota" usado em Coluna de Ranking não existe`. Se o cálculo falha, os resultados anteriores ficam como estavam.
 
+![<resultado do cálculo de um ranking na lista de editais, com posição e seletor de cada candidatura>](https://github.com/gems-uff/sapos/blob/master/wiki/selecao-rankings-edital.png)
+
 Cada cálculo substitui o anterior: a candidatura que não é mais posicionada perde a posição e o seletor que tinha. Editais que usam a mesma configuração têm resultados independentes.
 
 # Mapeamento para aluno e matrícula
@@ -420,6 +458,8 @@ Cada cálculo substitui o anterior: a candidatura que não é mais posicionada p
 A ação "Mapear para estudante/matrícula" da lista de Candidaturas cria ou atualiza o aluno e a matrícula a partir da candidatura. Ela vale para administrador, coordenação e secretaria, em candidatura de qualquer situação.
 
 Na primeira vez, a página "Mapeamento de ..." mostra, em "Associar aluno(a)", os alunos já cadastrados que coincidem com a candidatura ("Encontrado(a) por CPF", "por email" ou "por CPF e email", com as matrículas de cada um ou "Sem matrícula") e a opção "Novo aluno". A comparação por CPF só acontece quando o formulário de inscrição tem um Campo de Aluno de CPF, e ignora pontos, traço e espaços. A de email ignora maiúsculas e espaços. A caixa "Não criar matrícula" deixa o mapeamento só no aluno. O botão "Abrir formulário de mapeamento" leva ao passo seguinte, que é também o primeiro quando a candidatura já tem aluno.
+
+![<página Mapeamento de uma candidatura com um aluno encontrado por CPF e email>](https://github.com/gems-uff/sapos/blob/master/wiki/selecao-mapeamento.png)
 
 O formulário de mapeamento tem duas áreas. A primeira, "Criar novo aluno", "Associar aluno existente" ou "Editar aluno associado", traz os campos do cadastro de alunos. A segunda, "Criar nova matrícula" ou "Editar matrícula associada", traz os do cadastro de matrículas. Quando o aluno é novo ou acaba de ser associado, os campos vêm preenchidos com as respostas da candidatura:
 
@@ -437,6 +477,8 @@ A lista de editais oferece três relatórios para cada edital, para administrado
 - "Resumo das Inscrições", em PDF: o título "Inscrições para" e o título do edital, as datas de início e de encerramento, o total de inscritos e uma tabela com uma linha por candidatura e as colunas dos grupos marcados "No resumo".
 - "Relatório Completo de Inscrições", em PDF: o mesmo cabeçalho e uma página por candidatura, com todas as seções.
 - "Relatório Completo em .xls", em planilha: uma linha por candidatura e uma coluna por campo. Na configuração padrão, os títulos das seções ficam numa linha acima dos cabeçalhos.
+
+![<Resumo das Inscrições de um edital, em PDF, com as datas, o total de inscritos e uma linha por candidatura>](https://github.com/gems-uff/sapos/blob/master/wiki/selecao-relatorio-resumo.png)
 
 Entram nos relatórios as candidaturas que enviaram o formulário de inscrição. Elas vêm ordenadas pelo primeiro ranking do edital e, em seguida, pelo nome. As que não têm os campos de ordenação vão para o fim. Arquivos enviados aparecem como links. A mesma tabela aparece no Visualizar do edital.
 
