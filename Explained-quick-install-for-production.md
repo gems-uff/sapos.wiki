@@ -170,6 +170,12 @@ Sign in using `admin@change.me` user and `admin` password, and enjoy the applica
 
 > **Reminder**: Go to Configurations and change the email and password of the user `admin@change.me` after signing in. See [SAPOS User Guide](https://github.com/gems-uff/sapos/wiki/Manual-do-SAPOS) for more details on how to do this. 
 
+SAPOS sends e-mail — notifications, user invitations and password resets, the identification code of the admission applications — through `sendmail`: `config/environments/production.rb` sets `delivery_method = :sendmail` with `/usr/sbin/sendmail`, so the server needs a mail transfer agent that provides it. To use an external SMTP server instead, see the [FAQ](FAQ#wiki-external-smtp).
+
+The repository carries addresses of the UFF instance that yours has to replace: the host of the links inside the e-mails (`config.action_mailer.default_url_options` in `config/environments/production.rb`), the recipients of the error e-mails (`exception_recipients`, same file), and the senders (`ActionMailer::Base.default from` and `sender_address` in `config/application.rb`, `config.mailer_sender` in `config/initializers/devise.rb`). These are local changes to tracked files; the [upgrade guide](Upgrading-to-a-new-release) keeps them across versions with `git stash`. The `reply_to` variable, in `Configurações` > `Variáveis`, also comes from the seed with a UFF address.
+
+The seed also creates the `redirect_email` variable **empty**, and while it is empty SAPOS sends none of the e-mails above (only the error e-mails go out). When the instance is ready to send, delete it in `Configurações` > `Variáveis` (or fill it with an address, and every notification goes there instead of to its recipients).
+
 SAPOS also needs a daily maintenance task, `maintenance:run` (`lib/tasks/maintenance.rake`): it sends the notifications that are due, frees the files of expired signed documents and cleans the upload cache. Without it, no scheduled notification is ever sent.
 
 Create the file `/etc/cron.daily/sapos` with the following content: 
