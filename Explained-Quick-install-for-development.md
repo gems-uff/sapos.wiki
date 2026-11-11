@@ -12,7 +12,7 @@ With no further delay, let us proceed!
 * [Configuration](#wiki-configuration)
 
 ## <a name="requirements"/> Requirements
-To make this tutorial quick, we'll assume that you already have **Ruby** installed on your machine, in the version named by the [`.ruby-version`](https://github.com/gems-uff/sapos/blob/main/.ruby-version) file of the repository. We also assume you have wget. 
+To make this tutorial quick, we'll assume that you already have **Ruby** installed on your machine, in the version named by the [`.ruby-version`](https://github.com/gems-uff/sapos/blob/main/.ruby-version) file of the repository.
 
 > Make sure you're using Ruby's correct version. Version managers such as RVM and rbenv read `.ruby-version` on their own, and the `ruby` line of the `Gemfile` refuses any other series.
 
@@ -66,23 +66,8 @@ Then, all you have to do is access `localhost:3000`, sign in using `admin@change
 
 > **Reminder**: Go to Configurations and change the email and password of the user `admin@change.me` after signing in. See [SAPOS User Guide](https://github.com/gems-uff/sapos/wiki/Manual-do-SAPOS) for more details on how to do this. 
 
-If you want to test the Notifications feature of SAPOS, you will also need to follow two steps: 
+If you want to test the e-mails and the Notifications feature of SAPOS, keep in mind that in development nothing leaves your machine: `config/environments/development.rb` hands every message to letter_opener_web, and you read them at `http://localhost:3000/letter_opener`. Two things decide whether a message is produced at all:
 
-1) Log into SAPOS, go to `Configurações`, and then `Variáveis`. Add a variable named `redirect_email`. As the value of this variable, insert an email address that will receive the notifications (if you do not do this, notifications will be sent to their real destinations, which is probably not desirable during development).
+1) The `redirect_email` variable. Log into SAPOS, go to `Configurações`, and then `Variáveis`. The seed already creates `redirect_email`, **empty**, and an empty `redirect_email` stops the e-mails SAPOS sends. Fill it with an e-mail address to have the notifications sent to that address instead of their recipients, or delete the variable to have them go to their real recipients (still captured by letter_opener_web).
 
-2) Create a cron file that runs the maintenance task, which (among other things) sends any pending notifications. The file should be named  `/etc/cron.daily/sapos` and have the following content:
-
-```
-#!/bin/sh
-cd /path/to/your/sapos && bundle exec rails maintenance:run
-```
-
-Remember to replace `/path/to/your/sapos` by the directory where you cloned the project.
-
-Then, add execute permission to the file and make sure it is owned by the root user: 
-
-```bash
-$ cd /etc/cron.daily
-$ chmod 700 sapos
-$ chown root:root sapos
-```
+2) The running server. In development, notifications are only sent from inside `rails server` (`config.should_send_emails` in `config/environments/development.rb`), so trigger one with the `Enviar agora` action in `Informativos` > `Notificações`. The `maintenance:run` task, which the production cron runs, sends nothing in development, and you need no cron here.
