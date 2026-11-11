@@ -55,6 +55,8 @@ _Usuários de Alunos:_ ao criar uma matrícula, se o tipo da matrícula permitir
 
 ![<email de convite para aluno>](https://github.com/gems-uff/sapos/blob/master/wiki/email-convite.png)
 
+O campo de email do aluno aceita mais de um endereço, separados por espaço, vírgula ou ponto e vírgula, e cada endereço novo ou alterado tem de ser válido. O usuário do aluno é criado com o primeiro deles.
+
 Em algumas situações pode ser que uma matrícula fique sem usuário. Isso pode ocorrer pela configuração do tipo de matrícula ter sido feita após a criação da matrícula ou pelo aluno não ter email cadastrado no momento de criação da matrícula. Para criar usuários para essas matrículas de uma vez, existe uma ação no topo da tela de matrícula:
 
 ![<tela de criação de usuários para matrículas>](https://github.com/gems-uff/sapos/blob/master/wiki/criar-usuarios-matriculas.png)
@@ -330,7 +332,7 @@ O papel determina as permissões que aquele usuário terá no sistema. Por defau
 
 Cada usuário tem um email, um nome e um ou mais papéis. Usuários com papel de administrador têm permissão para usar todas as funções do sistema. A coordenação também pode usar quase todas, exceto as telas de Variáveis e de Configurações de Documentos. A secretaria pode cadastrar e alterar os dados acadêmicos, mas não tem acesso às telas de Usuários, Papéis, Variáveis, Templates de Email e Configurações de Documentos (da aba de configurações, vê apenas o Log), e não cria nem altera consultas, notificações e declarações. Ela pode, porém, criar os usuários de alunos pela tela de matrículas. Usuários com papel de professor podem visualizar os dados acadêmicos, mas em geral não podem editá-los. As exceções são os próprios registros de coordenações de projetos e da avaliação quadrienal, a validação dos pedidos de inscrição em disciplinas dos orientandos e, se a variável professor_login_can_post_grades permitir, o lançamento de notas das próprias turmas. Eles podem usar as buscas avançadas e emitir relatórios e pautas. Emitem também o boletim, quando o tipo de matrícula permite ("Professor pode gerar boletim"), e o histórico de matrícula com defesa aprovada. Professor também não tem permissão de ver a aba de configuração. Usuários com papel de aluno acessam a própria matrícula: a inscrição online em disciplinas (veja o [Manual de Inscrição Online em Disciplinas](https://github.com/gems-uff/sapos/wiki/Manual-de-Inscrição-Online-em-Disciplinas)), o boletim, o histórico depois da defesa aprovada e as declarações que o aluno pode gerar. 
 
-Usuários podem alterar Email e Senha na página "Editar perfil", localizada no menu "Principal".
+Usuários podem alterar Email e Senha na página "Editar perfil", localizada no menu "Principal". O email do usuário, novo ou alterado, tem de ser um endereço válido.
 
 **LOG**
 
