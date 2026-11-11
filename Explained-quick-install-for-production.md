@@ -27,7 +27,6 @@ To make this tutorial quick, we'll assume that you already have the following in
 
 * Apache
 * Passenger
-* wget 
 
 With that said, we can proceed smoothly. :)
 
@@ -169,16 +168,16 @@ Sign in using `admin@change.me` user and `admin` password, and enjoy the applica
 
 > **Reminder**: Go to Configurations and change the email and password of the user `admin@change.me` after signing in. See [SAPOS User Guide](https://github.com/gems-uff/sapos/wiki/Manual-do-SAPOS) for more details on how to do this. 
 
-If you want to use the Notifications feature of SAPOS, you will also need to create a cron file that will check whether there are pending notifications to be sent. 
+SAPOS also needs a daily maintenance task, `maintenance:run` (`lib/tasks/maintenance.rake`): it sends the notifications that are due, frees the files of expired signed documents and cleans the upload cache. Without it, no scheduled notification is ever sent.
 
 Create the file `/etc/cron.daily/sapos` with the following content: 
 
 ```
 #!/bin/sh
-wget --spider --no-check-certificate --quiet https://www.foo.com/sapos/notifications/notify
+su - <rails user> -c 'cd /usr/local/sapos && bundle exec rails maintenance:run'
 ```
 
-Remember to replace www.foo.com by your server domain. 
+Remember to replace `<rails user>` by the operating system user that runs Rails. `su -` opens a login shell for that user, which reads the `.profile` where you set `RAILS_ENV` and `SECRET_KEY_BASE`. 
 
 Then, add execute permission to the file and make sure it is owned by the root user: 
 
