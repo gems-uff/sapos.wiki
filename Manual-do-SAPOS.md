@@ -238,7 +238,7 @@ A tela de templates de email pode ser usada para configurar emails enviados pelo
 
 ![<tela de adição de templates>](https://github.com/gems-uff/sapos/blob/master/wiki/email-template.png)
 
-Atualmente existem 15 templates que são usados nas seguintes situações:
+A lista completa de templates aparece nas opções da tela ao clicar em "Adicionar". Entre eles, estão os usados nas seguintes situações:
 
 - Criar etapa: accomplishments:email_to_student, accomplishments:email_to_advisor
 - Criar orientação: advisements:email_to_advisor
@@ -250,21 +250,33 @@ Atualmente existem 15 templates que são usados nas seguintes situações:
 - Criar matrícula para estudante: devise:invitation_instructions
 - Pedir para resetar senha: devise:reset_password_instructions
 - Pedir para desbloquear conta: devise:unlock_instructions
+- Alterar email ou senha da conta: devise:email_changed, devise:password_change
+- Inscrição online em disciplinas: student_enrollments:email_to_student, student_enrollments:email_to_advisor, student_enrollments:removal_email_to_student, student_enrollments:removal_email_to_advisor, enrollment_requests:email_to_student, class_enrollment_requests:email_to_student, class_enrollment_requests:removal_email_to_student
+- Processo seletivo: admissions/admissions:send_token (código de identificação da inscrição), admissions/admissions:recover_tokens (recuperação do código), admissions/apply:email_to_student (inscrição realizada), admissions/apply:edit_email_to_student (inscrição alterada), admissions/apply:request_letter (carta de recomendação solicitada)
 
 
 **VARIÁVEIS**
 
 A tela de variáveis pode ser usada para determinar comportamento específico para algumas funções do SAPOS. Atualmente, as variáveis que podem ser configuradas nessa tela são as seguintes: 
 
-* program_level: nível do programa de pós na CAPES, para ser impresso no histórico dos alunos
 * multiple_advisor_points: indica quantos pontos um orientador deve somar para cada orientação que faz em conjunto com outro professor credenciado
 * single_advisor_points: indica quantos pontos um orientador deve somar para cada orientação que faz sozinho ou em conjunto com outro professor não credenciado 
 * identity_issuing_country: indica o país default de emissão da carteira de identidade dos alunos. Sempre que esse campo do cadastro de alunos for nulo, esse valor será usado
 * class_schedule_text: é um texto que aparece no final do quadro de horários. Como um exemplo, no PGC/UFF usamos "Alunos interessados em cursar disciplinas de Tópicos Avançados devem consultar os respectivos professores antes da matrícula."
 * notification_footer: texto que aparece no rodapé dos emails de notificação enviados pelo SAPOS. 
 * redirect_email: endereço de email para onde as notificações devem ser enviadas, caso não se deseje que elas sejam enviadas para os destinatários originais. Se o valor dessa variável estiver em branco, nenhuma notificação será enviada. Veja explicação específica sobre isso na seção de notificações deste manual. 
+* reply_to: endereço de email para onde vão as respostas dos emails automáticos.
+* minimum_grade_for_approval: nota mínima para aprovação (6,0 se a variável não existir).
+* grade_of_disapproval_for_absence: nota atribuída na reprovação por falta. Tem de ser menor que a nota mínima para aprovação.
+* professor_login_can_post_grades: indica se o professor, com o próprio usuário, pode lançar notas das suas turmas. O valor yes habilita turmas do semestre atual, yes_all_semesters habilita qualquer semestre; qualquer outro valor não habilita.
+* quadrennial_period: período da avaliação quadrienal, usado nos registros da tela Avaliação quadrienal - 4N.
+* instance_name: nome da instalação, exibido no cabeçalho das páginas e na tela de login.
+* enable_advisor_accreditation_validation: ativa a validação de credenciamento de orientadores no nível da matrícula (yes/no).
+* month_year_range, year_semester_range, past_calendar_range e academic_calendar_range: quantos anos para trás e para a frente os campos de mês/ano, de ano/semestre e os calendários oferecem, no formato `anos_para_trás:anos_para_a_frente` (por exemplo, `20:10`).
 
 As variáveis multiple_advisor_points e single_advisor_points influenciam no cálculo da coluna Pontos de Orientação na tela de Professor.   
+
+O nível do programa na CAPES, impresso no histórico dos alunos, deixou de ser uma variável: ele é cadastrado, com o período de vigência, na tela Configurações > Conceito CAPES.
 
 ## INFORMATIVOS ##
 
