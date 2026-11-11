@@ -181,3 +181,28 @@ A coordenação ou a secretaria cadastra o edital na página "Editais" do menu "
 - Fases e Rankings: as fases de avaliação do edital e as classificações calculadas sobre os candidatos, descritas a seguir.
 
 A lista de editais mostra Ano, Semestre, Nome, URL, as três datas, Inscritos (as inscrições já enviadas) e Aberto. A URL é um link para a página pública do edital e, depois da data de fim, vem seguida de "(Fechado)". Cada edital tem os ícones "Gerenciar Fases", "Rankings", "Resumo das Inscrições", "Relatório Completo de Inscrições", "Relatório Completo em .xls" e o de cópia, que cria um edital novo com os mesmos campos, fases e rankings. O Visualizar do edital lista as candidaturas.
+
+# Uso por candidatos
+
+A página pública de inscrições fica em `<endereço do SAPOS>/admissions`, sem login. Ela tem o título "Processos seletivos", diz quantos processos estão abertos e mostra, para cada edital aberto e visível, o nome, o link "Iniciar processo seletivo" e o prazo (a data de fim). Abaixo, a área "Recuperar inscrição em andamento" pede o Email e o Código de Identificação e abre a inscrição pelo botão "Buscar". O link "Esqueci meu código de identificação" troca o pedido do código pelo envio dele ao email, e "Usar código de identificação" volta ao pedido. Quando a instalação usa reCAPTCHA, as telas públicas pedem a confirmação dele.
+
+Em edital com "Fluxo com sessão", a página do edital pede Nome Completo e Email em "Informações básicas" e tem o botão "Iniciar inscrição". O SAPOS envia o código de identificação ao email e mostra "Enviamos o código de identificação para ... Informe-o abaixo para continuar a inscrição.", já com o formulário de recuperação aberto e o email preenchido. Digitado o código, abre o formulário da inscrição. Os links "Recuperar inscrição em andamento" e "Criar nova inscrição" alternam entre as duas partes da página. Em edital sem fluxo com sessão, "Iniciar processo seletivo" leva direto ao formulário.
+
+O formulário da inscrição traz o título do edital e os campos do modelo de formulário. Quando o edital pede cartas, vem depois a seção "Cartas de Recomendação", com a quantidade mínima e a máxima e, para cada indicação, Email do Indicado, Nome do Indicado e Telefone do Indicado. Os links "Adicionar carta" e "Remover carta" somem quando a quantidade chega ao máximo ou ao mínimo. O botão de envio diz "Enviar inscrição" na primeira vez e "Modificar inscrição" nas seguintes. Se algo estiver errado, a tela lista os erros sob "Não foi possível prosseguir com a inscrição".
+
+Enviada a inscrição, o SAPOS manda ao candidato o email "Inscrição realizada", com o código e o link da inscrição, e, a cada modificação, o email "Inscrição em processo seletivo alterada". Cada indicação nova recebe o email "Carta de recomendação solicitada", com o link para a carta. Em edital sem fluxo com sessão, o candidato volta à lista de processos com o aviso de que o código e o link foram enviados ao email.
+
+A página da inscrição tem o bloco "Inscrição", com a situação ("Inscrição em andamento", "Inscrição realizada (aguardando cartas)" enquanto faltam cartas para o mínimo, ou "Inscrição realizada"), o Código de Identificação, o Nome Completo e o Email. Logo abaixo vem o link que a situação permite: "Continuar inscrição", enquanto ela não foi enviada e o período de inscrição está aberto; "Modificar inscrição", até a data limite de edição; ou "Preencher formulário de ..." e "Editar formulário de ...", quando a fase em que a candidatura está tem formulário de candidato (veja [Fases](#fases)). Os blocos seguintes mostram os rankings e os formulários de fase que o candidato pode ver, o bloco "Dados", com as respostas, e o bloco "Cartas de Recomendação", com o nome, o email e o telefone de cada indicado e a situação da carta (Aguardando ou Recebida).
+
+O código de identificação, a recuperação pelo email e a troca de email da inscrição estão descritos no item 3 da [Descrição resumida do processo](#descrição-resumida-do-processo).
+
+# Uso por quem deve enviar carta de recomendação
+
+O indicado recebe o email "Carta de recomendação solicitada", que diz quem pediu a carta e para qual edital e traz um link próprio, sem login. A página "Carta de Recomendação" mostra o candidato ("Preencher carta de recomendação para"), o indicado ("Carta solicitada a") e o processo seletivo, seguidos dos campos do modelo de carta e do botão "Enviar carta". Enviada a carta, o SAPOS volta à lista de processos com "Carta enviada com sucesso!", e a indicação passa a Recebida na página do candidato. O mesmo link reabre a carta com o aviso "Esta carta já foi enviada. O formulário abaixo pode ser usado para atualizá-la.".
+
+O link funciona enquanto o edital aceita inscrições ou modificações, até a data limite de edição. Depois disso, ou com um link que não existe, a página avisa que o processo está fechado ou que a carta não existe.
+
+Enquanto a carta não foi enviada, o candidato pode trocar o email do indicado. O SAPOS gera então um link novo e o manda ao endereço novo, e o link antigo deixa de funcionar. Depois de enviada a carta, o candidato não muda mais o email do indicado. Para pedir a carta a outra pessoa, ele remove a indicação e cria outra.
+
+
+
