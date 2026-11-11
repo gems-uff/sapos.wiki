@@ -73,9 +73,25 @@ _Inscrição em Disciplinas:_ a secretaria pode usar a tela de matrículas para 
 
 _Emissão de Relatório:_ qualquer busca que seja feita na tela de matrículas pode ser materializada em um relatório em PDF que contém o número da matrícula, nome do aluno, data de admissão e data de desligamento. Basta usar o botão "Gerar Relatório" após efetuar uma busca. 
 
+**TRANCAMENTOS**
+
+O trancamento suspende a matrícula por um ou mais semestres. Para cadastrá-lo, informa-se a matrícula, o ano e o semestre em que o trancamento começa e o número de semestres. Os trancamentos também podem ser cadastrados na tela de matrícula. O SAPOS recusa o trancamento que começa antes da data de admissão, o que avança além da data de desligamento de uma matrícula desligada por razão com Julgamento da Tese "Aprovado" e o que cobre um período em que a matrícula já tem inscrição em turma ("existem inscrições no período trancado"). No sentido inverso, também não aceita inscrição em turma de semestre trancado.
+
+Ao salvar um trancamento, os pedidos de inscrição online da matrícula no ano e semestre de início ficam com as disciplinas na situação Inválida. Os prazos das etapas cujo tipo tem "Prorrogar com Trancamentos" marcado crescem tantos semestres quantos forem os trancados. O boletim e o histórico listam os trancamentos sob o título TRANCAMENTOS.
+
+_Busca Avançada:_ pode-se buscar por número de matrícula e pela opção "Atualmente Trancado?", que separa os trancamentos em curso hoje dos demais. Na busca avançada de matrículas, o campo "Possui trancamento?" encontra as matrículas que têm trancamento, e a opção "Atualmente?" ao lado dele restringe a busca às que estão trancadas hoje ou às que não estão.
+
 **RAZÕES DE DESLIGAMENTO** 
 
 Uma matrícula, após certo tempo, terá um desligamento associado. Isso ocorre quando o aluno termina o curso ou quando desiste do curso, por exemplo. As razões de desligamento são configuráveis. Por default, o SAPOS já cria as seguintes razões de desligamento: Defesa, Rendimento, Desistência, Prazo, Especial => Regular. Outras podem ser adicionadas, conforme a necessidade do programa de pós-graduação. Em cada razão de desligamento, é possível escolher se, caso um aluno tenha sido desligado por aquele motivo, o nome do orientador deve ou não aparecer no histórico escolar. Por exemplo, pode ser desejável que o nome do orientador só apareça se o aluno tiver sido desligado por titulação. 
+
+A razão de desligamento tem também o campo Julgamento da Tese, com as opções "Aprovado", "Reprovado" e "--". Professores e alunos só emitem o histórico de matrícula desligada por razão com Julgamento da Tese "Aprovado". Administrador, coordenação e secretaria emitem o de qualquer matrícula.
+
+**DESLIGAMENTOS**
+
+Aqui cadastram-se os desligamentos: matrícula, data (mês e ano), motivo do desligamento (uma das razões de desligamento) e uma observação opcional. O desligamento também pode ser cadastrado na tela de matrícula. O SAPOS recusa o desligamento com data anterior à data de admissão e o de matrícula que tem bolsa ativa na data do desligamento ("possui uma bolsa ativa na data de desligamento"). Se a matrícula tem orientador, ela precisa ter, no mês do desligamento, algum orientador com credenciamento vigente no nível da matrícula. Essa conferência só deixa de ser feita quando a variável enable_advisor_accreditation_validation vale no.
+
+_Busca Avançada:_ pode-se buscar por número de matrícula, nível, data e motivo do desligamento. A busca por data traz os desligamentos dos doze meses que começam no mês informado.
 
 
 ## PROFESSORES ##
