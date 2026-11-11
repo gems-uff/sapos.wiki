@@ -76,15 +76,21 @@ A seguir os tipos de campos são apresentados:
 
 ## Checkbox Múltiplo
 
-## Checkbox Simples
+## Checkbox Único
 
 ## Cidade, Estado, País
+
+## Data
 
 ## Formações
 
 ## Grupo
 
+## HTML
+
 ## Logradouro, Número
+
+## Número
 
 ## Radio
 
