@@ -68,37 +68,99 @@ A figura a seguir exibe o resultado deste formulário pré-configurado:
 
 Note que mesmo com o formulário pré-configurado, é possível adicionar novos campos com a opção "Adicionar campo" ou reordenar os campos existentes.
 
-A seguir os tipos de campos são apresentados:
+A configuração de cada campo abre e fecha pelo ícone de olho da coluna Configuração ("Mostrar configuração" e "Esconder configuração"). Quando falta algo obrigatório na configuração, como as opções de uma seleção, aparece ao lado um ponto de exclamação com o aviso "Há algum problema nas configurações". O ícone "Pré-visualizar" da lista de formulários mostra o formulário como o candidato o verá, e o botão "Testar validações" confere as respostas digitadas ali sem gravar nada ("O formulário está válido"). O ícone de cópia duplica um formulário com todos os campos.
+
+Campos com "Obrigatório" marcado aparecem com um asterisco vermelho ao lado do nome. O navegador confere a maior parte das regras antes do envio, e o SAPOS confere de novo ao receber o formulário. A mensagem de erro começa pelo nome do campo, como em "Nome da mãe não pode ficar em branco".
+
+## Sincronização
+
+A coluna Sincronizar liga um campo a um dado da candidatura ou da indicação de carta. No formulário do tipo "Formulário", as opções são Nome e Email. No do tipo "Carta de Recomendação", são Nome, Email e Telefone (carta). Cada opção pode ser usada por um único campo do formulário.
+
+No formulário de candidatura, o campo sincronizado com Nome define o Nome Completo da candidatura, que aparece na lista de candidaturas, nos relatórios e nos emails. O campo sincronizado com Email define o email da inscrição, para onde vão o código de identificação e os avisos. Quando o formulário abre, os dois campos já vêm preenchidos com o nome e o email que a inscrição tem. Em edital sem "Fluxo com sessão", se o formulário não tiver campo sincronizado com Nome ou com Email, o formulário da inscrição nova mostra no topo as caixas "Nome Completo" e "Email". Em edital com "Fluxo com sessão", o nome e o email vêm da primeira tela e depois só mudam pelo campo sincronizado. A troca de email pelo candidato segue o que diz o item 3 da [Descrição resumida do processo](#descrição-resumida-do-processo).
+
+No formulário de carta, os campos sincronizados vêm preenchidos com o nome, o email e o telefone que o candidato informou ao indicar a pessoa. O que o recomendador escrever neles passa a valer na indicação.
+
+Os campos sincronizados ficam fora das colunas de campos dos relatórios, porque o nome e o email já aparecem nas colunas da candidatura.
+
+O formulário pré-configurado por "Adicionar campos SISPOS/Sucupira/Aluno" já traz o campo Nome sincronizado com Nome e o campo Email sincronizado com Email.
+
+## Opções fixas ou por consulta SQL
+
+Seleção, Radio, Checkbox Múltiplo e Formações oferecem ao candidato uma lista de opções. Na configuração, a lista é digitada item a item ("Opções", com "Adicionar opção"), ou vem de uma consulta SQL, quando se marca "Popular opções com SQL" e se preenche "Opções (SQL)". A consulta retorna um ou dois valores por linha. Com dois, o primeiro é o que o candidato vê e o segundo é o que fica gravado. O SAPOS executa a consulta ao salvar o campo e, se ela der erro, recusa o salvamento com a mensagem do banco de dados. A consulta roda de novo cada vez que o formulário é aberto, e a lista acompanha o que estiver cadastrado no momento.
+
+A seguir os tipos de campos são apresentados. Os tipos Consolidação e Email não aparecem na tela de formulários: eles existem só nos formulários de consolidação, descritos em [Consolidações](#consolidações).
 
 ## Arquivo
 
+O candidato vê um botão para escolher um arquivo do computador. A configuração tem "Obrigatório" e "Extensões permitidas", lista em que cada extensão entra por "Adicionar extensão", escrita como termina o nome do arquivo (por exemplo, `.pdf`). O arquivo pode ter até 15 MB ("não pode ser maior do que 15MB"). Com extensões cadastradas, o SAPOS recusa o arquivo cujo nome não termina por uma delas ("possui extensão inválida. Opções permitidas: ..."). Quando nenhuma extensão foi cadastrada, valem documentos, imagens, áudio, vídeo e arquivos compactados: pdf, doc, docx, odt, rtf, txt, xls, xlsx, jpg, jpeg, png, gif, webp, heic, mp3, m4a, ogg, opus, mp4, mov, webm, zip, rar, 7z, tar.gz e tgz. A tela oferece também "Popular extensões permitidas com SQL", mas a conferência do arquivo usa só a lista digitada.
+
+Depois de enviado, o arquivo aparece como link na visualização da inscrição. Se o SAPOS recusar o envio por algum outro campo, os arquivos escolhidos nessa tentativa não ficam guardados, e a tela avisa "Atenção! Caso algum arquivo tenha sido enviado na última submissão, é necessário selecioná-lo novamente!".
+
 ## Campo de Aluno
+
+Liga a resposta a um atributo do cadastro de alunos, para que o mapeamento da candidatura (veja [Mapeamento para aluno e matrícula](#mapeamento-para-aluno-e-matrícula)) preencha o aluno com ela. Na configuração, "Campo" escolhe o atributo entre os do formulário de alunos, com o nome que ele tem lá (Nome, CPF, Data de nascimento, Nome da mãe e assim por diante). O candidato vê o mesmo componente que a tela de alunos usa para aquele atributo, como a lista de opções de Sexo e o calendário das datas. Na maior parte dos atributos, a única outra configuração é "Obrigatório". Data de nascimento e Data de expedição da identidade seguem a regra do tipo Data.
+
+Cinco atributos têm tratamento próprio. Logradouro, Residência, Naturalidade e Cursos dão lugar a Logradouro\*, Residência\*, Naturalidade\* e Cursos\*, e a configuração avisa "Este campo não possui mapeamento 1:1 para campo de aluno. Pode ser que a importação não esteja implementada ou funcione parcialmente". Residência\* e Naturalidade\* se comportam como o tipo Cidade, Estado, País. Logradouro\*, como Logradouro, Número. Cursos\*, como Formações. A Foto se comporta como Arquivo e aceita sempre arquivos .jpg, além das extensões cadastradas. Para ela, o candidato escolhe entre enviar um arquivo e tirar a foto pela câmera do computador, com os links "Webcam", "Arquivo" e "Tirar foto".
 
 ## Checkbox Múltiplo
 
+Uma caixa de marcar para cada opção, e o candidato marca quantas quiser dentro dos limites. A configuração tem "Quantidade mínima", "Quantidade máxima", "Exibir Verticalmente" (uma opção por linha), a lista de opções e "Opções selecionadas por padrão", que vêm marcadas quando o formulário abre. Quantidade máxima vazia ou zero não limita, e a mínima não pode passar da máxima ("Quantidade mínima não pode ser maior do que quantidade máxima"). Quando o candidato atinge a quantidade máxima, as caixas restantes ficam desabilitadas. Com menos marcações que a mínima, o SAPOS recusa o envio ("precisa ter no mínimo 2 opções selecionadas").
+
 ## Checkbox Único
+
+Uma caixa de marcar, para respostas de sim ou não. A única configuração é "Valor padrão", que faz a caixa vir marcada. Não há obrigatoriedade.
 
 ## Cidade, Estado, País
 
+Três caixas lado a lado, na ordem País, Estado e Cidade. Enquanto o candidato digita, cada caixa sugere os países, estados e cidades cadastrados no SAPOS, mas aceita também o que for digitado fora da lista. A configuração tem "Obrigatório", que exige a cidade, "Estado Obrigatório" e "País Obrigatório".
+
 ## Data
+
+Caixa de texto com calendário, que vai de cem anos atrás a dez anos à frente. A data é escrita no formato DD/MM/AAAA, e outra forma é recusada ("possui formato errado de data. Use DD/MM/YYYY"). A configuração tem "Obrigatório", "Valor padrão" e "Placeholder", um texto de exemplo que aparece apagado dentro da caixa vazia.
 
 ## Formações
 
+Lista de formações acadêmicas que o candidato monta com "Adicionar formação" e "Remover formação". Cada formação tem Nível, Situação, Instituição, Curso, Cidade/Estado, CR ou conceito obtido, Intervalo do CR ou conceito, Data de Início e Data de Fim. Nível e Situação são listas de opções. Instituição e Curso sugerem as instituições e os cursos cadastrados (veja FORMAÇÃO no [Manual do SAPOS](https://github.com/gems-uff/sapos/wiki/Manual-do-SAPOS)), e o curso sugerido é o da instituição digitada. Cidade/Estado tem duas caixas, Estado e Cidade, também com sugestões. Intervalo do CR ou conceito sugere formas como "[0, 10]" e "[F, A]". As datas têm calendário e seguem o formato DD/MM/AAAA.
+
+A configuração tem "Níveis" e "Situações", as opções das duas listas, ambas obrigatórias e cada uma com a alternativa de vir de consulta SQL. Abaixo delas, a tabela Campos tem uma linha por item da formação, com as colunas Esconder (o item some do formulário), Nome (substitui o rótulo do item), Descrição e Obrigatório. No formulário pré-configurado, o campo Formação Escolar usa Cursos\* com os níveis Graduação, Mestrado, Doutorado e Curso e as situações Em andamento e Concluído.
+
+No formulário do candidato, um campo de Formações forma um bloco próprio, com o nome do campo como título.
+
 ## Grupo
+
+Não recebe resposta. O Grupo abre uma seção do formulário, com o nome do campo como título e a descrição logo abaixo, e reúne os campos que vêm depois dele até o próximo Grupo. O candidato recolhe e expande a seção pelos links "Ocultar" e "Mostrar". Não há configuração, e o Grupo não aparece nos relatórios.
 
 ## HTML
 
+Texto fixo no meio do formulário, usado para instruções e avisos. Ele é escrito em HTML na configuração. Ao exibir o texto ao candidato, o SAPOS mantém parágrafos, listas, links, tabelas e imagens e retira scripts, estilos e quadros embutidos (iframe). O campo HTML não aparece na visualização da inscrição nem nos relatórios. O formulário pré-configurado começa por um campo HTML, Introdução, que explica o asterisco dos campos obrigatórios e o email de confirmação.
+
 ## Logradouro, Número
+
+Duas caixas, Logradouro e Número. A configuração tem "Obrigatório", que exige o logradouro, e "Número Obrigatório".
 
 ## Número
 
+Caixa numérica, que aceita valores com casas decimais. A configuração tem "Obrigatório", "Valor padrão" e "Placeholder". O SAPOS recusa o que não for número ("não é um número").
+
 ## Radio
+
+Uma lista de opções em que o candidato escolhe uma só. A configuração tem "Obrigatório", "Exibir Verticalmente" (uma opção por linha), "Valor padrão" e a lista de opções. Marcado "Valor padrão", a caixa ao lado recebe a opção que já vem escolhida quando o formulário abre.
 
 ## Seleção
 
+Uma lista suspensa em que o candidato escolhe uma opção. A configuração tem "Obrigatório", "Valor padrão" e a lista de opções. Com "Valor padrão" desmarcado, a lista abre na primeira opção. Marcado, a caixa ao lado decide como a lista abre:
+
+- com uma das opções, a lista abre nela, e o campo não obrigatório oferece também uma opção em branco;
+- vazia, a lista abre em branco;
+- com um texto que não é opção, como "Selecione", a lista abre mostrando esse texto, que não vale como resposta.
+
 ## Texto
 
+Caixa de texto de uma linha. A configuração tem "Obrigatório", "Valor padrão" e "Placeholder".
+
 ## Texto longo
+
+Caixa de texto de várias linhas. A configuração tem "Obrigatório", "Valor padrão", "Linhas" e "Colunas", que dão o tamanho da caixa (5 linhas e 40 colunas quando ficam em branco).
 
 # Criação de edital de seleção
 
