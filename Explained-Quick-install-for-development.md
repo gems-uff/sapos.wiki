@@ -10,6 +10,7 @@ With no further delay, let us proceed!
 ## Summary
 * [Requirements](#wiki-requirements)
 * [Configuration](#wiki-configuration)
+* [Running the tests](#wiki-tests)
 
 ## <a name="requirements"/> Requirements
 To make this tutorial quick, we'll assume that you already have **Ruby** installed on your machine, in the version named by the [`.ruby-version`](https://github.com/gems-uff/sapos/blob/main/.ruby-version) file of the repository.
@@ -71,3 +72,14 @@ If you want to test the e-mails and the Notifications feature of SAPOS, keep in 
 1) The `redirect_email` variable. Log into SAPOS, go to `Configurações`, and then `Variáveis`. The seed already creates `redirect_email`, **empty**, and an empty `redirect_email` stops the e-mails SAPOS sends. Fill it with an e-mail address to have the notifications sent to that address instead of their recipients, or delete the variable to have them go to their real recipients (still captured by letter_opener_web).
 
 2) The running server. In development, notifications are only sent from inside `rails server` (`config.should_send_emails` in `config/environments/development.rb`), so trigger one with the `Enviar agora` action in `Informativos` > `Notificações`. The `maintenance:run` task, which the production cron runs, sends nothing in development, and you need no cron here.
+
+## <a name="tests"/> Running the tests
+The whole suite runs with:
+
+```bash
+$ bundle exec rspec
+```
+
+It runs on SQLite, from the `test` block of `config/database.yml`, and loads the schema into the test database by itself. The feature specs drive a real browser through Selenium: Firefox by default, or Chrome with `SELENIUM_BROWSER=chrome`. The browser has to be installed; the matching driver comes from the Selenium Manager bundled in `selenium-webdriver`. They run headless; set `BROWSER` to any value to watch the window. Coverage is collected by default, and `SKIP_COVERAGE=1` turns it off.
+
+See [CONTRIBUTING.md](https://github.com/gems-uff/sapos/blob/main/CONTRIBUTING.md) for when a contribution is ready, and `AGENTS.md` for the cases where SQLite and the production MariaDB behave differently.
