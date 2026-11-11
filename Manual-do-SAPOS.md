@@ -232,9 +232,45 @@ Usuários podem alterar Email e Senha na página "Editar perfil", localizada no 
 
 A tela de log registra ações realizadas por usuários nos dados do sistema. Cada inclusão, alteração e exclusão é registrada, caso haja necessidade de auditoria ou de desfazer uma operação indesejada. O sistema de log guarda o valor antigo do dado, caso necessário. 
 
+**TEMPLATES DE EMAIL**
+
+A tela de templates de email pode ser usada para configurar emails enviados pelo SAPOS. Se nenhuma configuração for adicionada, o SAPOS usará emails padrões pré-configurados. Entretanto, é possível adicionar templates próprios clicando em "Adicionar" e selecionando uma das opções de template. Ao selecionar uma opção, o sistema preenche os campos com os emails pré-configurados e permite a alteração.
+
+![<tela de adição de templates>](https://github.com/gems-uff/sapos/blob/master/wiki/email-template.png)
+
+Atualmente existem 15 templates que são usados nas seguintes situações:
+
+- Criar etapa: accomplishments:email_to_student, accomplishments:email_to_advisor
+- Criar orientação: advisements:email_to_advisor
+- Editar inscrição: class_enrollments:email_to_professor, class_enrollments:email_to_student, class_enrollments:email_to_advisor
+- Editar matrícula: class_enrollments:email_to_professor
+- Editar turma: course_classes:email_to_professor
+- Criar prorrogação: deferrals:email_to_student, deferrals:email_to_advisor
+- Criar usuário: devise:confirmation_instructions
+- Criar matrícula para estudante: devise:invitation_instructions
+- Pedir para resetar senha: devise:reset_password_instructions
+- Pedir para desbloquear conta: devise:unlock_instructions
+
+
+**VARIÁVEIS**
+
+A tela de variáveis pode ser usada para determinar comportamento específico para algumas funções do SAPOS. Atualmente, as variáveis que podem ser configuradas nessa tela são as seguintes: 
+
+* program_level: nível do programa de pós na CAPES, para ser impresso no histórico dos alunos
+* multiple_advisor_points: indica quantos pontos um orientador deve somar para cada orientação que faz em conjunto com outro professor credenciado
+* single_advisor_points: indica quantos pontos um orientador deve somar para cada orientação que faz sozinho ou em conjunto com outro professor não credenciado 
+* identity_issuing_country: indica o país default de emissão da carteira de identidade dos alunos. Sempre que esse campo do cadastro de alunos for nulo, esse valor será usado
+* class_schedule_text: é um texto que aparece no final do quadro de horários. Como um exemplo, no PGC/UFF usamos "Alunos interessados em cursar disciplinas de Tópicos Avançados devem consultar os respectivos professores antes da matrícula."
+* notification_footer: texto que aparece no rodapé dos emails de notificação enviados pelo SAPOS. 
+* redirect_email: endereço de email para onde as notificações devem ser enviadas, caso não se deseje que elas sejam enviadas para os destinatários originais. Se o valor dessa variável estiver em branco, nenhuma notificação será enviada. Veja explicação específica sobre isso na seção de notificações deste manual. 
+
+As variáveis multiple_advisor_points e single_advisor_points influenciam no cálculo da coluna Pontos de Orientação na tela de Professor.   
+
+## INFORMATIVOS ##
+
 **CONSULTAS** 
 
-Apenas o administrador do sistema tem acesso a essa tela. Ela permite criar consultas complexas em SQL, que depois podem ser usadas para envio de notificações. As consultas podem ser executadas clicando-se no ícone de grade que aparece ao lado do nome da consulta. Um exemplo de consulta é mostrado na próxima seção (NOTIFICAÇÕES). 
+Essa tela é acessível a administrador, coordenação e secretaria; a secretaria pode executar as consultas, mas não criá-las, alterá-las nem excluí-las. Ela permite criar consultas complexas em SQL, que depois podem ser usadas para envio de notificações. As consultas podem ser executadas clicando-se no ícone de grade que aparece ao lado do nome da consulta. Um exemplo de consulta é mostrado na próxima seção (NOTIFICAÇÕES). 
 
 **NOTIFICAÇÕES**
 
@@ -291,40 +327,6 @@ Nesse caso, escolhemos a opção de enviar um email único contendo a lista com 
 A monografia de projeto final de João Felipe e Luis Vieira detalha melhor o uso de notificações. Vale ressaltar que, quando foi produzido, ainda não havia a separação de consultas e notificações (tudo era cadastrado na mesma tela, a de notificações).  
 
 Para impedir o envio de notificações, basta criar a variável redirect_email na tela de variáveis, e deixá-la sem valor nenhum. Pode-se também colocar um endereço de email como valor dessa variável. Nesse caso, as notificações são todas enviadas para esse email de redirecionamento, independente de quem seria o destinatário original. Para que as notificações sejam enviadas para o destinatário original, a variável redirect_email não deve existir.
-
-**TEMPLATES DE EMAIL**
-
-A tela de templates de email pode ser usada para configurar emails enviados pelo SAPOS. Se nenhuma configuração for adicionada, o SAPOS usará emails padrões pré-configurados. Entretanto, é possível adicionar templates próprios clicando em "Adicionar" e selecionando uma das opções de template. Ao selecionar uma opção, o sistema preenche os campos com os emails pré-configurados e permite a alteração.
-
-![<tela de adição de templates>](https://github.com/gems-uff/sapos/blob/master/wiki/email-template.png)
-
-Atualmente existem 15 templates que são usados nas seguintes situações:
-
-- Criar etapa: accomplishments:email_to_student, accomplishments:email_to_advisor
-- Criar orientação: advisements:email_to_advisor
-- Editar inscrição: class_enrollments:email_to_professor, class_enrollments:email_to_student, class_enrollments:email_to_advisor
-- Editar matrícula: class_enrollments:email_to_professor
-- Editar turma: course_classes:email_to_professor
-- Criar prorrogação: deferrals:email_to_student, deferrals:email_to_advisor
-- Criar usuário: devise:confirmation_instructions
-- Criar matrícula para estudante: devise:invitation_instructions
-- Pedir para resetar senha: devise:reset_password_instructions
-- Pedir para desbloquear conta: devise:unlock_instructions
-
-
-**VARIÁVEIS**
-
-A tela de variáveis pode ser usada para determinar comportamento específico para algumas funções do SAPOS. Atualmente, as variáveis que podem ser configuradas nessa tela são as seguintes: 
-
-* program_level: nível do programa de pós na CAPES, para ser impresso no histórico dos alunos
-* multiple_advisor_points: indica quantos pontos um orientador deve somar para cada orientação que faz em conjunto com outro professor credenciado
-* single_advisor_points: indica quantos pontos um orientador deve somar para cada orientação que faz sozinho ou em conjunto com outro professor não credenciado 
-* identity_issuing_country: indica o país default de emissão da carteira de identidade dos alunos. Sempre que esse campo do cadastro de alunos for nulo, esse valor será usado
-* class_schedule_text: é um texto que aparece no final do quadro de horários. Como um exemplo, no PGC/UFF usamos "Alunos interessados em cursar disciplinas de Tópicos Avançados devem consultar os respectivos professores antes da matrícula."
-* notification_footer: texto que aparece no rodapé dos emails de notificação enviados pelo SAPOS. 
-* redirect_email: endereço de email para onde as notificações devem ser enviadas, caso não se deseje que elas sejam enviadas para os destinatários originais. Se o valor dessa variável estiver em branco, nenhuma notificação será enviada. Veja explicação específica sobre isso na seção de notificações deste manual. 
-
-As variáveis multiple_advisor_points e single_advisor_points influenciam no cálculo da coluna Pontos de Orientação na tela de Professor.   
 
 ## BUGS CONHECIDOS ##
 
