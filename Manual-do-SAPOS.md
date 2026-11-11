@@ -100,6 +100,19 @@ _Busca Avançada:_ pode-se buscar por número de matrícula, nível, data e moti
 
 O SAPOS permite cadastrar professores que atuam como orientadores dos alunos, mesmo que eles não sejam credenciados no programa de pós-graduação. Para controlar os professores que estão credenciados, existe a funcionalidade de credenciamento. O cadastro de professor também é utilizado para cadastrar pessoas que participaram de bancas de mestrado ou doutorado. 
 
+_Formulário do professor:_ Nome e CPF são obrigatórios, e o CPF não pode repetir o de outro professor. E-mail e Matrícula podem ficar em branco, mas também não se repetem entre professores. Os demais dados pessoais são Sexo, Estado Civil, Data de Nascimento, Residência (país, estado e cidade, em listas encadeadas), Bairro, Logradouro, CEP, 1º Telefone, 2º Telefone, os dados da identidade (Número da identidade, Órgão Expeditor, Local de Expedição e Data de expedição da Identidade), Siape, Bolsas e Observações. A titulação ocupa quatro campos: Nível de Titulação, escolhido entre os níveis cadastrados, Instituição de Titulação, País de Titulação e Data de Titulação.
+
+Quatro subformulários completam o cadastro:
+
+* Áreas de Pesquisa: a escolha oferece só as áreas com "Área de Pesquisa Ativa" marcada, e a mesma área não entra duas vezes no professor.
+* Linhas de Pesquisa: a linha tem de pertencer a uma das áreas do professor. No cadastro de um professor novo, o SAPOS recusa a área e a linha incluídas no mesmo envio. Salva-se primeiro o professor com as áreas e, depois, na edição, acrescentam-se as linhas.
+* Afiliações: as instituições a que o professor pertence ao longo do tempo, cada uma com Instituição, Data de início (obrigatória) e Data de fim. Duas afiliações do mesmo professor não podem ter períodos sobrepostos ("Já existe uma afiliação deste professor que se sobrepõe a este período"), mas uma pode começar no dia em que a anterior termina. Encerrar a afiliação em curso e abrir a nova cabe num único envio.
+* Credenciamentos: Nível, Data de credenciamento e Data de término do credenciamento, com as regras descritas em CREDENCIAMENTOS.
+
+O formulário não tem campo de usuário. O professor é ligado a um usuário na tela de Usuários. Com o vínculo feito, alterar o nome do professor altera também o nome do usuário, e, quando o usuário confirma a troca do próprio email, o endereço novo passa para o cadastro do professor. O caminho inverso não existe: mudar o E-mail no formulário do professor não muda o do usuário. Ao excluir um professor, o usuário ligado a ele perde o papel Professor e, se ficar sem nenhum papel, recebe o papel Desconhecido.
+
+Administrador, coordenação e secretaria cadastram e alteram professores. O professor só consulta.
+
 _Cálculo de Pontos de Orientação:_ No link "Visualizar" dessa tela, é possível obter a lista das orientações ativas de cada professor. Ao lado de cada matrícula que está sendo orientada por aquele professor aparece um valor que pode ser 0,5 ou 1,0. Trata-se dos pontos de orientação. Sempre que houver um co-orientador credenciado para aquela matrícula, é atribuído 0,5 pontos de orientação para cada orientador. Sempre que não houver co-orientador, ou que o co-orientador não seja credenciado em nenhum nível, é atribuído 1,0 ponto de orientação para o orientador credenciado. A figura abaixo mostra um exemplo. 
 
 ![<tela de pontos de orientação>](https://github.com/gems-uff/sapos/blob/master/wiki/pontos-orientacao.png)  
