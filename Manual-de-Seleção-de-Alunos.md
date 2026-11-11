@@ -292,7 +292,9 @@ A coordenação ou a secretaria cadastra o edital na página "Editais" do menu "
 - Equipe pode editar: libera, nas candidaturas deste edital, a ação "Editar especial" para administrador, coordenação e secretaria (veja [Edição de candidaturas](#edição-de-candidaturas)).
 - Equipe pode desfazer consolidação: libera, nas candidaturas deste edital, a ação "Desfazer última consolidação" (veja [Consolidação de fases](#consolidação-de-fases)).
 - Nível da matrícula, Tipo da matrícula, Campo de número da matrícula e Data de admissão da matrícula: os valores que o mapeamento da candidatura grava na matrícula (veja [Mapeamento para aluno e matrícula](#mapeamento-para-aluno-e-matrícula)).
-- Fases e Rankings: as fases de avaliação do edital e as classificações calculadas sobre os candidatos, descritas a seguir.
+- Fases e Rankings: as fases de avaliação do edital e as classificações calculadas sobre os candidatos. Os rankings estão descritos em [Rankings do edital](#rankings-do-edital).
+
+Cada linha do subformulário Fases tem Fase, escolhida entre as cadastradas na tela de [Fases](#fases), Data de início, Data de fim, Permitir parcial? e Ordem, que dá a sequência em que as candidaturas percorrem as fases. A tela avisa que as datas de fases servem só para controle e não interferem na consolidação. A data de início decide qual fase vem escolhida ao abrir Gerenciar Fases: a última, na ordem, que já começou. "Permitir parcial?" vem marcado e está descrito em [Consolidação de fases](#consolidação-de-fases). A escolha da fase depende do acesso à tela de Fases, que a secretaria não tem.
 
 A lista de editais mostra Ano, Semestre, Nome, URL, as três datas, Inscritos (as inscrições já enviadas) e Aberto. A URL é um link para a página pública do edital e, depois da data de fim, vem seguida de "(Fechado)". Cada edital tem os ícones "Gerenciar Fases", "Rankings", "Resumo das Inscrições", "Relatório Completo de Inscrições", "Relatório Completo em .xls" e o de cópia, que cria um edital novo com os mesmos campos, fases e rankings. O Visualizar do edital lista as candidaturas.
 
@@ -359,4 +361,35 @@ As ações de gestão de cada candidatura ficam escondidas atrás do ícone "Ava
 O email da candidatura só muda pela edição especial. Quando ele muda, o código de identificação é renovado, mantendo os seis primeiros caracteres, e o candidato recebe no endereço novo a mensagem de inscrição alterada, com o código novo. Quando muda o email de uma indicação cuja carta ainda não foi enviada, o recomendador recebe no endereço novo o pedido de carta com um link novo, e o antigo deixa de funcionar. O email da indicação cuja carta já foi enviada não muda. A indicação que a equipe acrescenta não gera email nesse momento: o pedido sai quando o candidato enviar a inscrição de novo.
 
 "Cancelar candidatura" pede confirmação ("Você tem certeza que deseja cancelar a candidatura?") e põe a candidatura na situação Cancelado, sem mudar a fase, as pendências nem os formulários. A candidatura cancelada deixa de oferecer "Editar" aos avaliadores e continua aceitando a edição especial. O cancelamento só se desfaz por "Desfazer última consolidação".
+
+# Consolidação de fases
+
+A consolidação fecha uma fase: decide, para cada candidatura, se ela segue para a próxima fase, continua na mesma ou é reprovada. Ela começa pelo ícone "Gerenciar Fases" da lista de editais, que abre a página do edital com:
+
+- Fase: "Candidatura" e as fases do edital, cada uma com o número de candidaturas nela. Vem escolhida a fase atual do edital, pelas datas de início.
+- Mostrar alterações: com a marca, o resultado da consolidação aparece numa página própria.
+- Para cada fase, as quantidades por situação e "Pronto(s) para consolidação", que conta as candidaturas sem situação e sem pendência aberta, e a área "Candidaturas", com a lista das candidaturas da fase. Nessa lista, a Situação diz o que falta a cada candidatura, como em "Pendente: Compartilhado, Candidato" seguido dos nomes dos avaliadores que não enviaram o formulário individual, ou "Pronto para consolidação".
+- Uma linha para cada tipo de pendência que a fase tem: "Formulário não preenchido", em Candidatura, e "Pendência individual de comitê", "Pendência compartilhada de comitê", "Pendência de candidato" e "Com comitê incompleto", nas fases. Cada linha escolhe o que fazer com as candidaturas que têm aquela pendência: "Manter na fase" (o valor inicial), "Consolidar mesmo assim", "Reprovar candidatura na fase" ou "Cancelar candidatura".
+- O botão "Consolidar fase".
+
+A consolidação alcança as candidaturas da fase escolhida que ainda não foram consolidadas, isto é, sem situação ou na situação Erro. As que têm pendência seguem a escolha da linha correspondente. Reprovar e cancelar mudam só a situação, sem passar pela consolidação, e "Manter na fase" as deixa como estão. As demais são consolidadas como descrito em [Fases](#fases). Na consolidação de "Candidatura", toda inscrição enviada é aprovada. As candidaturas aprovadas passam à fase seguinte do edital, sem situação, e ganham as pendências dela. A aprovada que não encontra comitê que a avalie passa mesmo assim e entra no bloco "Comitê incompleto". Se a condição de algum comitê citar campo inexistente, a candidatura fica na situação Erro, na fase anterior. Na última fase do edital, a candidatura aprovada fica Aprovado nessa fase.
+
+O resultado tem o título "Consolidação da fase: ..." e se divide em blocos: "Erros na consolidação", com o aviso "Verifique o formulário de homologação da fase" e o motivo de cada erro, "Comitê incompleto", com o aviso "Nenhum comitê satisfaz condições para avaliar os seguintes candidatos", "Continuaram na mesma fase", "Reprovados", "Cancelados" e "Aprovados", cada um com o número de candidaturas. Sem "Mostrar alterações", a página fecha e uma mensagem reúne esses números. Com a marca, cada bloco traz a tabela das candidaturas, com Código de Identificação, Nome Completo e Email.
+
+A consolidação de uma fase do edital com "Permitir parcial?" desmarcado é recusada, antes de qualquer mudança, nos seguintes casos:
+
+- o edital ainda está aberto ("Consolidação não-parcial impedida: edital ainda está aberto e novos candidatos podem se inscrever");
+- alguma inscrição enviada ainda não foi consolidada em Candidatura, ou alguma candidatura de fase anterior ainda está sem situação ou em Erro ("... candidatos não consolidados na fase anterior ...");
+- alguma candidatura com pendência nesta fase ficaria em "Manter na fase" ("... candidatos com pendencias nesta fase ...").
+
+A consolidação de "Candidatura" não tem essa trava. Os rankings do edital marcados para a fase são calculados na mesma consolidação (veja [Rankings do edital](#rankings-do-edital)).
+
+## Desfazer última consolidação
+
+A ação "Desfazer última consolidação", entre as ações avançadas da lista de Candidaturas, vale para administrador, coordenação e secretaria quando o edital tem "Equipe pode desfazer consolidação" marcado. Ela pede confirmação ("Você tem certeza que deseja desfazer a última consolidação do candidato? Algumas operações podem não ser reversíveis") e age conforme a situação:
+
+- Aprovado, Reprovado ou Cancelado: a candidatura fica na fase em que está, sem situação.
+- Sem situação ou em Erro, como a candidatura aprovada que já passou à fase seguinte: ela volta para a fase anterior, ou para Candidatura.
+
+Nos dois casos, o SAPOS apaga as pendências ainda abertas da fase em que a candidatura estava e o resultado de consolidação da fase em que ela fica, e refaz as pendências dessa fase. As pendências já realizadas e as avaliações enviadas continuam gravadas. A mensagem final diz "Fase alterada para ..." com o nome da fase. Os emails enviados pela consolidação não voltam atrás, e os rankings não são recalculados.
 
