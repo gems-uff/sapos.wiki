@@ -198,7 +198,20 @@ Create the file `/etc/cron.daily/sapos` with the following content:
 su - <rails user> -c 'cd /usr/local/sapos && bundle exec rails maintenance:run'
 ```
 
-Remember to replace `<rails user>` by the operating system user that runs Rails. `su -` opens a login shell for that user, which reads the `.profile` where you set `RAILS_ENV` and `SECRET_KEY_BASE`. 
+Remember to replace `<rails user>` by the operating system user that runs Rails. `su -` opens a login shell for that user, which reads the `.profile` where you set `RAILS_ENV` and `SECRET_KEY_BASE` (and loads RVM, when the Ruby comes from it). 
+
+The task does not need `RAILS_RELATIVE_URL_ROOT`: nothing it sends links back to the instance. The text of a notification is written in its screen, so a link to SAPOS inside it has to be written in full, sub-URI included, and the grade report it may attach goes without the QR code.
+
+`cron.daily` runs once a day, at the hour that `/etc/crontab` sets for it (06:25 on a stock Debian). A notification goes out at the first run after its due time, so that hour decides the day of the notifications whose offset has hours (see the notifications section of the [Manual do SAPOS](Manual-do-SAPOS)).
+
+A server with several instances — one per graduate program, for instance — keeps one clone, one operating system user and one database per instance, each with its own `config/database.yml`, its own `SECRET_KEY_BASE` and its own sub-URI, and one Apache block like the one above per instance. With each clone at the same place in the home of its user (`~/sapos`, say), the cron file runs the task for each of them in turn:
+
+```
+#!/bin/sh
+for user in <rails user 1> <rails user 2>; do
+  su - $user -c 'cd ~/sapos && bundle exec rails maintenance:run'
+done
+```
 
 Then, add execute permission to the file and make sure it is owned by the root user: 
 
