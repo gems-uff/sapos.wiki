@@ -30,6 +30,8 @@ $ git checkout <version>
 
 *Obs 2.: Make sure to check the [requirements](Explained-Quick-install-for-production#requirements) of the version you intent to install.
 
+*Obs 3.: If you are upgrading from a version older than 7.15.22, `config/database.yml` stopped being tracked by git in that version. Before the `git stash` step, keep a copy of your file outside the clone and restore the tracked version with `git checkout -- config/database.yml`; put your copy back after the checkout. Read also the notes of each [release](https://github.com/gems-uff/sapos/releases) between your version and the new one: a step that an upgrade needs is announced there.
+
 
 Restore local changes from stash:
 ```bash
@@ -43,10 +45,14 @@ $ bundle install
 
 The `deployment` and `without` settings made at install time (see [Explained quick install for production](Explained-quick-install-for-production)) are remembered in `.bundle/config`, and so are the `--deployment --without development test` flags of older versions of this guide. Bundler deprecated those flags because it will stop remembering them; an instance installed with them can record the same settings the current way, once, with `bundle config set --local deployment 'true'` and `bundle config set --local without 'development test'`.
 
-Migrate the database:
+Check the queries stored in the database, migrate it, and check them again:
 ```bash
+$ bundle exec rake queries:check RAILS_ENV="production"
 $ bundle exec rake db:migrate RAILS_ENV="production"
+$ bundle exec rake queries:check RAILS_ENV="production"
 ```
+
+The queries created through the screen (`Informativos` > `Consultas`) belong to your instance, and the repository cannot test them. `queries:check` runs each of them against the current schema and lists the ones that fail. A query that fails only in the second run was broken by a migration that renamed or dropped a column, and will fail the next time someone opens the report or the notification fires; fix it in the same screen. The task exists since version 7.15.35.
 
 Compile the assets:
 ```bash
