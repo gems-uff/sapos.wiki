@@ -14,7 +14,7 @@ With no further delay, let us proceed!
 ## <a name="requirements"/> Requirements 
 To make this tutorial quick, we'll assume that you already have the following installed in your computer:
 
-* Ruby - Make sure you're using Ruby's correct version: the one named by the `.ruby-version` file of the SAPOS version you are installing (`git show <version>:.ruby-version`); versions older than 6.0.0, which lack that file, declare it in the `ruby` line of the `Gemfile`. The series for each SAPOS version:
+* Ruby - Make sure you're using Ruby's correct version, the one named by the `.ruby-version` file of the SAPOS version you are installing (`git show <version>:.ruby-version`). Versions older than 6.0.0, which lack that file, declare it in the `ruby` line of the `Gemfile`. The series for each SAPOS version:
 
 |SAPOS|RUBY|
 |---|---|
@@ -27,7 +27,7 @@ To make this tutorial quick, we'll assume that you already have the following in
 
 * Apache
 * Passenger
-* MariaDB/MySQL, with the client development headers (the `mysql2` gem is a native extension and compiles against them; on Debian/Ubuntu, `libmariadb-dev`)
+* MariaDB/MySQL, with the client development headers (the `mysql2` gem is a native extension and compiles against them, `libmariadb-dev` on Debian/Ubuntu)
 
 With that said, we can proceed smoothly. :)
 
@@ -47,7 +47,7 @@ Now, here's something that we have not done in the development guide: generate a
 $ bundle exec rails secret
 ```
 
-This command needs the gems, which are only installed further below. Before that, `ruby -rsecurerandom -e 'puts SecureRandom.hex(64)'` prints the same kind of key — it is what `rails secret` runs.
+This command needs the gems, which are only installed further below. Before that, `ruby -rsecurerandom -e 'puts SecureRandom.hex(64)'` prints the same kind of key, and is what `rails secret` runs.
 
 Then, you shall create an environment variable with this value in the operating system user account that runs Rails. This environment variable should be named SECRET_KEY_BASE. This is usually done in Unix environments by adding the following line to the .profile file in the home of the Rails user:
 
@@ -147,7 +147,7 @@ $ ln -s /usr/local/sapos/public /var/www/sapos
 ```
 > Run the command above as Super User.
 
-And serve this folder with Passenger under the sub-URI `/sapos`. On Debian/Ubuntu, create `/etc/apache2/conf-available/sapos.conf` with:
+Then serve this folder with Passenger under the sub-URI `/sapos`. On Debian/Ubuntu, create `/etc/apache2/conf-available/sapos.conf` with:
 
 ```
 Alias /sapos /var/www/sapos
@@ -164,12 +164,12 @@ and enable it with `a2enconf sapos` (with `a2enmod passenger` first, if the Pass
 
 * `Alias` maps the sub-URI to the link, which is needed when `/var/www` is not itself the `DocumentRoot` of the virtual host that serves SAPOS.
 * `PassengerAppRoot` names the clone, instead of leaving Passenger to find it through the link.
-* `PassengerRuby` is the Ruby of `.ruby-version`, with the gems installed above. With RVM, it is the wrapper `/home/<user>/.rvm/wrappers/ruby-<version>/ruby`, in the home of the user that installed that Ruby. `passenger-config about ruby-command` prints the `PassengerRuby` line for the Ruby it runs on, the first `ruby` in the `PATH`: run it in a shell where the Ruby of `.ruby-version` is the active one (with RVM, after `rvm use <version>`); in a shell without it, it prints the system Ruby. With RVM it may print the same wrapper under another path, `/home/<user>/.rvm/gems/ruby-<version>/wrappers/ruby`; either one works.
-* `RackBaseURI` is the sub-URI. Passenger hands it to the application as `RAILS_RELATIVE_URL_ROOT`, which puts the prefix in every route and link the application builds. It must be the same prefix given to `assets:precompile` above, which runs outside Passenger and does not get the variable; the compiled stylesheets carry it.
+* `PassengerRuby` is the Ruby of `.ruby-version`, with the gems installed above. With RVM, it is the wrapper `/home/<user>/.rvm/wrappers/ruby-<version>/ruby`, in the home of the user that installed that Ruby. `passenger-config about ruby-command` prints the `PassengerRuby` line for the Ruby it runs on, the first `ruby` in the `PATH`. Run it in a shell where the Ruby of `.ruby-version` is the active one (with RVM, after `rvm use <version>`), because in any other shell it prints the system Ruby. With RVM it may print the same wrapper under another path, `/home/<user>/.rvm/gems/ruby-<version>/wrappers/ruby`, and either one works.
+* `RackBaseURI` is the sub-URI. Passenger hands it to the application as `RAILS_RELATIVE_URL_ROOT`, which puts the prefix in every route and link the application builds. It must be the same prefix given to `assets:precompile` above. That task runs outside Passenger and does not get the variable, and the stylesheets it compiles carry the prefix.
 
-* `PassengerPreloadBundler on` makes Passenger put `-r bundler/setup` in the application's `RUBYOPT`, so Bundler activates the versions of `Gemfile.lock` before anything else. Keep it in the block: Passenger's own loader requires `stringio` before the application's Bundler, which activates the version that Ruby ships as a default gem. Whenever `Gemfile.lock` locks another version of it, the two disagree. Up to Ruby 3.2 RubyGems swapped the activated default gem for the locked version; since Ruby 3.4 it refuses, and Passenger fails to spawn the application with `You have already activated stringio <version>, but your Gemfile requires stringio <other version>`. That is how an upgrade of Ruby took SAPOS down once. Whether a given `Gemfile.lock` triggers it depends on the default gems it locks, which changes with every dependency update; `ruby -e 'require "stringio"; require "bundler/setup"'`, run in the clone, reproduces the order Passenger follows. With the directive, the order no longer matters.
+* `PassengerPreloadBundler on` makes Passenger put `-r bundler/setup` in the application's `RUBYOPT`, so Bundler activates the versions of `Gemfile.lock` before anything else. Keep it in the block. Passenger's own loader requires `stringio` before the application's Bundler, which activates the version that Ruby ships as a default gem. Whenever `Gemfile.lock` locks another version of it, the two disagree. Up to Ruby 3.2, RubyGems swapped the activated default gem for the locked version. Since Ruby 3.4 it refuses, and Passenger fails to spawn the application with `You have already activated stringio <version>, but your Gemfile requires stringio <other version>`. That is how an upgrade of Ruby took SAPOS down once. Whether a given `Gemfile.lock` triggers it depends on the default gems it locks, which changes with every dependency update. Running `ruby -e 'require "stringio"; require "bundler/setup"'` in the clone reproduces the order Passenger follows. With the directive, the order no longer matters.
 
-Unless `PassengerUser` names a user, Passenger runs the application as the owner of its startup file, `config.ru`, so the clone must belong to the operating system user that runs Rails (`chown -R <rails user>: /usr/local/sapos`). When that owner is root, Passenger runs the application as `PassengerDefaultUser` instead, `nobody` unless configured. Passenger sets `RAILS_ENV` itself, from `PassengerAppEnv` (`production` unless configured), and starts the application through that user's login shell (`PassengerLoadShellEnvvars`, on by default), which reads the `.profile` where you set `SECRET_KEY_BASE`: that is how it reaches the application, with no `SetEnv` in the Apache configuration.
+Unless `PassengerUser` names a user, Passenger runs the application as the owner of its startup file, `config.ru`, so the clone must belong to the operating system user that runs Rails (`chown -R <rails user>: /usr/local/sapos`). When that owner is root, Passenger runs the application as `PassengerDefaultUser` instead, `nobody` unless configured. Passenger sets `RAILS_ENV` itself, from `PassengerAppEnv` (`production` unless configured), and starts the application through that user's login shell (`PassengerLoadShellEnvvars`, on by default), which reads the `.profile` where you set `SECRET_KEY_BASE`. That is how the key reaches the application, with no `SetEnv` in the Apache configuration.
 
 Now that you changed the configurations of your server you shall restart it to make all modifications work. Just run:
 
@@ -184,13 +184,13 @@ Sign in using `admin@change.me` user and `admin` password, and enjoy the applica
 
 > **Reminder**: Go to Configurations and change the email and password of the user `admin@change.me` after signing in. See [SAPOS User Guide](https://github.com/gems-uff/sapos/wiki/Manual-do-SAPOS) for more details on how to do this. 
 
-SAPOS sends e-mail — notifications, user invitations and password resets, the identification code of the admission applications — through `sendmail`: `config/environments/production.rb` sets `delivery_method = :sendmail` with `/usr/sbin/sendmail`, so the server needs a mail transfer agent that provides it. To use an external SMTP server instead, see the [FAQ](FAQ#wiki-external-smtp).
+SAPOS sends e-mail (notifications, user invitations and password resets, the identification code of the admission applications) through `sendmail`. `config/environments/production.rb` sets `delivery_method = :sendmail` with `/usr/sbin/sendmail`, so the server needs a mail transfer agent that provides it. To use an external SMTP server instead, see the [FAQ](FAQ#wiki-external-smtp).
 
-The repository carries addresses of the UFF instance that yours has to replace: the host of the links inside the e-mails (`config.action_mailer.default_url_options` in `config/environments/production.rb`), the recipients of the error e-mails (`exception_recipients`, same file), and the senders (`ActionMailer::Base.default from` and `sender_address` in `config/application.rb`, `config.mailer_sender` in `config/initializers/devise.rb`). These are local changes to tracked files; the [upgrade guide](Upgrading-to-a-new-release) keeps them across versions with `git stash`. The `reply_to` variable, in `Configurações` > `Variáveis`, also comes from the seed with a UFF address.
+The repository carries addresses of the UFF instance that yours has to replace: the host of the links inside the e-mails (`config.action_mailer.default_url_options` in `config/environments/production.rb`), the recipients of the error e-mails (`exception_recipients`, same file), and the senders (`ActionMailer::Base.default from` and `sender_address` in `config/application.rb`, `config.mailer_sender` in `config/initializers/devise.rb`). These are local changes to tracked files, and the [upgrade guide](Upgrading-to-a-new-release) keeps them across versions with `git stash`. The `reply_to` variable, in `Configurações` > `Variáveis`, also comes from the seed with a UFF address.
 
 The seed also creates the `redirect_email` variable **empty**, and while it is empty SAPOS sends none of the e-mails above (only the error e-mails go out). When the instance is ready to send, delete it in `Configurações` > `Variáveis` (or fill it with an address, and every notification goes there instead of to its recipients).
 
-SAPOS also needs a daily maintenance task, `maintenance:run` (`lib/tasks/maintenance.rake`): it sends the notifications that are due, frees the files of expired signed documents and cleans the upload cache. Without it, no scheduled notification is ever sent.
+SAPOS also needs a daily maintenance task, `maintenance:run` (`lib/tasks/maintenance.rake`). It sends the notifications that are due, frees the files of expired signed documents and cleans the upload cache. Without it, no scheduled notification is ever sent.
 
 Create the file `/etc/cron.daily/sapos` with the following content: 
 
@@ -201,11 +201,11 @@ su - <rails user> -c 'cd /usr/local/sapos && bundle exec rails maintenance:run'
 
 Remember to replace `<rails user>` by the operating system user that runs Rails. `su -` opens a login shell for that user, which reads the `.profile` where you set `RAILS_ENV` and `SECRET_KEY_BASE` (and loads RVM, when the Ruby comes from it). 
 
-The task does not need `RAILS_RELATIVE_URL_ROOT`: nothing it sends links back to the instance. The text of a notification is written in its screen, so a link to SAPOS inside it has to be written in full, sub-URI included, and the grade report it may attach goes without the QR code.
+The task does not need `RAILS_RELATIVE_URL_ROOT`, because nothing it sends links back to the instance. The text of a notification is written in its screen, so a link to SAPOS inside it has to be written in full, sub-URI included, and the grade report it may attach goes without the QR code.
 
 `cron.daily` runs once a day, at the hour that `/etc/crontab` sets for it (06:25 on a stock Debian). A notification goes out at the first run after its due time, so that hour decides the day of the notifications whose offset has hours (see the notifications section of the [Manual do SAPOS](Manual-do-SAPOS)).
 
-A server with several instances — one per graduate program, for instance — keeps one clone, one operating system user and one database per instance, each with its own `config/database.yml`, its own `SECRET_KEY_BASE` and its own sub-URI, and one Apache block like the one above per instance. With each clone at the same place in the home of its user (`~/sapos`, say), the cron file runs the task for each of them in turn:
+A server with several instances (one per graduate program, say) keeps one clone, one operating system user and one database per instance, each with its own `config/database.yml`, its own `SECRET_KEY_BASE` and its own sub-URI, and one Apache block like the one above per instance. With each clone at the same place in the home of its user (`~/sapos`, say), the cron file runs the task for each of them in turn:
 
 ```
 #!/bin/sh

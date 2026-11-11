@@ -1,6 +1,6 @@
 The versioning policy of SAPOS consists in using _M.m.b_ schema, where _M_ refers to a major functional improvement, _m_ refers to a minor functional improvement, and _b_ refers to bug fixes. Please, check http://semver.org/ for a complete explanation.
 
-Each version is a git tag and a [release on GitHub](https://github.com/gems-uff/sapos/releases). The issues delivered by a version carry a label with its number, so the query `label:<version>` lists them — for instance, [the issues of 7.15.49](https://github.com/gems-uff/sapos/issues?q=label%3A7.15.49). Each release links to that query, and its notes describe in prose what has no public issue, such as dependency updates and security fixes.
+Each version is a git tag and a [release on GitHub](https://github.com/gems-uff/sapos/releases). The issues delivered by a version carry a label with its number, so the query `label:<version>` lists them, as in [the issues of 7.15.49](https://github.com/gems-uff/sapos/issues?q=label%3A7.15.49). Each release links to that query, and its notes describe in prose what has no public issue, such as dependency updates and security fixes.
 
 Older releases were also grouped in [milestones](https://github.com/gems-uff/sapos/milestones?state=all). The links below are the milestone queries for versions 2.4 to 4.3. 
 

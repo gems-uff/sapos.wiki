@@ -19,11 +19,11 @@ O processo de seleção em um determinado período ocorre da seguinte forma:
 
 2. A coordenação ou secretaria cadastra editais de seleções para cada processo seletivo (e.g., mestrado, doutorado), indicando os formulários usados e as datas.
 
-3. Durante o período indicado no edital, candidatos preenchem o formulário. O código de identificação da inscrição, que permite alterá-la ou visualizá-la, é enviado só por email, para o endereço da inscrição; a tela não o exibe. Em edital com "Fluxo com sessão", o candidato informa nome e email, recebe o código e o digita para abrir o formulário; nos demais, recebe o código e o link ao enviar o formulário. Quem perder o código pode pedi-lo de novo pela opção "Esqueci meu código de identificação", que o reenvia ao email da inscrição. Se o SAPOS não estiver enviando emails, o candidato é orientado a procurar a secretaria do programa.
+3. Durante o período indicado no edital, candidatos preenchem o formulário. O código de identificação da inscrição, que permite alterá-la ou visualizá-la, é enviado só por email, para o endereço da inscrição, e a tela não o exibe. Em edital com "Fluxo com sessão", o candidato informa nome e email, recebe o código e o digita para abrir o formulário. Nos demais, recebe o código e o link ao enviar o formulário. Quem perder o código pode pedi-lo de novo pela opção "Esqueci meu código de identificação", que o reenvia ao email da inscrição. Se o SAPOS não estiver enviando emails, o candidato é orientado a procurar a secretaria do programa.
 
 4. Se o edital cadastrado considerar carta de recomendação, indicados pelos candidatos recebem email diretamente do SAPOS com link único para o preenchimento
 
-5. A coordenação ou secretaria pode baixar relatórios em PDF ou XLSX com as inscrições dos candidatos, ou visualizar a lista no edital de seleção. Nas telas internas, o código de identificação inteiro aparece só para quem gerencia o processo seletivo (administrador, coordenação e secretaria); os demais, como os membros das comissões, veem apenas o identificador da inscrição, formado pelos seis primeiros caracteres do código.
+5. A coordenação ou secretaria pode baixar relatórios em PDF ou XLSX com as inscrições dos candidatos, ou visualizar a lista no edital de seleção. Nas telas internas, o código de identificação inteiro aparece só para quem gerencia o processo seletivo (administrador, coordenação e secretaria). Os demais, como os membros das comissões, veem apenas o identificador da inscrição, formado pelos seis primeiros caracteres do código.
 
 # Criação de formulários
 

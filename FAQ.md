@@ -7,9 +7,9 @@
 ## Questions
 
 ### <a name="db-engine"/>Can I use any other database engine than SQLite?
-Yes: MariaDB/MySQL, which is what we suggest for production. SAPOS runs on two engines, SQLite and MariaDB/MySQL, and the file `config/database.yml` tells which one each environment uses. Create it from `config/database.yml.example`, which ships SQLite in every environment and ends with a commented MariaDB/MySQL block for production; [Explained quick install for production](Explained-quick-install-for-production) shows how to fill it. The MariaDB/MySQL driver, `mysql2`, is already in the `production` group of the `Gemfile`.
+Yes: MariaDB/MySQL, which is what we suggest for production. SAPOS runs on two engines, SQLite and MariaDB/MySQL, and the file `config/database.yml` tells which one each environment uses. Create it from `config/database.yml.example`, which ships SQLite in every environment and ends with a commented MariaDB/MySQL block for production. [Explained quick install for production](Explained-quick-install-for-production) shows how to fill it. The MariaDB/MySQL driver, `mysql2`, is already in the `production` group of the `Gemfile`.
 
-Other engines, such as PostgreSQL, are not supported: the queries and notifications created through the screens run through code that only knows SQLite and MySQL (`Query.run_read_only_query` in `app/models/query.rb`), and the `Gemfile` declares no driver for them.
+Other engines, such as PostgreSQL, are not supported. The queries and notifications created through the screens run through code that only knows SQLite and MySQL (`Query.run_read_only_query` in `app/models/query.rb`), and the `Gemfile` declares no driver for any other engine.
 
 ### <a name="more-instance"/>Can I have more than you instance of the project in the same machine?
 Yes, but you should edit the file `config/initializers/session_store.rb` and give new names to the cookies in a way that they will not conflict with the other instance of the project.

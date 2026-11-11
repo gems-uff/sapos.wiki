@@ -34,7 +34,7 @@ $ bundle config set --local without production
 $ bundle install
 ```
 
-The `bundle install` will analise the file `Gemfile.lock` and install the dependencies of the project. The `bundle config` line, which Bundler remembers in `.bundle/config`, tells it to skip the `production` group: it only holds `mysql2`, the MariaDB/MySQL driver, which compiles against the database client headers and is not needed to develop on SQLite. The old `bundle install --without ...` form is deprecated in the Bundler that SAPOS uses (`BUNDLED WITH` in `Gemfile.lock`). If you want to develop on MariaDB/MySQL, skip this line and install the client headers first.
+The `bundle install` will analise the file `Gemfile.lock` and install the dependencies of the project. The `bundle config` line, which Bundler remembers in `.bundle/config`, tells it to skip the `production` group. That group only holds `mysql2`, the MariaDB/MySQL driver, which compiles against the database client headers and is not needed to develop on SQLite. The old `bundle install --without ...` form is deprecated in the Bundler that SAPOS uses (`BUNDLED WITH` in `Gemfile.lock`). If you want to develop on MariaDB/MySQL, skip this line and install the client headers first.
 
 We are almost there! Now we need to set up the database configuration and make Rails generate the database stuff.
 
@@ -67,7 +67,7 @@ Then, all you have to do is access `localhost:3000`, sign in using `admin@change
 
 > **Reminder**: Go to Configurations and change the email and password of the user `admin@change.me` after signing in. See [SAPOS User Guide](https://github.com/gems-uff/sapos/wiki/Manual-do-SAPOS) for more details on how to do this. 
 
-If you want to test the e-mails and the Notifications feature of SAPOS, keep in mind that in development nothing leaves your machine: `config/environments/development.rb` hands every message to letter_opener_web, and you read them at `http://localhost:3000/letter_opener`. Two things decide whether a message is produced at all:
+If you want to test the e-mails and the Notifications feature of SAPOS, keep in mind that in development nothing leaves your machine. `config/environments/development.rb` hands every message to letter_opener_web, and you read them at `http://localhost:3000/letter_opener`. Two things decide whether a message is produced at all:
 
 1) The `redirect_email` variable. Log into SAPOS, go to `Configurações`, and then `Variáveis`. The seed already creates `redirect_email`, **empty**, and an empty `redirect_email` stops the e-mails SAPOS sends. Fill it with an e-mail address to have the notifications sent to that address instead of their recipients, or delete the variable to have them go to their real recipients (still captured by letter_opener_web).
 
@@ -80,6 +80,6 @@ The whole suite runs with:
 $ bundle exec rspec
 ```
 
-It runs on SQLite, from the `test` block of `config/database.yml`, and loads the schema into the test database by itself. The feature specs drive a real browser through Selenium: Firefox by default, or Chrome with `SELENIUM_BROWSER=chrome`. The browser has to be installed; the matching driver comes from the Selenium Manager bundled in `selenium-webdriver`. They run headless; set `BROWSER` to any value to watch the window. Coverage is collected by default, and `SKIP_COVERAGE=1` turns it off.
+It runs on SQLite, from the `test` block of `config/database.yml`, and loads the schema into the test database by itself. The feature specs drive a real browser through Selenium, Firefox by default or Chrome with `SELENIUM_BROWSER=chrome`. The browser has to be installed, and the matching driver comes from the Selenium Manager bundled in `selenium-webdriver`. They run headless. Set `BROWSER` to any value to watch the window. Coverage is collected by default, and `SKIP_COVERAGE=1` turns it off.
 
 See [CONTRIBUTING.md](https://github.com/gems-uff/sapos/blob/main/CONTRIBUTING.md) for when a contribution is ready, and `AGENTS.md` for the cases where SQLite and the production MariaDB behave differently.
