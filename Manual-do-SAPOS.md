@@ -210,6 +210,12 @@ Por default, o SAPOS já vem com as etapas de Exame de Qualificação, Pedido de
 
 Como o histórico escolar contém um item referente à aprovação no exame de línguas, o cadastro de etapas permite que se indique se uma etapa corresponde a um exame de língua. Basta marcar essa opção para a etapa Prova de Inglês, e no histórico escolar do aluno que já cumpriu essa etapa aparecerá "Exame de Línguas: Aprovado em Prova de Inglês". 
 
+O formulário do tipo de etapa tem Nome, que não se repete, Descrição, Exame de Línguas, Prorrogar com Trancamentos, Ativa? e o subformulário Duração de Etapas. Cada linha da duração tem Nível, Prazo Máximo(períodos), Prazo Máximo(meses) e Prazo Máximo(dias), e os três prazos não podem ser todos zero ("Prazo deve ser de pelo menos um dia"). O prazo de uma matrícula na etapa é o da linha do nível dela, contado a partir da data de admissão, e uma etapa sem linha para o nível não é oferecida às matrículas daquele nível. O SAPOS não deixa remover a linha de um nível quando já existe prorrogação ou etapa realizada por matrícula daquele nível.
+
+Com "Prorrogar com Trancamentos" marcado, cada trancamento da matrícula soma os seus semestres ao prazo da etapa (veja TRANCAMENTOS). No prazo prorrogado de uma prorrogação concedida, entram só os trancamentos que começaram até a data da prorrogação.
+
+"Ativa?" vem marcado. A etapa desativada deixa de ser oferecida em Realizações de Etapas, no subformulário de etapas da matrícula e na escolha da etapa de um tipo de prorrogação, e os tipos de prorrogação dela deixam de ser oferecidos em Prorrogações Concedidas. Ela também sai da busca por etapa atrasada e nunca conta como atrasada. Na matrícula e na página do aluno, a etapa desativada só aparece se a matrícula já a realizou. O prazo dela continua sendo calculado, e a busca por etapa realizada continua oferecendo a etapa.
+
 **TIPOS DE PRORROGAÇÃO**
 
 Em alguns programas de pós-graduação, uma etapa pode ser prorrogada por um determinado período de tempo. Por exemplo, pode ser que o aluno possa pedir prorrogação para cumprir a etapa de Exame de Qualificação. Ao criar um tipo de prorrogação deve-se informar o nome do tipo de prorrogação, a etapa que ela prorroga e por quanto tempo aquela prorrogação adia o prazo que o aluno tem para cumprir aquela etapa. Por exemplo, pode-se criar uma prorrogação chamada "Prorrogação Regular" que prorroga a etapa "Pedido de Banca" por 1 semestre. Aqui, da mesma forma que na tela de etapas, pode-se usar períodos, meses e dias para especificar o prazo que será concedido na prorrogação. 
