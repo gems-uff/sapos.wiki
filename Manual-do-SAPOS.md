@@ -16,9 +16,13 @@ A página que aparece depois do login depende do papel do usuário. Administrado
 
 A página da matrícula mostra ao aluno o nome, a data de admissão e a área de concentração, e abaixo os blocos Desligamento, Disciplinas, Orientações, Etapas, Prorrogações, Trancamentos e Bolsas, cada um quando há registro daquele tipo. O bloco Declarações aparece sempre e oferece o boletim, o histórico (depois da defesa aprovada) e as declarações marcadas como "Pode ser gerada pelo aluno" (veja DECLARAÇÕES, em Informativos). Enquanto o período de inscrição ou de ajustes estiver aberto e a matrícula não tiver desligamento, a página traz também o link para a inscrição online em disciplinas. Se a matrícula estiver trancada no semestre, aparece no lugar do link um aviso para procurar a secretaria. A inscrição online está descrita no [Manual de Inscrição Online em Disciplinas](https://github.com/gems-uff/sapos/wiki/Manual-de-Inscrição-Online-em-Disciplinas).
 
+![<página da matrícula vista pelo aluno, com o aviso da inscrição online aberta e os blocos Disciplinas, Orientações, Etapas, Bolsas e Declarações>](https://github.com/gems-uff/sapos/blob/master/wiki/pagina-inicial-aluno.png)
+
 **PAPEL EM USO**
 
 Um usuário pode ter mais de um papel, mas o SAPOS aplica as permissões de um papel por vez. Quem tem dois ou mais papéis escolhe o papel em uso numa lista no cabeçalho, à direita. Ao trocar, o sistema volta à página inicial, já com as permissões e o menu do papel escolhido.
+
+![<cabeçalho com a lista de papel em uso, à direita, de um usuário com os papéis Coordenação e Professor>](https://github.com/gems-uff/sapos/blob/master/wiki/papel-em-uso.png)
 
 **PENDÊNCIAS**
 
@@ -30,6 +34,8 @@ A tela de Pendências reúne o que espera uma ação do usuário. Cada lista aba
 * Candidaturas de processo seletivo cuja fase atual espera uma avaliação do próprio usuário. Aparece para administrador, coordenação, secretaria e professor.
 
 O fluxo dos pedidos de inscrição está no [Manual de Inscrição Online em Disciplinas](https://github.com/gems-uff/sapos/wiki/Manual-de-Inscrição-Online-em-Disciplinas), e o das candidaturas no [Manual de Seleção de Alunos](https://github.com/gems-uff/sapos/wiki/Manual-de-Seleção-de-Alunos).
+
+![<tela de Pendências de um professor, com os pedidos de inscrição dos orientandos, a candidatura que espera a avaliação dele e as turmas com alunos na situação Incompleto>](https://github.com/gems-uff/sapos/blob/master/wiki/pendencias-professor.png)
 
 ## ALUNOS ##
 
@@ -83,6 +89,8 @@ Ao salvar um trancamento, os pedidos de inscrição online da matrícula no ano 
 
 _Busca Avançada:_ pode-se buscar por número de matrícula e pela opção "Atualmente Trancado?", que separa os trancamentos em curso hoje dos demais. Na busca avançada de matrículas, o campo "Possui trancamento?" encontra as matrículas que têm trancamento, e a opção "Atualmente?" ao lado dele restringe a busca às que estão trancadas hoje ou às que não estão.
 
+![<lista de trancamentos com a busca aberta, mostrando os campos Matrícula e Atualmente Trancado?>](https://github.com/gems-uff/sapos/blob/master/wiki/trancamentos.png)
+
 **RAZÕES DE DESLIGAMENTO** 
 
 Uma matrícula, após certo tempo, terá um desligamento associado. Isso ocorre quando o aluno termina o curso ou quando desiste do curso, por exemplo. As razões de desligamento são configuráveis. Por default, o SAPOS já cria as seguintes razões de desligamento: Defesa, Rendimento, Desistência, Prazo, Especial => Regular. Outras podem ser adicionadas, conforme a necessidade do programa de pós-graduação. Em cada razão de desligamento, é possível escolher se, caso um aluno tenha sido desligado por aquele motivo, o nome do orientador deve ou não aparecer no histórico escolar. Por exemplo, pode ser desejável que o nome do orientador só apareça se o aluno tiver sido desligado por titulação. 
@@ -92,6 +100,8 @@ A razão de desligamento tem também o campo Julgamento da Tese, com as opções
 **DESLIGAMENTOS**
 
 Aqui cadastram-se os desligamentos: matrícula, data (mês e ano), motivo do desligamento (uma das razões de desligamento) e uma observação opcional. O desligamento também pode ser cadastrado na tela de matrícula. O SAPOS recusa o desligamento com data anterior à data de admissão e o de matrícula que tem bolsa ativa na data do desligamento ("possui uma bolsa ativa na data de desligamento"). Se a matrícula tem orientador, ela precisa ter, no mês do desligamento, algum orientador com credenciamento vigente no nível da matrícula. Essa conferência só deixa de ser feita quando a variável enable_advisor_accreditation_validation vale no.
+
+![<lista de desligamentos com matrícula, motivo, data e observação>](https://github.com/gems-uff/sapos/blob/master/wiki/desligamentos.png)
 
 _Busca Avançada:_ pode-se buscar por número de matrícula, nível, data e motivo do desligamento. A busca por data traz os desligamentos dos doze meses que começam no mês informado.
 
@@ -110,6 +120,8 @@ Quatro subformulários completam o cadastro:
 * Linhas de Pesquisa: a linha tem de pertencer a uma das áreas do professor. No cadastro de um professor novo, o SAPOS recusa a área e a linha incluídas no mesmo envio. Salva-se primeiro o professor com as áreas e, depois, na edição, acrescentam-se as linhas.
 * Afiliações: as instituições a que o professor pertence ao longo do tempo, cada uma com Instituição, Data de início (obrigatória) e Data de fim. Duas afiliações do mesmo professor não podem ter períodos sobrepostos ("Já existe uma afiliação deste professor que se sobrepõe a este período"), mas uma pode começar no dia em que a anterior termina. Encerrar a afiliação em curso e abrir a nova cabe num único envio.
 * Credenciamentos: Nível, Data de credenciamento e Data de término do credenciamento, com as regras descritas em CREDENCIAMENTOS.
+
+![<formulário do professor, com os dados pessoais, a titulação e os subformulários Áreas de Pesquisa, Linhas de Pesquisa, Afiliações e Credenciamentos>](https://github.com/gems-uff/sapos/blob/master/wiki/professor-formulario.png)
 
 O formulário não tem campo de usuário. O professor é ligado a um usuário na tela de Usuários. Com o vínculo feito, alterar o nome do professor altera também o nome do usuário, e, quando o usuário confirma a troca do próprio email, o endereço novo passa para o cadastro do professor. O caminho inverso não existe: mudar o E-mail no formulário do professor não muda o do usuário. Ao excluir um professor, o usuário ligado a ele perde o papel Professor e, se ficar sem nenhum papel, recebe o papel Desconhecido.
 
@@ -137,11 +149,15 @@ Para separar os professores que são credenciados dos que não são, deve-se cad
 
 Cada registro dessa tela, com a matrícula e o professor, diz que esse professor participou da banca daquela matrícula. Para uma banca com quatro membros, cadastram-se quatro registros. O mesmo professor não pode constar duas vezes na banca da mesma matrícula. A banca também pode ser preenchida na tela de matrícula, no campo Banca Avaliadora, e é ela que o histórico escolar mostra como composição da banca. A busca avançada filtra por professor.
 
+![<lista de participações em bancas, com um registro por professor de cada banca>](https://github.com/gems-uff/sapos/blob/master/wiki/bancas.png)
+
 **COORDENAÇÕES DE PROJETOS**
 
 Registra os projetos com financiamento coordenados pelos professores do programa. Os campos são Título, Ano de Início, Ano de Término, Coordenador (o professor), Tipo de financiamento ("Público" ou "Privado"), Financiador (por exemplo, uma agência de fomento ou o nome de uma empresa) e Valor total. Só o Ano de Término é opcional, e ele não pode ser menor que o Ano de Início.
 
 O professor, com o próprio usuário, cadastra os projetos que coordena, e o campo Coordenador já vem preenchido com o nome dele, sem poder ser trocado. Ele vê os projetos de todos os professores, mas só altera e exclui os seus. Administrador, coordenação e secretaria cadastram e alteram projetos de qualquer professor.
+
+![<lista de coordenações de projetos vista por um professor, que só altera e exclui os próprios projetos>](https://github.com/gems-uff/sapos/blob/master/wiki/coordenacoes-projetos.png)
 
 **AVALIAÇÃO QUADRIENAL - 4N**
 
@@ -158,6 +174,8 @@ Nessa tela cada professor indica os artigos que considera mais relevantes na sua
 Referência completa, DOI ou ISSN ou Sigla Evento, Tipo, Relevância e a justificativa são obrigatórios.
 
 Quando o professor cadastra um artigo com o próprio usuário, os campos Professor e Avaliação quadrienal - 4N aparecem preenchidos e não podem ser alterados por ele. Ele vê os artigos de todos os professores, mas só altera e exclui os seus, inclusive os autores. Administrador, coordenação e secretaria podem escolher o professor e o quadriênio de qualquer artigo. A lista vem ordenada pelo quadriênio, do mais recente ao mais antigo, depois pelo professor e pela relevância.
+
+![<formulário de artigo da avaliação quadrienal aberto por um professor, com o quadriênio e o professor já preenchidos e fixos>](https://github.com/gems-uff/sapos/blob/master/wiki/avaliacao-quadrienal-formulario.png)
 
 ## BOLSAS ##
 
@@ -195,6 +213,8 @@ Outra fonte de erro acontece ao tentar alocar uma bolsa que ultrapassa a data de
 É possível também fazer o cadastro de alocação de bolsa diretamente na tela de matrícula. Ali, as mesmas verificações são realizadas. 
 
 _Suspensões:_ ao editar uma alocação de bolsa já cadastrada, o campo Suspensões permite registrar os períodos em que a bolsa ficou suspensa. Cada suspensão tem data de início, data de fim (mês e ano) e a marcação "Suspensão ativa?". As duas datas têm de ficar entre a Data de Início e a Data Limite de Concessão da alocação, e duas suspensões ativas da mesma alocação não podem se sobrepor. O boletim lista as suspensões abaixo da alocação a que pertencem, como "Suspensão ativa" ou "Suspensão inativa", e o Visualizar da alocação mostra cada uma com o período seguido de "Bolsa Suspensa", quando ativa, ou "Bolsa Ativa", quando inativa. Com "Suspensão ativa?" desmarcada, a suspensão fica só como registro do período: ela não entra na conferência de sobreposição e pode cruzar com qualquer outra. Ativa ou não, a suspensão não muda as datas da alocação nem o resultado da busca por bolsas ativas. As suspensões não aparecem na criação da alocação nem no cadastro feito pela tela de matrícula. Na busca avançada, o campo Suspenso encontra as alocações com suspensão num intervalo de meses ("A partir de" e "até"). A opção "Suspensão ativa?" restringe o resultado: "Alguma" fica com as alocações que têm suspensão ativa no intervalo, e "Nenhuma" com as que têm suspensão no intervalo e nenhuma suspensão ativa.
+
+![<edição de uma alocação de bolsa com o subformulário Suspensões, uma ativa e outra inativa>](https://github.com/gems-uff/sapos/blob/master/wiki/bolsa-suspensoes.png)
 
 _Busca Avançada:_ pode-se buscar por número de bolsa, data de início, data limite de concessão, data de encerramento, matrícula, orientador, agência de fomento, tipo de bolsa, nível e por bolsas ativas ou inativas (bolsas inativas são bolsas que cuja alocação já se encerrou -- ou seja, que possuem data de fim preenchida). 
 
@@ -241,6 +261,8 @@ Aqui pode-se cadastrar as etapas realizadas. É preciso informar a matrícula, o
 **LINHAS DE PESQUISA**
 
 Cada linha de pesquisa pertence a uma área de pesquisa. Ela tem nome (único), área de pesquisa, os professores da linha e a marcação "Linha de Pesquisa Ativa". Professores e disciplinas também podem ser ligados às linhas nos próprios formulários, e o Visualizar da linha mostra os professores e as disciplinas ligados a ela. A escolha de linhas desses formulários deveria deixar de oferecer linha desativada, ou de área desativada, mas hoje esse filtro não funciona ([issue #722](https://github.com/gems-uff/sapos/issues/722)).
+
+![<lista de linhas de pesquisa com a área e a marcação Linha de Pesquisa Ativa>](https://github.com/gems-uff/sapos/blob/master/wiki/linhas-pesquisa.png)
 
 Na matrícula, o campo Linha de Pesquisa tem de pertencer à Área de Concentração escolhida. Se a matrícula tiver linha e nenhuma área, o SAPOS preenche a área com a da linha. A lista de Área de Concentração oferece só as áreas ativas, e a de Linha de Pesquisa oferece as linhas ativas da área escolhida, ou as linhas ativas de todas as áreas ativas enquanto nenhuma área foi escolhida. Ao trocar a área, a lista de linhas se refaz, e a linha escolhida antes sai da seleção. Na edição de uma matrícula cuja área ou linha foi desativada depois, a lista acrescenta a área ou a linha gravada, que continua selecionada. Essa linha desativada continua na lista mesmo depois da troca de área, e salvar com ela e com outra área é recusado ("Área de Concentração deve ser correspondente à area da linha de pesquisa selecionada").
 
@@ -390,6 +412,8 @@ Registra o conceito do programa na CAPES ao longo do tempo. Cada registro tem N�
 
 Os documentos da matrícula usam o conceito em vigor na data de defesa. O histórico imprime o nível no campo CONCEITO CAPES, e o histórico e o boletim imprimem a portaria, entre parênteses, ao lado do nome do curso. Na busca, o campo "Ativo?" separa os registros em vigor hoje dos demais. A tela é acessível a administrador e coordenação.
 
+![<lista de conceitos CAPES com nível, portaria e período de vigência>](https://github.com/gems-uff/sapos/blob/master/wiki/conceito-capes.png)
+
 ## INFORMATIVOS ##
 
 **CONSULTAS** 
@@ -457,6 +481,8 @@ Para impedir o envio de notificações, basta criar a variável redirect_email n
 
 Essa tela lista os emails que o SAPOS enviou, do mais recente para o mais antigo, com as colunas Notificação, Para, Assunto, Corpo e Data de Execução. O Visualizar de cada email mostra também os nomes dos Anexos. Entram na lista as mensagens das notificações cadastradas e as automáticas: de notas, etapas, prorrogações, orientações, inscrição online em disciplinas e processo seletivo. Na coluna Notificação, a mensagem de uma notificação cadastrada traz o título dela, com link. As automáticas, e as de notificação que já foi excluída, trazem "Notificação Síncrona ou Assíncrona Removida".
 
+![<lista de notificações enviadas, com as automáticas e uma de notificação cadastrada, com link>](https://github.com/gems-uff/sapos/blob/master/wiki/notificacoes-enviadas.png)
+
 Os emails de conta de usuário (convite, confirmação, troca e recuperação de senha, desbloqueio) não passam por essa lista. Quando a variável redirect_email está vazia, o SAPOS não envia nada e também não registra nada aqui. Quando ela desvia uma mensagem para o endereço de redirecionamento, a coluna Para mostra esse endereço, e o corpo começa com "Originalmente para", seguido dos destinatários originais.
 
 A tela é só de consulta, sem criação, alteração ou exclusão, e é acessível a administrador, coordenação e secretaria.
@@ -473,6 +499,10 @@ Uma declaração é um documento em PDF cujo texto sai de um template preenchido
 
 Há três caminhos para gerar o PDF. Na tela de declarações, o ícone Simular de cada declaração abre os parâmetros da consulta. Preenchidos os valores e clicado Simular, o SAPOS mostra o resultado da consulta, uma pré-visualização do texto e, quando a consulta retorna alguma linha, um ícone que gera o PDF. No Visualizar de uma matrícula, o bloco Declarações reúne o boletim, o histórico e as declarações marcadas como "Pode ser gerada pelo aluno", já com o número daquela matrícula. Administrador, coordenação e secretaria escolhem ali, para cada documento, entre gerar sem assinatura ("Sem ass."), com assinatura manual ("Ass. manual") ou com assinatura por QR code ("Ass. QR Code"). Os demais usuários veem só "Gerar", e o documento sai com o tipo de assinatura da configuração de documentos. O aluno encontra o mesmo bloco na página da própria matrícula (veja PÁGINA INICIAL). Se a consulta não retornar nada para a matrícula, o SAPOS avisa que não há dados para gerar a declaração e orienta o aluno a procurar a secretaria.
 
+![<bloco Declarações no Visualizar de uma matrícula, com as colunas Sem ass., Ass. manual e Ass. QR Code>](https://github.com/gems-uff/sapos/blob/master/wiki/declaracoes-matricula.png)
+
+![<topo e rodapé de uma declaração assinada por QR code, com o código, o endereço do documento e a validade>](https://github.com/gems-uff/sapos/blob/master/wiki/declaracao-qrcode.png)
+
 Quem não é administrador, coordenação ou secretaria recebe o boletim, o histórico e as declarações com a marca d'água "DOCUMENTO PARA USO INTERNO E SEM VALOR OFICIAL", exceto quando o documento é assinado por Código QR.
 
 Administrador e coordenação cadastram, alteram e excluem declarações. A secretaria simula e gera, mas não cria, altera nem exclui.
@@ -482,6 +512,8 @@ Administrador e coordenação cadastram, alteram e excluem declarações. A secr
 Todo PDF gerado com assinatura por Código QR fica registrado nessa tela, seja histórico, boletim, declaração, quadro de horários ou relatório. O QR code e o endereço impressos no rodapé do documento abrem o arquivo guardado pelo SAPOS, sem pedir login, para que qualquer pessoa confira o original.
 
 A lista mostra Gerado por, Nome do Arquivo, Identificador (o código que aparece no endereço do documento), Data de Criação e Data de Expiração, que traz "Invalidado" no lugar da data quando o documento foi invalidado. Cada documento tem ações para baixar o arquivo e para invalidá-lo. Invalidado ou expirado, o documento deixa de abrir pelo QR code, que passa a mostrar "Documento invalidado ou expirado". No próprio dia da Data de Expiração, o documento ainda abre. Os registros não podem ser excluídos. A edição muda apenas a Data de Expiração, e o texto de validade já impresso no documento continua o mesmo.
+
+![<lista de documentos assinados, com um documento invalidado e as ações de baixar e invalidar>](https://github.com/gems-uff/sapos/blob/master/wiki/documentos-assinados.png)
 
 A ação "Gerar Documento Assinado" cria um documento avulso, assinado por Código QR, a partir de quatro campos: Nome do Arquivo (o SAPOS acrescenta ".pdf" se faltar), Título do Documento (vem preenchido com "DECLARAÇÃO"), Corpo do Documento e Validade (meses). A Validade vem preenchida com a da configuração de documentos usada em declarações, e em branco o documento não expira. O documento usa o cabeçalho dessa mesma configuração.
 
@@ -500,6 +532,8 @@ Essa tela, acessível só ao administrador, define o cabeçalho e o tipo de assi
 * Prioridade: quando mais de uma configuração está marcada para o mesmo documento, vale a de maior prioridade.
 
 O botão Visualizar do formulário gera um PDF de amostra com os valores que estão na tela, antes de salvar. Na lista, o ícone de cópia duplica uma configuração existente.
+
+![<formulário de uma configuração de documentos com logo, cabeçalho, assinatura por Código QR e validade, usada em declarações>](https://github.com/gems-uff/sapos/blob/master/wiki/configuracoes-documentos.png)
 
 ## BUGS CONHECIDOS ##
 
