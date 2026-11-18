@@ -114,6 +114,15 @@ production:
 
 `encoding` is the character set (`utf8mb4` is full UTF-8) and `collation` is the comparison and sorting rule. Use `utf8mb4_unicode_ci` (case- and accent-insensitive) so the database matches what the application and the test suite expect. Additionally, it is possible to add a `production_read_only` environment with a username that only has read access for custom queries and notifications. If you do not set it, SAPOS will use the production environment.
 
+SAPOS keeps uploaded files (admission attachments, student photos, report images) inside the database, and the `mysql2` adapter sends each file within the SQL statement as hexadecimal text, which doubles its size. The server variable `max_allowed_packet` caps that statement: with the default of 16 MiB, an upload above about 8 MB fails with an error after the transfer, below the 15 MB that the forms accept. Raise it in a configuration file of your own, so package upgrades do not overwrite it (on Debian/Ubuntu, for example, `/etc/mysql/mariadb.conf.d/60-server-local.cnf`):
+
+```ini
+[mysqld]
+max_allowed_packet = 64M
+```
+
+Restart MariaDB afterwards and check the value with `SELECT @@global.max_allowed_packet;`. Anything from 32M up covers the 15 MB limit.
+
 Now, we need to use this info and make Rails generate the entire structure for us. To do that, execute:
 
 ```bash
