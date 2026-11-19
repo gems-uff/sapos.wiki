@@ -180,6 +180,24 @@ and enable it with `a2enconf sapos` (with `a2enmod passenger` first, if the Pass
 
 Unless `PassengerUser` names a user, Passenger runs the application as the owner of its startup file, `config.ru`, so the clone must belong to the operating system user that runs Rails (`chown -R <rails user>: /usr/local/sapos`). When that owner is root, Passenger runs the application as `PassengerDefaultUser` instead, `nobody` unless configured. Passenger sets `RAILS_ENV` itself, from `PassengerAppEnv` (`production` unless configured), and starts the application through that user's login shell (`PassengerLoadShellEnvvars`, on by default), which reads the `.profile` where you set `SECRET_KEY_BASE`. That is how the key reaches the application, with no `SetEnv` in the Apache configuration.
 
+Uploads pass through Apache and Passenger before SAPOS sees them, and SAPOS checks the size of each file only after the whole request has arrived. Without a limit of its own, Apache accepts a request body of up to 1 GiB (its default since 2.4.54), and Passenger buffers the whole body before handing it to the application, in `/tmp` unless told otherwise. Where `/tmp` is a tmpfs, that buffer and the temporary copy Rack keeps of each attachment live in RAM. Add to the `<Directory>` block above:
+
+```
+    LimitRequestBody 134217728
+    SetEnv TMPDIR /var/tmp
+```
+
+and, in Passenger's module configuration (`/etc/apache2/mods-available/passenger.conf` on Debian/Ubuntu), inside its `<IfModule mod_passenger.c>`:
+
+```
+  PassengerDataBufferDir /var/tmp
+```
+
+* `LimitRequestBody` is the largest request body Apache accepts, in bytes. The admission form sends all the attachments of an application in a single request, so the limit has to cover their sum, not one file: 128 MB holds more than eight attachments at the 15 MB limit of the forms. A larger request gets a 413 from Apache before its body is read. With several instances, the directive can also go once in a configuration file of its own (`/etc/apache2/conf-available/limits.conf`, enabled with `a2enconf limits`), and then it applies to everything that Apache serves through Passenger. Apache does not enforce it for PHP served through `SetHandler proxy:fcgi` in the same server.
+* `PassengerDataBufferDir` is where Passenger buffers the request, and `TMPDIR` is where Rack writes the temporary copy of each attachment: with both, the upload goes to disk instead of `/tmp`. Passenger hands `SetEnv` to the application with each request, so `TMPDIR` does not show in the environment of the process, and it takes effect anyway. On Debian the `apache2` service runs with `PrivateTmp=yes`, which makes `/var/tmp` a private directory of Apache on disk.
+
+Optionally, cap the time Apache waits for a request body, so that a slow upload cannot hold an Apache worker indefinitely. In `/etc/apache2/mods-available/reqtimeout.conf`, `RequestReadTimeout body=10-600,minrate=500` allows at most 10 minutes per request, at no less than 500 bytes per second. A request cut this way reaches SAPOS as a 500 from `mod_passenger`, without a Rails stack trace in the log.
+
 Now that you changed the configurations of your server you shall restart it to make all modifications work. Just run:
 
 ```
