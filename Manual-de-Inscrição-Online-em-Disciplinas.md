@@ -108,6 +108,8 @@ Para remover alguma solicitação de adição de disciplina ou solicitar a remo�
 
 ![<tela de inscrição após solicitação de remoção>](https://github.com/gems-uff/sapos/blob/main/wiki/inscricao-remocao.png)
 
+**Troca de turma.** Em disciplina que só admite uma inscrição, o aluno já inscrito pode trocar de turma (por exemplo, de professor, numa disciplina sob demanda) numa só gravação: desmarca a turma atual e escolhe a nova. O pedido passa a ter a remoção da turma atual e a adição da nova, e a secretaria efetiva as duas. Enquanto a remoção não é efetivada, o aluno continua inscrito na turma atual.
+
 
 ## Uso por Orientadores
 
@@ -124,6 +126,8 @@ Ao clicar na ação do pedido de inscrição, aparece o seguinte formulário com
 
 *Atenção:* como alunos podem solicitar a remoção de inscrições efetivadas, a coluna "Ação" indica se o pedido é de adição de disciplina ou de remoção. Orientadores podem validar ambos os pedidos.
 
+Se a gravação for recusada, o formulário volta com as escolhas feitas, um aviso no alto e, abaixo de cada disciplina que impediu a gravação, o motivo. Isso vale também para disciplinas que não foram alteradas: o formulário confere todas, e uma disciplina que deixou de valer (por exemplo, já cursada com aprovação depois do pedido) pode ser marcada como Inválida. Nenhum e-mail é enviado quando a gravação é recusada.
+
 ## Uso por Secretaria
 
 Para que pedidos de inscrição em disciplinas de fato se tornem inscrições em disciplinas, a secretaria precisa efetivar esses pedidos. A [página de pendências](https://github.com/gems-uff/sapos/wiki/Manual-do-SAPOS#principal) da Secretaria exibe todos os pedidos que estão sem decisão (situaçao Solicitada) ou válidos.
@@ -139,4 +143,8 @@ Efetivações podem ser feitas individualmente por disciplina, através dos íco
 Essa lista pode ser filtrada por meio das condições de busca. Para isso, abra o formulário de busca, adicione as condições desejadas, realize a busca, e abra a ação de "Efetivar lista" em seguida. Se ela estiver aberta antes da execução da busca, é recomendável que feche e abra novamente após a realização da busca. Por fim, clique em "Efetivar" para que as inscrições em disciplinas sejam criadas.
 
 ![<Efetivar lista de disciplinas com busca>](https://github.com/gems-uff/sapos/blob/main/wiki/inscricao-efetivar-lista-busca.png)
+
+Ao final, a ação informa quantas inscrições foram efetivadas e lista as disciplinas que não puderam ser efetivadas, com o aluno, a turma e o motivo de cada uma. Essas continuam na situação em que estavam.
+
+**Troca de turma.** Quando o pedido traz a remoção da turma atual e a adição da nova na mesma disciplina, a remoção precisa ser efetivada antes da adição. "Efetivar lista" já faz isso nessa ordem. No formulário do pedido, as duas podem ser efetivadas juntas, mas, se a gravação for recusada pedindo para gravar primeiro o pedido que retira a inscrição, efetive a remoção, grave, e depois efetive a adição. O mesmo vale para desfazer uma troca já efetivada: primeiro a adição deixa de ser Efetivada, depois a remoção.
 
