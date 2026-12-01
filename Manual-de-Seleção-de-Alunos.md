@@ -142,7 +142,7 @@ No formulário do candidato, um campo de Formações forma um bloco próprio, co
 
 ## Grupo
 
-Não recebe resposta. O Grupo abre uma seção do formulário, com o nome do campo como título e a descrição logo abaixo, e reúne os campos que vêm depois dele até o próximo Grupo. O candidato recolhe e expande a seção pelos links "Ocultar" e "Mostrar". Não há configuração, e o Grupo não aparece nos relatórios.
+Não recebe resposta. O Grupo abre uma seção do formulário, com o nome do campo como título e a descrição logo abaixo, e reúne os campos que vêm depois dele até o próximo Grupo. O candidato recolhe e expande a seção pelos links "Ocultar" e "Mostrar". Quando o envio é barrado por um campo que está numa seção recolhida, o formulário expande a seção e mostra a mensagem no campo. Não há configuração, e o Grupo não aparece nos relatórios.
 
 ## HTML
 
@@ -398,7 +398,7 @@ Ao salvar, o SAPOS envia juntos todos os formulários que a tela deixou o avalia
 
 As ações de gestão de cada candidatura ficam escondidas atrás do ícone "Avançado", na linha da candidatura, ou do link "Exibir ações avançadas", no topo da lista, que as mostra em todas as linhas. São elas "Excluir", para administrador e coordenação, e "Cancelar candidatura", "Desfazer última consolidação" e "Editar especial", para administrador, coordenação e secretaria. Desfazer depende de "Equipe pode desfazer consolidação" marcado no edital e está descrita em [Consolidação de fases](#consolidação-de-fases).
 
-"Editar especial" é a edição total da candidatura e depende de "Equipe pode editar" marcado no edital. Ela vale para a candidatura em qualquer fase e situação, inclusive a pré-candidatura e a já consolidada, e deixa alterar todos os formulários: a inscrição, as cartas, os formulários de todas as fases já percorridas e os resultados dos rankings. Cada formulário traz, em vermelho, a caixa "Habilitar formulário nesta submissão", que vem desmarcada e deixa os campos dele desabilitados. Ao salvar, só os formulários com a caixa marcada são gravados e conferidos, e só eles resolvem pendências. Pela edição especial, a equipe também preenche a carta que o recomendador ainda não enviou. O resultado de ranking alterado aqui é substituído no próximo cálculo do ranking.
+"Editar especial" é a edição total da candidatura e depende de "Equipe pode editar" marcado no edital. Ela vale para a candidatura em qualquer fase e situação, inclusive a pré-candidatura e a já consolidada, e deixa alterar todos os formulários: a inscrição, as cartas, os formulários de todas as fases já percorridas e os resultados dos rankings. Cada formulário traz, em vermelho, a caixa "Habilitar formulário nesta submissão", que vem desmarcada e deixa os campos dele desabilitados. Ao salvar, só os formulários com a caixa marcada são gravados e conferidos, e só eles resolvem pendências. A formação removida de um formulário volta a aparecer enquanto a caixa dele está desmarcada, porque a remoção não será gravada; marcada a caixa, ela some de novo. Pela edição especial, a equipe também preenche a carta que o recomendador ainda não enviou. O resultado de ranking alterado aqui é substituído no próximo cálculo do ranking.
 
 ![<edição especial de uma candidatura, com a caixa Habilitar formulário nesta submissão desmarcada e os campos desabilitados>](https://github.com/gems-uff/sapos/blob/main/wiki/selecao-editar-especial.png)
 
