@@ -356,6 +356,12 @@ Cada usuário tem um email, um nome e um ou mais papéis. Usuários com papel de
 
 Usuários podem alterar Email e Senha na página "Editar perfil", localizada no menu "Principal". O email do usuário, novo ou alterado, tem de ser um endereço válido.
 
+**Entrada no sistema.** O campo "Email ou CPF" da tela de login aceita o email do usuário ou o CPF do professor ou do aluno ligado a ele, com ou sem pontuação. CPF cadastrado sem nenhuma letra ou dígito (só traço ou ponto, por exemplo) não serve de login. Quando a entrada falha, a mensagem é sempre "E-mail, CPF ou senha inválidos.", sem dizer se a conta existe.
+
+Depois de 10 tentativas erradas seguidas, a conta fica bloqueada, e o SAPOS manda ao usuário um email com o link de desbloqueio. Enquanto ela estiver bloqueada, nem a senha certa entra. A conta volta a entrar pelo link desse email (que pode ser pedido de novo em "Não recebeu instruções de desbloqueio?"), pela troca de senha em "Esqueceu a senha?", ou sozinha depois de 1 hora. O administrador também desbloqueia a conta ao gravar uma senha nova para o usuário na tela de Usuários. Quem tinha marcado "Lembrar de mim" e teve a conta bloqueada vê "Sua conta está bloqueada." ao abrir o SAPOS.
+
+Os formulários "Esqueceu a senha?", "Não recebeu informações de confirmação?" e "Não recebeu instruções de desbloqueio?" dão sempre a mesma resposta, exista ou não conta com o email informado; o email só sai quando há conta.
+
 **LOG**
 
 A tela de log registra ações realizadas por usuários nos dados do sistema. Cada inclusão, alteração e exclusão é registrada, caso haja necessidade de auditoria ou de desfazer uma operação indesejada. O sistema de log guarda o valor antigo do dado, caso necessário. 
