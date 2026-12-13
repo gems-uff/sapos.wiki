@@ -407,6 +407,9 @@ A tela de variáveis pode ser usada para determinar comportamento específico pa
 * instance_name: nome da instalação, exibido no cabeçalho das páginas e na tela de login.
 * enable_advisor_accreditation_validation: ativa a validação de credenciamento de orientadores no nível da matrícula (yes/no).
 * month_year_range, year_semester_range, past_calendar_range e academic_calendar_range: quantos anos para trás e para a frente os campos de mês/ano, de ano/semestre e os calendários oferecem, no formato `anos_para_trás:anos_para_a_frente` (por exemplo, `20:10`).
+* max_upload_size_mb: tamanho máximo, em MB, de cada arquivo enviado nos formulários do processo seletivo (inscrição, cartas de recomendação, formulários de fase e rankings), um número inteiro de 1 a 15. Em branco, ou sem a variável, vale 15. Serve para baixar o limite: acima de 15 o valor é recusado. Arquivo já gravado não é conferido de novo quando o limite baixa. A foto do aluno e a imagem das configurações de documento têm limite fixo de 15 MB.
+
+Cada variável existe uma vez só: o SAPOS recusa criar uma segunda linha com o mesmo nome, ou trocar o nome de uma linha para o de outra que já existe ("a variável ... já existe e não pode ser duplicada"). Se o banco já tem duas linhas com o mesmo nome, vindas de antes dessa regra, o SAPOS também recusa editar qualquer uma delas ("a variável ... está repetida em outra linha; exclua a linha repetida antes de editar esta"); depois de excluir uma, a outra volta a ser editável.
 
 As variáveis multiple_advisor_points e single_advisor_points influenciam no cálculo da coluna Pontos de Orientação na tela de Professor.   
 
